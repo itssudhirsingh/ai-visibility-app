@@ -11009,7 +11009,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '🌐',
     bg:             'rgba(255,196,92,.06)',
     tag:            'Technical',
-    date:           'Aug 4, 2026',
+    date:           'Nov 10, 2026',
     title:          'International SEO: Choosing a Domain Structure Before You Write a Line of Hreflang',
     excerpt:        'Hreflang gets the attention because it is fiddly and produces visible errors. The decision that actually determines outcomes is the domain structure underneath it, and that one is expensive to reverse.',
     read:           '11 min read',
@@ -11098,7 +11098,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '📉',
     bg:             'rgba(255,90,90,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 5, 2026',
+    date:           'Nov 11, 2026',
     title:          'SEO Reporting: Which Metrics Survive Scrutiny and Which Ones Get You Caught',
     excerpt:        'Most SEO reports lead with keyword rankings, which are the metric least connected to revenue and most easily flattered. Here is what to report instead, and how to handle the awkward conversation when traffic falls while performance improves.',
     read:           '11 min read',
@@ -11190,7 +11190,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '☁️',
     bg:             'rgba(200,242,71,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 6, 2026',
+    date:           'Nov 12, 2026',
     title:          'SaaS SEO: Why Most Programmes Build Traffic That Never Converts',
     excerpt:        'The standard SaaS content playbook produces a blog ranking for hundreds of informational terms and a product nobody finds through search. The problem is not execution. It is that the playbook optimises for the wrong part of the funnel.',
     read:           '11 min read',
@@ -11270,7 +11270,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '⚡',
     bg:             'rgba(34,211,238,.06)',
     tag:            'Technical',
-    date:           'Aug 7, 2026',
+    date:           'Nov 13, 2026',
     title:          'Core Web Vitals: Why 43 Percent of Sites Still Fail INP and What Actually Fixes It',
     excerpt:        'Google grades you on the 75th percentile of real Chrome users across a rolling 28 day window. A perfect Lighthouse score means nothing if a quarter of your visitors on mid range phones have a worse experience, which is exactly the situation on most sites.',
     read:           '11 min read',
@@ -11360,7 +11360,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '🎖️',
     bg:             'rgba(200,242,71,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 9, 2026',
+    date:           'Nov 14, 2026',
     title:          'Featured Snippets: Still Worth Winning, With a Caveat Nobody Mentions',
     excerpt:        'Winning a featured snippet means Google displays your answer directly on the results page. That is visibility and it is frequently a click you no longer get. The tactics still work and the reason for pursuing them has changed.',
     read:           '11 min read',
@@ -11405,7 +11405,7 @@ app.use('/api/premium-data', paymentMiddleware({
 <p>It also means monitoring matters. A snippet lost without a corresponding ranking change usually indicates a competitor reformatted, which is diagnosable by looking at what now occupies it.</p>
 
 <h2>The Traffic Question, Honestly</h2>
-<p>Older research on whether snippets increase or decrease clicks reached mixed conclusions, and the landscape has changed enough that most of it is now stale.</p>
+<p>Older research on whether snippets increase or decrease clicks reached mixed conclusions, and search results have changed enough that most of it is now stale.</p>
 <p>The defensible position: snippets on queries with a complete short answer reduce clicks, because the searcher got what they needed. Snippets on queries where the answer is a starting point increase clicks, because prominence attracts and the answer is insufficient.</p>
 <p>Which means the tactical decision is query specific. Winning a snippet for a definitional query about a term probably costs you traffic. Winning one for a query where your answer creates further questions probably gains you traffic and brand exposure.</p>
 <p>I would still pursue both, because the alternative is a competitor occupying that space and being the source a searcher remembers.</p>
@@ -11450,7 +11450,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '🏪',
     bg:             'rgba(255,196,92,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 10, 2026',
+    date:           'Nov 15, 2026',
     title:          'SEO for Small Business: What to Do First When You Cannot Do Everything',
     excerpt:        'Most SEO advice assumes a team, a budget, and a developer. If you are running a business and doing your own marketing, the useful question is not what works but what works first with a few hours a month.',
     read:           '11 min read',
@@ -11536,7 +11536,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '👯',
     bg:             'rgba(255,90,90,.06)',
     tag:            'Technical',
-    date:           'Aug 10, 2026',
+    date:           'Nov 16, 2026',
     title:          'Duplicate Content: There Is No Penalty, and It Is Still Costing You Rankings',
     excerpt:        'The duplicate content penalty does not exist and never did. What does exist is signal dilution, wasted crawl budget, and Google choosing a different version of your page than the one you wanted ranking.',
     read:           '11 min read',
@@ -11628,7 +11628,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '📱',
     bg:             'rgba(146,124,255,.06)',
     tag:            'Technical',
-    date:           'Aug 11, 2026',
+    date:           'Nov 17, 2026',
     title:          'Mobile SEO: Google Indexes What Your Phone Sees, Not What Your Desktop Shows',
     excerpt:        'Mobile first indexing means the mobile version of your page is the version that gets indexed and ranked. Content you hid on mobile for design reasons is content Google may not see at all.',
     read:           '11 min read',
@@ -11676,7 +11676,7 @@ app.use('/api/premium-data', paymentMiddleware({
 <h2>Mobile Intent Differs From Desktop Intent</h2>
 <p>Beyond the technical layer, the same query frequently means something different on a phone.</p>
 <p>Local and immediate intent is disproportionately mobile. Near me searches, opening hours, phone numbers, directions. That is the behaviour underpinning the local guidance in the <a href="/blog/local-seo-google-business-profile-ranking-factors">local SEO guide</a>.</p>
-<p>Which means mobile optimisation for a local business is not only technical. It is making the phone number tappable, the address linked to maps, and the opening hours visible without scrolling. Those are conversion elements and they are what mobile visitors arrived for.</p>
+<p>Which means mobile optimisation for a local business goes beyond the technical. It is making the phone number tappable, the address linked to maps, and the opening hours visible without scrolling. Those are conversion elements and they are what mobile visitors arrived for.</p>
 
 <h2>Apps Do Not Replace a Mobile Site</h2>
 <p>Businesses with an app occasionally deprioritise mobile web on the reasoning that serious users are in the app. That reasoning fails at acquisition, because search visitors arrive on the web and most will not install anything to read a page.</p>
@@ -11713,7 +11713,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '🧰',
     bg:             'rgba(200,242,71,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 12, 2026',
+    date:           'Nov 18, 2026',
     title:          'SEO Tools: What to Pay For, What Is Free, and What Nobody Needs',
     excerpt:        'The free tools cover more than most people assume, and the expensive ones are worth it for a narrower set of jobs than their marketing suggests. Here is the honest split, including which metrics inside paid tools you should ignore.',
     read:           '11 min read',
@@ -11781,7 +11781,7 @@ app.use('/api/premium-data', paymentMiddleware({
 
 <h2>Common Questions</h2>
 <p><strong>Which single tool should a beginner start with?</strong><br/>Search Console, and it should be connected before anything is purchased. Most beginners buy a platform before configuring the free tool that reports their actual performance.</p>
-<p><strong>Are free keyword tools accurate enough?</strong><br/>For understanding relative demand and finding variants, generally yes. Paid tools offer larger databases and better competitor coverage rather than fundamentally better volume estimates, since all volume figures are estimates.</p>
+<p><strong>Are free keyword tools accurate enough?</strong><br/>For understanding relative demand and finding variants, generally yes. Paid tools offer larger databases and better competitor coverage rather than more accurate volume estimates, since all volume figures are estimates.</p>
 <p><strong>Do AI powered SEO tools change this?</strong><br/>They mostly change the interface rather than the underlying data. A tool generating content briefs from the same ranking data is a workflow improvement, not a new information source. Evaluate them on what data they access, not on whether the summarisation is AI generated.</p>
 `,
   },
@@ -11792,7 +11792,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '🌊',
     bg:             'rgba(34,211,238,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 13, 2026',
+    date:           'Nov 19, 2026',
     title:          'Google Core Updates: How to Tell If One Hit You, and What Recovery Actually Involves',
     excerpt:        'Core updates now arrive roughly every three months rather than twice a year. Recovery runs three to six months and often requires the next update to register. Most sites spend that window fixing the wrong thing because they never established what they were hit for.',
     read:           '12 min read',
@@ -11875,7 +11875,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '⏳',
     bg:             'rgba(255,196,92,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 14, 2026',
+    date:           'Nov 20, 2026',
     title:          'How Long Does SEO Take? An Honest Answer With the Variables That Actually Decide',
     excerpt:        'Anyone giving you a single number is guessing or selling. The realistic answer depends on four variables, and knowing which one is binding on your site tells you more than any average timeline ever will.',
     read:           '11 min read',
@@ -11902,7 +11902,7 @@ app.use('/api/premium-data', paymentMiddleware({
 
 <h2>The Sequence Matters More Than the Total</h2>
 <p>A programme that fixes technical constraints first, improves existing ranking pages second, and builds new content third will show movement earlier than one that starts with a content calendar.</p>
-<p>That sequencing is not just about speed. Publishing new content onto a site with a crawl problem means the new content inherits the problem, so the work produces nothing and the diagnosis gets harder.</p>
+<p>That sequencing matters beyond speed. Publishing new content onto a site with a crawl problem means the new content inherits the problem, so the work produces nothing and the diagnosis gets harder.</p>
 <p>The order I would run: technical constraints, then existing pages in positions five to fifteen, then bottom of funnel pages that convert, then top of funnel content that builds authority. That front loads the fastest wins and defers the slowest work to when there is evidence the programme works.</p>
 
 <h2>What Should Be Visible at Each Stage</h2>
@@ -11956,7 +11956,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '✒️',
     bg:             'rgba(200,242,71,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 15, 2026',
+    date:           'Nov 21, 2026',
     title:          'SEO Copywriting: Writing for Search Without Writing Badly',
     excerpt:        'The phrase SEO copywriting still carries the smell of keyword stuffing and 500 word filler. The actual craft is narrower and harder: making the answer findable without making the prose worse.',
     read:           '11 min read',
@@ -12039,7 +12039,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '🖼️',
     bg:             'rgba(146,124,255,.06)',
     tag:            'Technical',
-    date:           'Aug 16, 2026',
+    date:           'Nov 22, 2026',
     title:          'Image SEO: The Optimisation Most Sites Skip Because Nobody Owns It',
     excerpt:        'Images are usually uploaded by whoever wrote the post, named whatever the camera called them, and sized however the design tool exported them. That is why image optimisation remains one of the least contested opportunities available.',
     read:           '11 min read',
@@ -12127,7 +12127,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '🔧',
     bg:             'rgba(255,90,90,.06)',
     tag:            'Technical',
-    date:           'Aug 19, 2026',
+    date:           'Nov 23, 2026',
     title:          'WordPress SEO: The Settings That Matter and the Plugins You Do Not Need',
     excerpt:        'WordPress is well suited to SEO out of the box and ships with several defaults that actively work against it. Most of the meaningful work is turning things off rather than installing more.',
     read:           '11 min read',
@@ -12221,7 +12221,7 @@ app.use('/api/premium-data', paymentMiddleware({
     emoji:          '⚛️',
     bg:             'rgba(34,211,238,.06)',
     tag:            'Technical',
-    date:           'Aug 21, 2026',
+    date:           'Nov 24, 2026',
     title:          'JavaScript SEO: The Rendering Choices That Decide Whether Google Sees Your Content',
     excerpt:        'Crawl delays run roughly 40 percent longer for JavaScript heavy sites, and Search Console data suggests around 80 percent of single page applications have crawl budget waste from pages queued for rendering that never get rendered. The framework you chose is making this decision for you.',
     read:           '12 min read',
@@ -12368,7 +12368,7 @@ function Timestamp() {
     emoji:          '🏭',
     bg:             'rgba(200,242,71,.06)',
     tag:            'Technical',
-    date:           'Aug 22, 2026',
+    date:           'Nov 25, 2026',
     title:          'Programmatic SEO: Building Thousands of Pages Without Building Thousands of Problems',
     excerpt:        'Programmatic SEO generates pages from structured data and templates. When it works it captures long tail demand no hand written page could cover. When it fails it produces the exact scaled thin content Google now penalises explicitly.',
     read:           '12 min read',
@@ -12520,7 +12520,7 @@ server {
 
 <h2>Common Questions</h2>
 <p><strong>How many pages is too many?</strong><br/>There is no threshold on count. There is a threshold on quality. Ten thousand genuinely useful pages work. Ten thousand thin ones with the same template and swapped variables get caught.</p>
-<p><strong>Can AI generated descriptions save a thin template?</strong><br/>Usually not, because the output is generic rather than specific. AI can enhance a template that already has unique data per page. It cannot create genuine uniqueness from a variable and a prompt.</p>
+<p><strong>Can AI generated descriptions save a thin template?</strong><br/>Usually not, because the output is generic rather than specific. AI can improve a template that already has unique data per page. It cannot create genuine uniqueness from a variable and a prompt.</p>
 <p><strong>Should programmatic pages be in the sitemap?</strong><br/>Only the ones meeting your quality gate. A sitemap containing fifty thousand URLs where forty thousand are noindexed sends conflicting signals and wastes crawl budget, per the <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a>.</p>
 `,
   },
@@ -12531,7 +12531,7 @@ server {
     emoji:          '↪️',
     bg:             'rgba(255,90,90,.06)',
     tag:            'Technical',
-    date:           'Aug 23, 2026',
+    date:           'Nov 26, 2026',
     title:          '301 Redirects: The Mapping Process, the Chain Problem, and Scripts That Actually Help',
     excerpt:        'Every migration, domain change, and URL restructure produces a redirect map. Most are built manually in spreadsheets and most contain errors that cost rankings for months. Here is the process with the scripts that catch what a spreadsheet cannot.',
     read:           '12 min read',
@@ -12725,7 +12725,7 @@ done < redirect_map.csv</code></pre>
     emoji:          '🕷️',
     bg:             'rgba(146,124,255,.06)',
     tag:            'Technical',
-    date:           'Aug 24, 2026',
+    date:           'Nov 27, 2026',
     title:          'Crawl Budget: Who Actually Has a Problem, and Log Analysis Scripts to Find Out',
     excerpt:        'Google confirmed the crawl budget threshold at roughly one million unique pages changing weekly or ten thousand changing daily. Below that, crawl budget is not your constraint and optimising it is a waste. Above it, here is how to find where the waste actually is.',
     read:           '12 min read',
@@ -12891,7 +12891,7 @@ Disallow: /api/
     emoji:          '🧪',
     bg:             'rgba(255,196,92,.06)',
     tag:            'Technical',
-    date:           'Aug 25, 2026',
+    date:           'Nov 28, 2026',
     title:          'SEO Testing: How to Know Whether a Change Actually Worked or You Got Lucky',
     excerpt:        'Most SEO changes are evaluated by shipping them and watching traffic. That method cannot distinguish a real effect from a seasonal shift, an algorithm update, or ordinary variance. Here is the testing methodology that can.',
     read:           '12 min read',
@@ -13035,7 +13035,7 @@ def evaluate_test(test_change_pct: list, control_change_pct: list):
     emoji:          '🏗️',
     bg:             'rgba(34,211,238,.06)',
     tag:            'AEO Strategy',
-    date:           'Aug 26, 2026',
+    date:           'Nov 29, 2026',
     title:          'Enterprise SEO: The Problems That Only Exist at Scale, and Why Governance Solves More Than Tooling',
     excerpt:        'Enterprise SEO is not harder SEO. It is the same SEO with coordination problems on top. Most enterprise failures are governance failures where the right fix existed and nobody had the authority to ship it.',
     read:           '12 min read',
