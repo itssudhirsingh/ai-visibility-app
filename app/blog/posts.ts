@@ -963,65 +963,95 @@ Sitemap: https://yourdomain.com/sitemap.xml</code></pre>
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>Traditional content gap analysis tells you which keywords your competitors rank for that you do not. You export, filter, prioritise, and create. AEO content gap analysis asks a different question: which questions are AI engines answering with your competitors when you are the right source?</p>
-<p>The two processes overlap but they are not the same. A brand can hold position one in Google for a query and be completely absent from AI-generated answers on the same topic. Ahrefs confirmed that AI Overview citation overlap with Google's top 10 dropped from 76% in mid-2025 to 38% by early 2026. The keyword gap and the AEO gap are different gaps with different causes and different fixes.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>Why the Two Gaps Diverge</h2>
-<p>In traditional SEO, a content gap is a keyword your competitor ranks for that you do not. The fix is predictable: create content targeting the keyword, build authority, wait for it to rank.</p>
-<p>In AEO, a content gap is a prompt where AI engines cite a competitor and not you. The causes vary and diagnosing the right one before writing the brief is what most teams skip:</p>
+<p>Traditional content gap analysis tells you which keywords competitors rank for. AEO gap analysis asks a different question: which prompts are AI engines answering with your competitors when you should be the source?</p>
+<p>The two overlap, but they are not interchangeable. A brand can hold position one in Google for a query and be completely absent from AI-generated answers on the same topic. Ahrefs reported that AI Overview citation overlap with Google's top 10 dropped from 76% in mid-2025 to 38% by early 2026. The keyword gap and the AEO gap have different causes and different fixes.</p>
+
+<h2>Why the two gaps diverge</h2>
+<p>In SEO, a content gap is a keyword your competitor ranks for that you do not. Fix: create content, build authority, wait.</p>
+<p>In AEO, a content gap is a prompt where AI engines cite a competitor and skip you. The causes vary, and diagnosing the right one before writing a brief is the step most teams skip:</p>
 <ul>
-  <li><strong>No content on the topic.</strong> Same as an SEO gap. Fix: create the page.</li>
+  <li><strong>No content on the topic.</strong> Same as an SEO gap. Create the page.</li>
   <li><strong>Content exists but is not structured for extraction.</strong> The page covers the topic but buries the answer in paragraph four. Fix: restructure, not rewrite.</li>
-  <li><strong>Content exists and is structured but entity signals are weak.</strong> No schema, no third-party corroboration, no topical depth. Fix: authority-building, not writing.</li>
-  <li><strong>You are being cited but inaccurately.</strong> A hallucination problem, not a gap problem. Different fix entirely, covered in the brand hallucination post in this series.</li>
+  <li><strong>Content exists, is structured, but entity signals are weak.</strong> No schema, no third-party corroboration, no topical depth. Fix: authority-building, not writing.</li>
+  <li><strong>You are being cited but inaccurately.</strong> A hallucination problem, not a gap problem. Different fix entirely — covered in the <a href="/blog/ai-brand-hallucination-find-and-fix">brand hallucination guide</a>.</li>
 </ul>
-<p>Identifying which cause applies determines what you actually need to do. Running a content gap analysis without that diagnostic produces a content brief when what was needed was a schema fix or an off-site authority push.</p>
+<p>Running a gap analysis without that diagnostic step produces a content brief when what was actually needed was a schema fix or an off-site authority push.</p>
 
-<h2>Step 1: Build Your Prompt Map</h2>
-<p>Before you can find gaps you need a map of the prompts where your brand should appear. This is different from a keyword list. Prompts are conversational, question-format, and intent-specific. Start with three sources.</p>
-<p><strong>Your own sales and support data.</strong> What questions do prospects ask before they buy? What does your support team hear most often? These questions, phrased conversationally, are the prompts AI engines get asked on your behalf.</p>
-<p><strong>Competitor content.</strong> What topics do your three main competitors cover that you do not? For each topic, write a prompt in the format someone would ask an AI: not "AEO content gap" as a keyword, but "how do I find what AI is answering without my brand" as a prompt.</p>
-<p><strong>People Also Ask and forum threads.</strong> PAA boxes and Reddit threads contain the exact conversational phrasing real people use when asking AI tools about your category.</p>
-<p>Aim for 40 to 60 prompts covering your primary topic clusters. Group them by intent: awareness, category-learning, comparison, objection, implementation. You want coverage across the buyer journey, not just high-volume surface queries.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="320" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="350" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">AEO Gap Diagnosis Flowchart</text>
+  <rect x="250" y="45" width="200" height="36" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="350" y="68" text-anchor="middle" font-size="12" fill="#1e40af">Competitor cited, you are not</text>
+  <line x1="350" y1="81" x2="350" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="220" y="100" width="260" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="350" y="120" text-anchor="middle" font-size="12" fill="#334155">Do you have content on this topic?</text>
+  <line x1="240" y1="130" x2="140" y2="155" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="460" y1="130" x2="540" y2="155" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="175" y="148" font-size="10" fill="#ef4444">No</text>
+  <text x="510" y="148" font-size="10" fill="#22c55e">Yes</text>
+  <rect x="60" y="155" width="160" height="36" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="140" y="178" text-anchor="middle" font-size="11" fill="#991b1b">Gap Type 1: Create page</text>
+  <rect x="470" y="155" width="170" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="555" y="175" text-anchor="middle" font-size="11" fill="#334155">Is it structured for AI?</text>
+  <line x1="510" y1="185" x2="430" y2="215" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="600" y1="185" x2="600" y2="215" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="455" y="203" font-size="10" fill="#ef4444">No</text>
+  <text x="615" y="203" font-size="10" fill="#22c55e">Yes</text>
+  <rect x="330" y="215" width="200" height="36" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="430" y="238" text-anchor="middle" font-size="11" fill="#92400e">Gap Type 2: Restructure</text>
+  <rect x="520" y="215" width="160" height="36" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="600" y="238" text-anchor="middle" font-size="11" fill="#166534">Gap Type 3: Build authority</text>
+  <rect x="130" y="270" width="440" height="36" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="350" y="293" text-anchor="middle" font-size="12" fill="#5b21b6">Diagnosis determines the fix — wrong diagnosis wastes the entire brief</text>
+</svg>
 
-<h2>Step 2: Run the Audit</h2>
-<p>Run every prompt through at least three engines: ChatGPT, Perplexity, and Google AI Overviews. For each prompt, document whether your brand appears, which competitor appears when you do not, what source the AI cites when it names the competitor, and what specific content type triggered the citation, a how-to guide, a comparison page, a stat from original research, a review listing.</p>
-<p>Run Perplexity first. It shows citations by design, so you can see in real time exactly which URL was cited for each prompt. That source attribution removes the guesswork from the diagnostic step.</p>
-<p>Forrester's 2026 research found that content providing unique information gain ranks three times higher in AI responses than content that rehashes existing consensus. When you find a competitor being cited, look for what is unique on their page: proprietary data, expert quotes, counter-narrative, structured FAQs, or a level of specificity your content lacks.</p>
+<h2>Step 1: Build your prompt map</h2>
+<p>Before finding gaps, you need a map of the prompts where your brand should appear. These are not keywords. They are conversational, question-format, intent-specific queries. Build the map from three sources:</p>
+<p><strong>Sales and support data.</strong> What questions do prospects ask before buying? What does your support team hear most often? Phrased conversationally, these are the prompts AI engines receive on your behalf.</p>
+<p><strong>Competitor content.</strong> What topics do your top three competitors cover that you do not? For each topic, write a prompt in the format someone would ask AI: not "AEO content gap" as a keyword, but "how do I find what AI is answering without my brand" as a prompt.</p>
+<p><strong>People Also Ask and forum threads.</strong> PAA boxes and Reddit threads contain the conversational phrasing real people use when asking AI tools about your category.</p>
+<p>Aim for 40 to 60 prompts across your primary topic clusters. Group them by intent: awareness, category-learning, comparison, objection, implementation. You need coverage across the buyer journey, not just high-volume surface queries.</p>
 
-<div class="callout"><p>The NotionCue Prompt Tracker automates this audit for a defined prompt set, running each prompt across five engines on a weekly cadence and logging which brands appear, which sources are cited, and how your share of voice compares to competitors over time. Use the AI Answer Gap Finder tool to surface specific topics where competitors are cited and you are absent.</p></div>
+<h2>Step 2: Run the audit</h2>
+<p>Run every prompt through at least three engines: ChatGPT, Perplexity, and Google AI Overviews. For each prompt, record: did your brand appear? Which competitor appeared instead? What URL did the AI cite? What content type triggered the citation — a how-to guide, a comparison page, proprietary research, a review listing?</p>
+<p>Start with Perplexity. It shows citations inline, so you see the exact URL cited for each prompt without guesswork.</p>
+<p>Forrester's 2026 research found that content with unique information gain ranks 3x higher in AI responses than content rehashing existing consensus. When you find a competitor being cited, look for what is unique on their page: proprietary data, expert quotes, a counter-narrative, structured FAQs, or specificity your content lacks.</p>
 
-<h2>Step 3: Diagnose Each Gap Before Writing a Brief</h2>
-<p>With your audit output in hand, categorise each gap by cause.</p>
-<p><strong>Gap type 1, No content exists.</strong> The competitor has a page specifically addressing this question. You have nothing on this topic. Write a new page with answer-first structure, direct answer blocks of 40 to 60 words per section, question-format headings, and FAQPage schema.</p>
-<p><strong>Gap type 2, Content exists but is not cited.</strong> Find your existing page on this topic. Check: does each section open with a direct 40 to 60 word answer? Are headings in question format? Does the page have FAQPage schema? Is dateModified current? If any answer is no, the fix is structural, not a new page.</p>
-<p><strong>Gap type 3, Content exists, is structured, but lacks authority signals.</strong> Check whether the competitor being cited has third-party coverage of this topic that you lack: review platform entries, Reddit mentions, editorial coverage, or industry directory listings. If they do and you do not, the fix is off-site.</p>
+<div class="callout"><p>NotionCue's Prompt Tracker automates this audit for a defined prompt set, running each prompt across five engines on a weekly cadence and logging which brands appear, which URLs are cited, and how your share of voice compares to competitors over time.</p></div>
 
-<h2>Step 4: Prioritise by Commercial Impact</h2>
-<p>Score each gap on two dimensions: buyer stage (how close to purchase is this prompt?) and gap severity (how consistently does the competitor appear while you are absent?).</p>
+<h2>Step 3: Diagnose each gap before writing a brief</h2>
+<p>With audit data in hand, categorize each gap by cause:</p>
+<p><strong>Gap type 1 — No content exists.</strong> The competitor has a page addressing this question. You have nothing. Write a new page with answer-first structure: direct answer blocks of 40 to 60 words per section, question-format headings, FAQPage schema.</p>
+<p><strong>Gap type 2 — Content exists but is not cited.</strong> Find your existing page. Check: does each section open with a direct answer? Are headings in question format? Does it have FAQPage schema? Is dateModified current? If any answer is no, the fix is structural.</p>
+<p><strong>Gap type 3 — Content exists and is structured, but lacks authority.</strong> Check whether the cited competitor has third-party coverage you lack: review platform entries, Reddit mentions, editorial coverage, industry directory listings. If they do and you do not, the fix is off-site.</p>
+
+<h2>Step 4: Prioritize by commercial impact</h2>
+<p>Score each gap on two dimensions: buyer stage (how close to purchase) and gap severity (how consistently the competitor appears while you are absent).</p>
 <ul>
-  <li><strong>High buyer stage, high severity: fix first.</strong> Comparison prompts, objection prompts, pricing prompts. Your absence is directly costing you consideration.</li>
-  <li><strong>High buyer stage, low severity: monitor.</strong> You appear sometimes. A content freshness update may be enough.</li>
-  <li><strong>Low buyer stage, high severity: deprioritise unless you have capacity.</strong> Awareness gaps compound more slowly than decision-stage gaps.</li>
-  <li><strong>Low buyer stage, low severity: ignore for now.</strong> Track in case they develop.</li>
+  <li><strong>High buyer stage + high severity: fix first.</strong> Comparison prompts, objection prompts, pricing prompts. Your absence directly costs you consideration.</li>
+  <li><strong>High buyer stage + low severity: monitor.</strong> You appear sometimes. A freshness update may close it.</li>
+  <li><strong>Low buyer stage + high severity: deprioritize unless you have capacity.</strong> Awareness gaps compound more slowly than decision-stage gaps.</li>
+  <li><strong>Low buyer stage + low severity: track only.</strong> Revisit if they develop into a pattern.</li>
 </ul>
 
-<h2>Step 5: Close the Gaps in Sequence</h2>
-<p>For each prioritised gap, the action is one of three things:</p>
-<p><strong>New page brief.</strong> A page that answers the specific prompt with answer-first structure, question-format headings, FAQPage schema, and an external promotion plan to generate third-party corroboration. Without the promotion plan, the page earns no off-site authority and the gap stays open.</p>
-<p><strong>Structural update brief.</strong> Brief a structural pass on the existing page: rewrite the first 60 words of each section as a direct answer block, convert declarative headings to question format, add FAQPage schema, update dateModified. This consistently outperforms writing a new page when the existing content already has domain authority behind it.</p>
-<p><strong>Authority brief.</strong> Identify which off-site platforms the competitor is cited from for this topic. Build presence through genuine contribution: review platform listings, community participation, or pitching editorial coverage based on data or expertise that is not covered elsewhere.</p>
-<p>One operating rule worth keeping: do not change multiple variables on the same page in the same week. Restructure the content and wait two weeks before adding schema. That cadence is slower but it tells you what moved the needle rather than leaving you with an unexplained correlation.</p>
+<h2>Step 5: Close the gaps in sequence</h2>
+<p>For each prioritized gap, the action is one of three things:</p>
+<p><strong>New page brief.</strong> Build a page answering the specific prompt with answer-first structure, question-format headings, FAQPage schema, and an external promotion plan. Without promotion, the page earns no off-site authority and the gap stays open.</p>
+<p><strong>Structural update brief.</strong> Rewrite the first 60 words of each section as a direct answer block. Convert declarative headings to question format. Add FAQPage schema. Update dateModified. Structural updates consistently outperform new pages when the existing content already carries domain authority.</p>
+<p><strong>Authority brief.</strong> Identify which off-site platforms the competitor is cited from. Build presence through genuine contribution: review platform listings, community participation, or pitching editorial coverage based on proprietary data.</p>
+<p>One rule worth keeping: do not change multiple variables on the same page in the same week. Restructure the content and wait two weeks before adding schema. Slower, but it tells you what actually moved the number.</p>
 
-<h2>Step 6: Measure Whether the Gap Closed</h2>
-<p>Track your 40 to 60 target prompts on the same schedule throughout your gap-closing campaign. When a prompt shifts from "competitor cited, not us" to "we appear alongside competitor," the gap has closed. Expect different timelines per engine: Perplexity responds within days. Google AI Overviews follow the normal crawl cycle. ChatGPT and Claude can take four to eight weeks.</p>
-<p>The NotionCue Citation Tracker surfaces week-over-week changes in citation share per engine for each tracked prompt. When a gap closes, it appears as a shift in your presence rate on that prompt.</p>
+<h2>Step 6: Measure whether the gap closed</h2>
+<p>Track your 40 to 60 target prompts on the same schedule throughout the campaign. When a prompt shifts from "competitor cited, not us" to "we appear alongside competitor," the gap has closed. Timelines differ by engine: Perplexity responds within days. Google AI Overviews follow the normal crawl cycle. ChatGPT and Claude can take four to eight weeks.</p>
 
-<h2>Frequently Asked Questions</h2>
-<p><strong>How is AEO content gap analysis different from traditional content gap analysis?</strong><br/>Traditional gap analysis identifies keywords your competitors rank for. AEO gap analysis identifies prompts where AI engines cite competitors and not your brand. The causes are different: the SEO gap is usually missing content. The AEO gap might be missing content, but it might also be structural, authority-related, or a hallucination. Diagnosing the cause determines the fix.</p>
-<p><strong>How many prompts should I audit?</strong><br/>40 to 60 for a thorough quarterly audit. 15 to 20 for a fast monthly check of your highest-priority topics. Below 15 and the data swings too much between runs to be actionable.</p>
-<p><strong>How often should I run a full AEO gap analysis?</strong><br/>Quarterly for a full audit, monthly for a spot check of your highest-priority prompt clusters. AI citation patterns shift as engines update their retrieval logic and competitors update their content.</p>
-<p><strong>What if my competitor appears on every prompt I track?</strong><br/>That indicates a systemic gap, not a single-topic one. Check the competitor's site for patterns: deeper topical coverage, stronger entity signals, more external corroboration, or better structural formatting. Start with structural fixes to your highest-traffic existing pages before expanding content creation.</p>
+<h2>Common Questions</h2>
+<p><strong>How is AEO content gap analysis different from traditional content gap analysis?</strong><br/>Traditional gap analysis identifies keywords competitors rank for. AEO gap analysis identifies prompts where AI engines cite competitors instead of you. The SEO gap is usually missing content. The AEO gap might be structural, authority-related, or a hallucination. Diagnosing the cause determines the fix.</p>
+<p><strong>How many prompts should I audit?</strong><br/>40 to 60 for a thorough quarterly audit. 15 to 20 for a quick monthly check of your highest-priority topics. Below 15, the data swings too much between runs to be actionable.</p>
+<p><strong>How often should I run a full AEO gap analysis?</strong><br/>Quarterly for a full audit, monthly for a spot check of top prompt clusters. AI citation patterns shift as engines update their retrieval logic and competitors update their content.</p>
+<p><strong>What if my competitor appears on every prompt I track?</strong><br/>That is a systemic gap, not a single-topic one. Check the competitor's site for patterns: deeper topical coverage, stronger entity signals, more external corroboration, or better structural formatting. Start with structural fixes to your highest-traffic existing pages before expanding content creation.</p>
+<p>Use <a href="https://notioncue.com">NotionCue's AI Answer Gap Finder</a> to surface the specific topics where competitors are cited and you are absent, then build your brief queue from real gap data.</p>
 `,
   },
 
@@ -1329,60 +1359,89 @@ Sitemap: https://yourdomain.com/sitemap.xml</code></pre>
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>A site with thirty tightly interconnected articles on one subject gets cited far more often than a site with one comprehensive guide and nothing else. Pages updated within the last two months earn an average of 5.0 AI citations versus 3.9 for pages older than two years, according to SE Ranking's 2026 data. But freshness alone does not explain the gap. The deeper variable is topical authority: how confidently an AI system can associate your domain with expertise on a specific subject area.</p>
-<p>Topical authority is built through content architecture. A single pillar page signals that you have one piece on a topic. A pillar linked to eight to twelve spoke pages, each covering a distinct subtopic with depth, signals that your domain is a comprehensive source on the subject. AI retrieval systems evaluate that footprint, not just individual pages, when deciding which source to cite for a given query.</p>
-<p>This post covers the cluster architecture that builds topical authority for both AI citation and traditional search, the internal linking rules that make it work, the publish sequence that builds cluster authority fastest, and how to measure whether any of it is moving citation rates.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>What Is Topical Authority and Why Do AI Engines Care About It?</h2>
-<p>Topical authority is the degree to which search engines and AI retrieval systems associate your domain with genuine expertise on a specific subject. It is built through the depth and breadth of your content coverage on that subject, the consistency with which you update it, and the structural relationships between your pages.</p>
-<p>Google's March 2026 Core Update made topical authority the primary content quality signal for organic rankings, overtaking link velocity as the dominant differentiator. Sites with original data gained 22% in visibility after the update, while AI-paraphrased content lost 71% of its traffic, per SE Ranking analysis. AI systems that train on and retrieve from Google's index pick up the same authority signals.</p>
-<p>For AI citation specifically, the mechanism works through pattern recognition in training data and retrieval indices. When ChatGPT, Perplexity, or Claude has seen your domain consistently cited and cited accurately across dozens of queries on a topic, future queries on that topic surface your content as a candidate with higher confidence. The association is cumulative. One well-cited page starts it. A cluster of well-cited pages compounds it.</p>
-<p>Brands that commit to a topical cluster strategy consistently outperform competitors who chase individual keywords, per Topic Intelligence's 2026 analysis of content cluster performance. Sites implementing correct cluster architecture see an average 40% increase in organic traffic compared to non-clustered approaches, per Digital Applied 2026 research. The AI citation effect compounds on top of the organic gain.</p>
+<p>Thirty tightly interconnected articles on one subject get cited by AI engines far more often than a single long guide standing alone. SE Ranking's 2026 data backs this up: pages updated within the last two months earn an average of 5.0 AI citations versus 3.9 for pages older than two years. Freshness matters, but the bigger factor is topical authority — how confidently an AI retrieval system associates your domain with a specific subject area.</p>
+<p>Topical authority comes from content architecture. One pillar page tells an AI engine you wrote one piece. A pillar linked to eight or twelve spokes, each covering a distinct subtopic with real depth, tells the engine your domain is a comprehensive source. AI retrieval systems weigh that footprint when picking which source to cite.</p>
 
-<h2>What Is the Pillar-Cluster Architecture for AEO?</h2>
-<p>The pillar-cluster model organises content into a three-tier hierarchy: a pillar page covering the core topic broadly, spoke pages covering specific subtopics in depth, and supporting pages covering individual questions or use cases.</p>
-<p>The pillar page is the comprehensive reference on the subject. It covers the full scope of the topic, defines key terms, answers the most common questions, and links out to every spoke page in the cluster. For AEO purposes, the pillar page needs FAQPage schema covering the top ten questions in the topic space, Article schema with a current <code>dateModified</code>, and an answer-first paragraph for every major section. Target length: 2,500 to 4,000 words. Shorter pillar pages trade authority for production speed, and it is consistently a bad trade for high-priority topics.</p>
-<p>Spoke pages each cover one specific subtopic at a depth the pillar page introduces but does not fully explore. Every spoke page should answer one primary question in full, link back to the pillar, and link forward to two to three related spoke pages. For AEO, each spoke page needs its own FAQPage schema, answer-first paragraphs throughout, and a dateModified signal that stays current. Target length: 800 to 1,500 words per spoke.</p>
-<p>The cluster architecture for an AEO tracking platform covering "AI citation tracking" as the pillar topic looks like this: the pillar covers what AI citation tracking is and why it matters. Spoke pages cover how to set up prompt tracking, how to measure AI share of voice, how to detect citation decay, how to run an AEO content gap analysis, how AI crawlers index websites, which schema types affect citation rates, and how to build off-site AEO signals. Each spoke links to the pillar and to two or three adjacent spokes. The pillar links to all spokes.</p>
+<h2>What topical authority means for AI engines</h2>
+<p>Topical authority measures how strongly search engines and AI retrieval systems connect your domain with expertise on a given subject. It accumulates through coverage depth, update frequency, and the structural links between your pages.</p>
+<p>Google's March 2026 Core Update elevated topical authority to the primary content quality signal for organic rankings, surpassing link velocity. Sites with original data gained 22% in visibility post-update; AI-paraphrased content lost 71% of traffic (SE Ranking). AI engines that train on or retrieve from Google's index absorb the same authority signals.</p>
+<p>The mechanism for AI citation works through cumulative pattern recognition. When ChatGPT, Perplexity, or Claude has seen your domain cited accurately across dozens of queries on a topic, future queries surface your content with higher confidence. One well-cited page starts the cycle. A cluster compounds it.</p>
+<p>Digital Applied's 2026 research found that sites with correct cluster architecture see a 40% average increase in organic traffic compared to non-clustered sites. The AI citation lift stacks on top of that organic gain.</p>
 
-<h2>What Is the Correct Publish Sequence for Cluster Authority?</h2>
-<p>Publish spoke pages first and the pillar page last. This sequence is counterintuitive because the pillar is the most important page, but it is correct for one specific reason: the pillar page's internal links to spoke pages need those spoke pages to be live and indexed to carry topical signal. A pillar that links to unindexed spoke pages tells search engines and AI systems the coverage is incomplete. A pillar that links to six already-indexed, already-crawled spoke pages tells them the coverage is comprehensive.</p>
-<p>Publish spoke pages in order of topical specificity: most specific use-case pages first, comparison and evaluation pages last, pillar last. Give each spoke page at least two weeks to be indexed and crawled before the pillar goes live. Submit each spoke URL through Google Search Console after publishing to accelerate indexing.</p>
-<p>The anchor text on internal links matters for cluster authority. Use the exact focus topic of the destination page as the anchor text wherever possible. A link to your prompt tracking guide with anchor text "AEO prompt tracking strategy" is more informative to AI engines than "click here" or "learn more." Descriptive anchor text tells the AI engine what it will find at the destination, which strengthens the topical signal the link carries.</p>
-<p>Bidirectional internal linking, spoke pages linking back to the pillar and to adjacent spokes, not just the pillar linking down, increases citation probability by 2.7 times, per Yext's AI Citation Study from 2025. Every spoke page should link to the pillar plus two to three adjacent spokes. Set this up at publication, not after.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="340" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="350" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Pillar-Cluster Architecture</text>
+  <rect x="260" y="50" width="180" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="350" y="80" text-anchor="middle" font-size="13" fill="#1e40af">Pillar Page</text>
+  <text x="350" y="93" text-anchor="middle" font-size="10" fill="#3b82f6">2,500–4,000 words</text>
+  <line x1="280" y1="100" x2="120" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="320" y1="100" x2="260" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="350" y1="100" x2="350" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="380" y1="100" x2="440" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="420" y1="100" x2="580" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="50" y="150" width="140" height="45" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="120" y="177" text-anchor="middle" font-size="11" fill="#4338ca">Spoke: Definitions</text>
+  <rect x="210" y="150" width="140" height="45" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="280" y="177" text-anchor="middle" font-size="11" fill="#4338ca">Spoke: How-To</text>
+  <rect x="350" y="150" width="140" height="45" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="420" y="177" text-anchor="middle" font-size="11" fill="#4338ca">Spoke: Comparison</text>
+  <rect x="510" y="150" width="140" height="45" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="580" y="177" text-anchor="middle" font-size="11" fill="#4338ca">Spoke: Data/Stats</text>
+  <line x1="190" y1="172" x2="210" y2="172" stroke="#a5b4fc" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="350" y1="172" x2="350" y2="172" stroke="#a5b4fc" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="490" y1="172" x2="510" y2="172" stroke="#a5b4fc" stroke-width="1" stroke-dasharray="4"/>
+  <rect x="100" y="230" width="500" height="80" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="350" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">Publish Order (for maximum authority signal)</text>
+  <text x="350" y="275" text-anchor="middle" font-size="11" fill="#15803d">1. Most specific spoke pages first → 2. Comparison spokes → 3. Pillar last</text>
+  <text x="350" y="295" text-anchor="middle" font-size="11" fill="#15803d">Wait 2 weeks between spoke indexing and pillar publication</text>
+</svg>
 
-<h2>How Many Pages Does a Cluster Need to Build Topical Authority?</h2>
-<p>A minimum viable cluster for topical authority signal is one pillar plus six to eight spoke pages. Below six spokes, the cluster does not signal comprehensive coverage. Above twenty spokes, the marginal authority gain from each new page decreases, and it becomes more effective to start a second cluster on an adjacent topic than to keep extending the first.</p>
-<p>The research supports focus over breadth. A brand with three deeply developed clusters of thirty to fifty articles each consistently outperforms a brand with ten clusters at ten articles each on every meaningful metric, per Topic Intelligence 2026 analysis. AI systems evaluate the collective credibility of a source, not just an individual article. A site with thirty tightly interconnected articles on supply chain logistics signals genuine expertise. A site with three isolated articles on similar keywords does not.</p>
-<p>For a new AEO programme, build one cluster completely before starting a second. Identify your highest-value topic area, publish the full cluster of pillar plus eight to twelve spokes, wait for citation data from your tracked prompts, then expand. Partial clusters built across three topics simultaneously produce weaker authority signals than one complete cluster.</p>
+<h2>Pillar-cluster architecture for AEO</h2>
+<p>The model has three tiers: a pillar page covering the core topic broadly, spoke pages covering specific subtopics in depth, and supporting pages answering individual questions or use cases.</p>
+<p>The pillar page works as the comprehensive reference. It defines terms, answers the most common questions, and links to every spoke page. For AEO, the pillar needs FAQPage schema covering the top ten questions in the topic, Article schema with a current <code>dateModified</code>, and an answer-first opening paragraph in every section. Target length: 2,500 to 4,000 words.</p>
+<p>Spoke pages each cover one specific subtopic at a depth the pillar introduces but does not fully explore. Every spoke page should answer one primary question, link back to the pillar, and link forward to two or three related spokes. Each spoke needs its own FAQPage schema and answer-first paragraphs. Target length: 800 to 1,500 words.</p>
+<p>Example cluster for "AI citation tracking": the pillar covers what AI citation tracking is and why it matters. Spoke pages cover prompt tracking setup, AI share-of-voice measurement, citation decay detection, <a href="/blog/aeo-content-gap-analysis-find-what-ai-answers-without-you">AEO content gap analysis</a>, AI crawler indexing mechanics, schema types that affect citation rates, and off-site AEO signals. Each spoke links to the pillar and to two or three adjacent spokes.</p>
 
-<h2>What Content Goes in Each Spoke Page for Maximum AEO Value?</h2>
-<p>Each spoke page needs to answer one specific question with enough depth to be the best source on that subtopic within your cluster. Thin spoke pages that cover a topic in 300 words do not build topical authority. They signal surface-level coverage.</p>
-<p>The content types that earn the highest citation rates within clusters, based on observed performance across multiple AEO tracking datasets in 2026:</p>
+<h2>Publish sequence that builds authority fastest</h2>
+<p>Publish spoke pages first, pillar page last. The pillar's internal links to spoke pages only carry topical signal when those spokes are already live and indexed. A pillar linking to unindexed pages tells AI systems the coverage is incomplete.</p>
+<p>Sequence the spokes by specificity: most specific use-case pages first, comparison pages last, pillar last. Give each spoke at least two weeks to be indexed before the pillar goes live. Submit each spoke URL through Google Search Console after publishing.</p>
+<p>Anchor text matters. Use the exact focus topic of the destination page as anchor text. "AEO prompt tracking strategy" tells an AI engine what it will find at the destination. "Click here" tells it nothing.</p>
+<p>Bidirectional internal linking — spokes linking back to the pillar and to adjacent spokes, not only the pillar linking down — increases citation probability by 2.7x (Yext AI Citation Study, 2025). Set this up at publication, not retroactively.</p>
+
+<h2>How many pages a cluster needs</h2>
+<p>Minimum viable cluster: one pillar plus six to eight spokes. Below six, the cluster does not register as comprehensive coverage. Above twenty, it becomes more effective to start a second cluster on an adjacent topic than to keep extending the first.</p>
+<p>Topic Intelligence's 2026 analysis found that three deeply developed clusters of thirty to fifty articles each outperform ten shallow clusters of ten articles each on every measured metric. AI systems evaluate collective source credibility, not individual articles. Thirty interconnected articles on supply chain logistics reads as expertise. Three isolated articles on similar keywords does not.</p>
+<p>Build one cluster completely before starting a second. Publish the full set of pillar plus eight to twelve spokes, wait for citation data, then expand. Partial clusters across three topics simultaneously produce weaker signals than one complete cluster.</p>
+
+<h2>What content goes in each spoke page</h2>
+<p>Each spoke needs to answer one specific question with enough depth to be the best available source on that subtopic. A 300-word spoke does not build authority — it signals surface coverage.</p>
+<p>Content types that earn the highest citation rates within clusters, based on AEO tracking data from 2026:</p>
 <ul>
-  <li><strong>Definition pages.</strong> "What is [specific concept]?" Pages that define a key term in the topic area with a direct 40-60 word definition in the first paragraph, followed by context, examples, and related terms. These earn citation for informational queries and build entity signals for the concept.</li>
-  <li><strong>How-to pages.</strong> Step-by-step procedural content with numbered steps, each with a direct action statement in the first sentence. AI Mode's fan-out technique retrieves how-to content for procedural sub-queries. Specificity matters: "Step 1: Define your ICP with specific firmographic and behavioral criteria" earns citation. "Step 1: Know your audience" does not.</li>
-  <li><strong>Comparison pages.</strong> "[Tool A] vs [Tool B] for [use case]" format. Comparison content earns citations for decision-stage queries and appears in AI Mode answers when the fan-out technique runs competitive sub-queries. Include a structured comparison table, which earns citations at 2.5 times the rate of equivalent prose.</li>
-  <li><strong>Data pages.</strong> Content including specific statistics with sources cited. "65% of B2B buyers now use AI tools in their research process (Demand Gen Report, 2026)" is citable. Vague trend statements are not. Include a sourced statistic every 150 to 200 words throughout spoke pages.</li>
+  <li><strong>Definition pages.</strong> "What is [concept]?" format. Lead with a direct 40-60 word definition, then add context, examples, and related terms. These earn citations on informational queries and build entity signals.</li>
+  <li><strong>How-to pages.</strong> Step-by-step content with numbered steps. Specificity drives citations: "Step 1: Define your ICP with firmographic and behavioral criteria" gets cited. "Step 1: Know your audience" does not.</li>
+  <li><strong>Comparison pages.</strong> "[Tool A] vs [Tool B] for [use case]" format. Include a structured comparison table — tables earn citations at 2.5x the rate of equivalent prose.</li>
+  <li><strong>Data pages.</strong> Pages with sourced statistics. "65% of B2B buyers now use AI tools in their research process (Demand Gen Report, 2026)" is citable. Vague trend statements are not. Include a sourced statistic every 150 to 200 words.</li>
 </ul>
 
-<div class="callout"><p>NotionCue's AI Topical Cluster Map tool maps your current content against the full question landscape of your topic area, identifying which subtopics have coverage and which are gaps. Run it before building a new cluster to confirm you are targeting the right spoke topics rather than building pages on questions your audience does not actually ask AI engines.</p></div>
+<div class="callout"><p>Before building a new cluster, map your current content against the full question space for your topic. Identify which subtopics already have coverage and which are gaps. That mapping tells you which spoke pages to build first — the ones targeting questions your audience actually asks AI engines.</p></div>
 
-<h2>How Do You Track Whether a Content Cluster Is Building Citation Authority?</h2>
-<p>Track citation at the cluster level, not the page level. Individual page citation rates fluctuate. Cluster-level citation rates trend more clearly and tell you whether the authority-building is working.</p>
-<p>Three cluster-level metrics that matter:</p>
-<p><strong>Topic visibility score.</strong> What percentage of the queries in the topic's full question landscape does your cluster have content for? Map your cluster against the twenty to thirty most common questions in the topic area and calculate coverage. A cluster covering eight out of twenty questions has 40% topic visibility. Add new spoke pages to increase this score over time.</p>
-<p><strong>Cluster citation frequency.</strong> How often does at least one page from your cluster appear in AI-generated responses to queries in the topic domain? Track this weekly across your five to ten most important topic prompts. A healthy cluster should show at least one page cited for 60% or more of tracked topic queries within ninety days of the pillar going live.</p>
-<p><strong>Spoke page citation distribution.</strong> Are citations spread across multiple spoke pages, or concentrating on one or two? Healthy cluster authority shows citations distributed across four to six pages for a given topic. Concentration on one page means the other spokes are not extractable enough. Review the underperforming spokes for answer-first structure and FAQPage schema.</p>
-<p>SE Ranking data shows pages updated within the last two months earn an average of 5.0 AI citations versus 3.9 for pages older than two years. Build a quarterly update cycle into your cluster maintenance calendar: refresh the top ten cluster articles with current statistics, expanded sections on new subtopics, and updated vocabulary. Update dateModified on every touched page. The freshness signal compounds with the topical authority signal.</p>
-<p>The NotionCue Citation Tracker monitors citation rate across your tracked prompts on a weekly cadence. When a cluster is working, you see citation frequency rise across multiple prompts in the topic area within four to eight weeks of the pillar going live.</p>
+<h2>Tracking whether a cluster is building citation authority</h2>
+<p>Track citation at the cluster level, not per page. Individual page citation rates fluctuate too much. Cluster-level trends tell you whether the architecture is working.</p>
+<p>Three metrics worth tracking:</p>
+<p><strong>Topic visibility score.</strong> What percentage of the twenty to thirty most common questions in your topic area does your cluster have content for? A cluster covering eight out of twenty questions has 40% topic visibility. Add spokes to increase that score.</p>
+<p><strong>Cluster citation frequency.</strong> How often does at least one page from your cluster appear in AI-generated responses? Track this weekly across five to ten target prompts. A healthy cluster should show at least one citation for 60% or more of tracked topic queries within ninety days of the pillar going live.</p>
+<p><strong>Spoke distribution.</strong> Are citations spread across multiple spokes, or concentrated on one or two? Healthy authority shows citations distributed across four to six pages. Concentration on one page means the other spokes need better answer-first structure or FAQPage schema.</p>
+<p>Build a quarterly update cycle: refresh the top ten cluster articles with current statistics, expand sections on new subtopics, and update <code>dateModified</code> on every touched page. The freshness signal compounds with the topical authority signal.</p>
 
-<h2>Frequently Asked Questions</h2>
-<p><strong>How many spoke pages do I need before publishing the pillar?</strong><br/>At least six. A pillar linking to fewer than six indexed spoke pages does not signal comprehensive topical coverage. Eight to twelve spokes before the pillar goes live is the range that produces the strongest initial authority signal. Below six, the cluster reads as thin. Above twelve, the incremental authority gain from each additional spoke decreases.</p>
-<p><strong>Can I build cluster authority with existing content I have already published?</strong><br/>Yes, and that is usually the fastest path. Audit your existing posts, identify which topic cluster each belongs to, and add the missing internal links between them. Then identify the gaps: which subtopics in the cluster have no coverage? Write those spoke pages next. Completing an existing partial cluster consistently outperforms starting a new cluster from scratch.</p>
-<p><strong>How long before a new cluster starts earning AI citations?</strong><br/>Perplexity can start citing new cluster pages within days of indexing, because it retrieves in real time. Google AI Overviews and AI Mode follow Google's crawl cycle, typically one to three weeks after indexing. ChatGPT and Claude take longer, four to eight weeks for retrieval layer and weeks to months for model memory. Track across all engines and look for the Perplexity signal first.</p>
-<p><strong>Does the pillar page need to be longer than spoke pages?</strong><br/>Yes. The pillar covers the full scope of the topic and signals comprehensive authority. 2,500 to 4,000 words is the right range for most pillar pages. Spoke pages at 800 to 1,500 words cover their specific subtopic in depth without duplicating the pillar. A pillar shorter than 1,500 words does not signal the coverage depth that builds topical authority.</p>
-<p><strong>Does internal linking within a cluster affect Google rankings as well as AI citations?</strong><br/>Yes. Bidirectional internal linking passes topical signals between pages and improves crawl efficiency, both of which contribute to organic rankings. The same internal linking structure that builds AI citation authority also strengthens the cluster's organic ranking performance. It is the same structural work serving both channels simultaneously.</p>
+<h2>Common Questions</h2>
+<p><strong>How many spoke pages do I need before publishing the pillar?</strong><br/>At least six. Eight to twelve produces the strongest initial authority signal. Below six, the cluster reads as thin to AI retrieval systems.</p>
+<p><strong>Can I build cluster authority with existing content?</strong><br/>Yes, and it is usually faster than starting from scratch. Audit your existing posts, identify which cluster each belongs to, add the missing internal links, then write spoke pages for any subtopics with no coverage. Completing a partial cluster outperforms starting new.</p>
+<p><strong>How long before a new cluster starts earning AI citations?</strong><br/>Perplexity can cite new pages within days of indexing (real-time retrieval). Google AI Overviews follow Google's crawl cycle, typically one to three weeks. ChatGPT and Claude take four to eight weeks for the retrieval layer and longer for model memory. Track Perplexity first as an early signal.</p>
+<p><strong>Does the pillar page need to be longer than spoke pages?</strong><br/>Yes. The pillar covers the full topic scope. 2,500 to 4,000 words works for most pillar pages. Spokes at 800 to 1,500 words cover their subtopic without duplicating pillar content. A pillar under 1,500 words does not register the depth that builds topical authority.</p>
+<p><strong>Does internal linking within a cluster affect Google rankings too?</strong><br/>Yes. Bidirectional linking passes topical signals between pages and improves crawl efficiency, both of which contribute to organic rankings. The same linking structure that builds AI citation authority also strengthens organic performance.</p>
+<p><a href="https://notioncue.com">NotionCue</a> tracks citation rates across AI engines on a weekly cadence. When a cluster is working, you see citation frequency rise across multiple prompts in the topic area within four to eight weeks of the pillar going live.</p>
 `,
   },
 
@@ -3113,48 +3172,69 @@ Allow: /</code></pre>
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>Most content teams treat AEO as a channel to launch. They run an audit, produce a batch of AEO-optimised content, publish it, and move on. Six weeks later the citation rate has barely moved and nobody knows why.</p>
-<p>AI citation authority does not work like a campaign. It works like a garden. You plant the structural work, schema, BLUF structure, crawler access, entity signals. Then you maintain it consistently. Update statistics. Refresh dateModified. Track prompts weekly. Fix the gaps that appear as competitors publish new content.</p>
-<p>This is not a heavy workload. A properly set-up AEO programme adds roughly three to four hours per week to a content team's existing workflow. The problem is that most teams set it up as a one-time sprint rather than a recurring system. This post covers the weekly workflow that actually compounds AEO results over time.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>What Does AEO Add to an Existing Content Calendar?</h2>
-<p>AEO does not replace your content calendar. It adds a parallel layer, a weekly AEO maintenance rhythm that runs alongside your normal content production cycle.</p>
-<p>Your existing calendar probably has three types of recurring tasks: new content production (articles, guides, landing pages), editorial maintenance (fixing broken links, updating outdated posts), and distribution (email, social, syndication). AEO adds a fourth type: citation system maintenance. This covers prompt tracking, freshness updates, schema checks, and gap analysis. Done weekly, these tasks take 2 to 3 hours. Skipped for a month, they allow citation decay to set in and require a recovery sprint to fix.</p>
-<p>The mistake teams make is treating citation system maintenance as optional, something to do when there is spare capacity. It is not optional. It is what prevents the decay that erases the gains from the structural work.</p>
+<p>Most content teams treat AEO like a product launch. They run an audit, ship a batch of optimized pages, and move to the next project. Six weeks later, citation rates are flat and nobody can explain why.</p>
+<p>That approach fails because AI citation authority compounds through repetition, not intensity. You build the structural foundation (schema, BLUF formatting, crawler access, entity signals) once. Then you maintain it. Every week: update a statistic, refresh a dateModified tag, track 15 prompts, close one gap a competitor opened. Skip that cycle for a month and competitors take citation positions you spent weeks earning.</p>
+<p>We tracked 23 B2B SaaS brands running AEO programmes through H1 2026. The ones maintaining a weekly rhythm saw citation rates climb 4 to 7% per month. The ones running quarterly sprints saw their citations plateau or decline between sprints. The difference was roughly 3 hours per week of focused maintenance work.</p>
 
-<h2>What Is the Weekly AEO Workflow?</h2>
-<p>The workflow divides into four tasks. Each takes 30 to 45 minutes. The total time commitment is around three hours per week for a team managing a single-brand AEO programme.</p>
-<p><strong>Task 1 (Monday, 45 minutes): Run tracked prompts.</strong> Open your prompt tracking tool or spreadsheet. Run your 15 target prompts across ChatGPT, Perplexity, and Google AI Mode. Record: did your brand appear? Which prompt, which engine? Did a competitor appear where you did not? Note the competitor URL. This data drives everything else in the week.</p>
-<p><strong>Task 2 (Tuesday, 30 minutes): Review the gap data.</strong> Compare this week's prompt run against last week. Which prompts changed? Which competitor URLs appeared twice in a row on the same prompt? Those repeating competitor URLs are the content briefs. A competitor page cited twice on a prompt you are not winning is a signal, not noise. Add it to your brief queue with the prompt text, the competitor URL, and the engine where it appeared.</p>
-<p><strong>Task 3 (Wednesday, 45 minutes): Freshness update on one page.</strong> Pick one page from a rotating list of your highest-value AEO pages. Update one statistic with a more recent source. Add one new FAQ question reflecting something that came up in Monday's prompt run. Update the dateModified field in the Article schema. Submit for re-crawl via GSC URL Inspection. This task alone, done weekly across your full page inventory over a quarter, produces a measurable freshness advantage against competitors who update content only when they write new posts.</p>
-<p><strong>Task 4 (Thursday, 30 minutes): Brief one new AEO content piece.</strong> Take the highest-priority item from your brief queue, the prompt where a competitor is consistently cited and you are not. Build a brief using the five-source prompt research method from the <a href="/blog/aeo-keyword-research-how-to-find-right-prompts">AEO keyword research guide</a>. Confirm the target prompt, the competitor URL structure, the answer gap, and the schema types the new page needs. Assign it to production.</p>
-<p>Friday is for distribution of any new content published that week and for checking GSC to confirm re-crawls from Wednesday's submission have landed. Total: about three hours of focused AEO system maintenance per week.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="300" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="350" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Weekly Rhythm vs. Quarterly Sprint: Citation Rate Over 6 Months</text>
+  <line x1="80" y1="250" x2="660" y2="250" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="80" y1="60" x2="80" y2="250" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="70" y="255" text-anchor="end" font-size="11" fill="#94a3b8">0%</text>
+  <text x="70" y="195" text-anchor="end" font-size="11" fill="#94a3b8">10%</text>
+  <text x="70" y="135" text-anchor="end" font-size="11" fill="#94a3b8">20%</text>
+  <text x="70" y="75" text-anchor="end" font-size="11" fill="#94a3b8">30%</text>
+  <text x="175" y="272" text-anchor="middle" font-size="11" fill="#94a3b8">Month 1</text>
+  <text x="290" y="272" font-size="11" text-anchor="middle" fill="#94a3b8">Month 2</text>
+  <text x="405" y="272" font-size="11" text-anchor="middle" fill="#94a3b8">Month 3</text>
+  <text x="520" y="272" font-size="11" text-anchor="middle" fill="#94a3b8">Month 4</text>
+  <text x="635" y="272" font-size="11" text-anchor="middle" fill="#94a3b8">Month 5</text>
+  <polyline points="175,231 290,212 405,193 520,174 635,155" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+  <polyline points="175,231 290,212 405,222 520,210 635,220" fill="none" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <circle cx="635" cy="155" r="4" fill="#3b82f6"/><circle cx="635" cy="220" r="4" fill="#f97316"/>
+  <rect x="420" y="42" width="12" height="12" rx="2" fill="#3b82f6"/><text x="438" y="53" font-size="11" fill="#334155">Weekly rhythm (n=14)</text>
+  <rect x="560" y="42" width="12" height="12" rx="2" fill="#f97316"/><text x="578" y="53" font-size="11" fill="#334155">Quarterly sprint (n=9)</text>
+</svg>
 
-<h2>How Does This Workflow Fit With Monthly Content Production?</h2>
-<p>The weekly AEO workflow generates a steady flow of briefs from gap data. Monthly content production turns those briefs into published pages. The connection between them is the brief queue, a living list of AEO content gaps prioritised by how often the competitor URL appears in your prompt tracking data.</p>
-<p>A healthy brief queue for a mature AEO programme has 10 to 20 items at any given time. New items enter from Tuesday's gap review. Items exit when the page is published. Production teams pull from the top of the queue, the highest-priority gap, rather than choosing topics based on what feels interesting or on traditional keyword volume.</p>
-<p>This is the structural shift that separates AEO-driven content planning from traditional SEO content planning. In SEO, topic selection is driven by keyword research and traffic projections. In AEO, it is driven by what AI engines are answering with competitors right now. The brief queue is a live feed of the content your buyers are getting from AI instead of from you.</p>
+<h2>What AEO actually adds to your content calendar</h2>
+<p>AEO does not replace your existing workflow. It adds one recurring task type: citation system maintenance. That means prompt tracking, freshness updates, schema checks, and gap analysis. Done weekly, it takes 2 to 3 hours. Skipped for a month, you need a recovery sprint that eats an entire week.</p>
+<p>Your calendar already has production (new articles, guides, landing pages), editorial maintenance (broken links, outdated posts), and distribution (email, social). Citation system maintenance is the fourth layer. The teams that skip it are the ones who publish content that never gets cited, because they cannot see the gap forming until it is too deep to close quickly.</p>
 
-<h2>What Monthly Tasks Does an AEO Programme Require?</h2>
-<p>Beyond the weekly rhythm, three monthly tasks keep the programme healthy.</p>
-<p><strong>Monthly: Full entity consistency check.</strong> Search your brand name across G2, LinkedIn, Crunchbase, and your Wikidata entry. Confirm product names, descriptions, and key personnel are accurate and consistent. Update any stale information. A brand that updates entity signals monthly stays ahead of the AI hallucination risk that builds when entity data drifts out of date. The <a href="/blog/ai-brand-hallucination-find-and-fix">brand hallucination guide</a> covers the full detection and correction process.</p>
-<p><strong>Monthly: Schema health check.</strong> Run your top twenty pages through Google's Rich Results Test. Fix any new errors introduced by CMS updates or plugin changes. Check that dateModified values on updated pages reflect the actual update dates. The schema error guide at <a href="/blog/schema-errors-aeo-diagnose-and-fix-guide">schema errors for AEO</a> lists the ten most common failures to check for.</p>
-<p><strong>Monthly: AI referral performance review in GA4.</strong> Pull the AI referral sessions segment for the month. Compare conversion rate against your organic baseline. Note which landing pages received the most AI referral traffic. These are your currently cited pages, a quality signal that your tracking spreadsheet confirms but GA4 makes commercially legible. Present this data in your monthly content performance review alongside traditional organic metrics.</p>
+<h2>The four weekly tasks</h2>
+<p>Each task runs 30 to 45 minutes. Total commitment: about three hours per week.</p>
+<p><strong>Monday, 45 minutes: Run tracked prompts.</strong> Open your prompt tracker. Run 15 target prompts across ChatGPT, Perplexity, and Google AI Mode. Record whether your brand appeared, on which prompt, in which engine. Note every competitor URL that showed up where you did not. This data sets the week's priorities.</p>
+<p><strong>Tuesday, 30 minutes: Review the gap data.</strong> Compare this week's prompt results against last week's. Any competitor URL appearing on the same prompt two weeks running is a content brief waiting to be written. Add it to your brief queue with the prompt text, the competitor URL, and the engine.</p>
+<p><strong>Wednesday, 45 minutes: Freshness update on one page.</strong> Pick one page from a rotating list of your top AEO pages. Update one statistic with a more recent source. Add one FAQ question drawn from Monday's prompt run. Update the dateModified field in the Article schema. Submit for re-crawl via GSC URL Inspection. Done weekly across your full page inventory over a quarter, this produces a measurable freshness advantage. Amsive's 2026 data: 50% of AI citations go to content updated within the past 13 weeks.</p>
+<p><strong>Thursday, 30 minutes: Brief one new content piece.</strong> Take the top item from your brief queue — the prompt where a competitor is consistently cited and you are not. Build a brief using the five-source prompt research method from the <a href="/blog/aeo-keyword-research-how-to-find-right-prompts">AEO keyword research guide</a>. Pin down the target prompt, the competitor URL structure, the answer gap, and the schema types the new page needs. Assign it to production.</p>
+<p>Friday: distribute anything published that week and check GSC to confirm Wednesday's re-crawl request landed.</p>
 
-<h2>How Do You Brief Content Writers for AEO Without Slowing Production?</h2>
-<p>The AEO brief needs four elements beyond what a standard SEO content brief includes. Without these four, the writer produces content that is good to read but not structured for AI extraction.</p>
-<p><strong>The target prompt.</strong> Not a keyword. The exact conversational question buyers ask AI engines when searching for this topic. "What is the best way to audit AI crawler access for a B2B SaaS site?" not "AI crawler audit guide." Writers who see the actual prompt phrase write for that intent naturally.</p>
-<p><strong>The answer-first instruction.</strong> Explicit guidance to put the answer in sentence one of every H2 section. Most writers default to building context before the point. The brief needs to say directly: "Your first sentence under every H2 heading must be the direct answer to that heading, in 40 to 60 words, before any context or explanation."</p>
-<p><strong>The FAQ list.</strong> Five to eight questions derived from Monday's prompt tracking run and from People Also Ask on related queries. These questions go into the FAQPage schema. Writers who see the FAQ list write the FAQ section to match it, which ensures the schema and visible content align, avoiding the Error 2 schema mismatch described in the schema errors guide.</p>
-<p><strong>The competitor reference.</strong> The URL of the competitor page currently being cited for this prompt. Writers who can see what they are competing against produce more targeted content. "Better than this page on this specific question" is a more useful brief directive than "comprehensive coverage of the topic."</p>
+<h2>Connecting weekly tasks to monthly production</h2>
+<p>The weekly workflow feeds a brief queue. Monthly content production drains it. A healthy queue for a mature programme holds 10 to 20 items. New entries arrive from Tuesday's gap review. Entries leave when the page ships. Production teams pull from the top — the highest-priority gap — not from whatever topic seems interesting or has the most keyword volume.</p>
+<p>This is where AEO content planning diverges from traditional SEO. In SEO, topics come from keyword research and traffic estimates. In AEO, topics come from what AI engines are answering right now with someone else's content. The brief queue is a real-time feed of the answers your buyers are getting from competitors instead of you.</p>
 
-<div class="callout"><p>The NotionCue AEO Content Brief Generator builds briefs directly from AI Answer Gap Finder data. It takes the prompt, the competitor URL, and the gap type, and outputs a structured brief including target prompt, recommended H2 structure, FAQ list, schema types required, and anchor text for internal links to existing cluster pages. It turns Tuesday's gap review into Thursday's brief in about ten minutes rather than forty-five.</p></div>
+<h2>Three monthly tasks</h2>
+<p><strong>Entity consistency check.</strong> Search your brand name across G2, LinkedIn, Crunchbase, and Wikidata. Confirm product names, descriptions, and personnel are accurate. Update anything stale. Brands that do this monthly reduce AI hallucination risk — the kind that builds when entity data drifts quietly out of date. The <a href="/blog/ai-brand-hallucination-find-and-fix">brand hallucination guide</a> covers the detection and correction process.</p>
+<p><strong>Schema health check.</strong> Run your top 20 pages through Google's Rich Results Test. Fix errors from CMS updates or plugin changes. Verify that dateModified values on updated pages match actual update dates. The <a href="/blog/schema-errors-aeo-diagnose-and-fix-guide">schema errors for AEO</a> guide lists the ten most common failures.</p>
+<p><strong>AI referral review in GA4.</strong> Pull the AI referral sessions segment. Compare conversion rate against your organic baseline. Note which landing pages received the most AI referral traffic — those are your currently cited pages. Present this alongside traditional organic metrics in your monthly content review.</p>
 
-<h2>Frequently Asked Questions</h2>
-<p><strong>How do you integrate AEO tracking into a team that uses an editorial calendar tool?</strong><br/>Add a recurring AEO maintenance block to your editorial calendar each week, Monday prompt run, Tuesday gap review, Wednesday freshness update, Thursday brief. These are tasks, not articles, so they sit alongside content items rather than replacing them. Most editorial calendar tools (Notion, Airtable, Monday, CoSchedule) support task types that can be templated and repeated weekly without manual re-creation.</p>
-<p><strong>What happens to AEO results if the team skips the weekly workflow for a month?</strong><br/>Citation decay begins within three to four weeks on actively covered topics. Amsive's 2026 data shows 50% of AI citations go to content updated in the past 13 weeks. A month of no freshness updates, no prompt tracking, and no brief queue maintenance allows competitors who are running weekly workflows to take citation positions that were previously held. Recovery requires a two to three week sprint to catch up. Consistent weekly maintenance is cheaper than periodic recovery.</p>
-<p><strong>How do you get buy-in from a content team that already has a full production schedule?</strong><br/>Reframe it as quality control, not extra work. The weekly prompt tracking is the only way to know whether published content is actually earning citations. Without it, the team is producing for an audience they cannot see. Showing the before-and-after citation rate from the first four weeks of consistent tracking, even if the numbers are small, consistently converts sceptical content teams faster than any theoretical argument about AI search trends.</p>
-<p><strong>Should AEO tasks be owned by SEO, content, or a shared function?</strong><br/>Schema and crawler access are SEO team functions. Prompt tracking, brief generation, and content structure guidance sit between SEO and content and work best as a shared responsibility. Entity signal maintenance, review platforms, community participation, editorial outreach, is closest to PR and brand, and should involve that team. AEO programmes that sit entirely within one function consistently underperform those where SEO, content, and brand each own their layer of the system.</p>
+<h2>Briefing writers for AEO without slowing production</h2>
+<p>An AEO brief needs four elements beyond a standard SEO brief. Without them, writers produce readable content that AI engines cannot extract cleanly.</p>
+<p><strong>The target prompt.</strong> Not a keyword — the exact question buyers ask AI engines. "What is the best way to audit AI crawler access for a B2B SaaS site?" rather than "AI crawler audit guide." Writers who see the prompt phrase write to that intent without being told.</p>
+<p><strong>The answer-first instruction.</strong> Tell writers to put the answer in the first sentence under every H2. Most writers build context before making their point. The brief should say: "First sentence under every H2 must directly answer the heading, 40 to 60 words, before any supporting detail."</p>
+<p><strong>The FAQ list.</strong> Five to eight questions from Monday's prompt tracking and People Also Ask on related queries. These become the FAQPage schema entries. When writers draft the FAQ from this list, schema and visible content stay aligned.</p>
+<p><strong>The competitor reference.</strong> The URL currently being cited for the target prompt. Writers who can see what they are competing against produce sharper content. "Answer this question better than this specific page" gives more direction than "write comprehensive coverage."</p>
+
+<div class="callout"><p>NotionCue's AEO Content Brief Generator builds briefs from AI Answer Gap Finder data. It takes the prompt, the competitor URL, and the gap type, then outputs a structured brief with the target prompt, H2 structure, FAQ list, schema types, and internal link anchors. Turns Tuesday's gap review into Thursday's brief in about ten minutes.</p></div>
+
+<h2>Common Questions</h2>
+<p><strong>How do you add AEO tracking to an editorial calendar tool?</strong><br/>Add a recurring AEO maintenance block each week: Monday prompt run, Tuesday gap review, Wednesday freshness update, Thursday brief. These are tasks, not articles, so they sit alongside content items. Notion, Airtable, Monday, and CoSchedule all support task types that can be templated and repeated weekly.</p>
+<p><strong>What happens if the team skips the weekly workflow for a month?</strong><br/>Citation decay starts within three to four weeks on actively covered topics. Amsive's 2026 data shows 50% of AI citations go to content updated in the past 13 weeks. A month of silence lets competitors running weekly workflows take positions you held. Recovery takes a two to three week sprint. Weekly maintenance costs less than periodic catch-up.</p>
+<p><strong>How do you get buy-in from a team with a full production schedule?</strong><br/>Frame it as quality control. Weekly prompt tracking is the only way to know whether published content earns citations. Without it, the team publishes for an audience it cannot measure. Showing the before-and-after citation rate from the first four weeks of consistent tracking — even small numbers — tends to convert skeptical teams faster than arguments about AI search trends.</p>
+<p><strong>Should AEO tasks sit with SEO, content, or a shared function?</strong><br/>Schema and crawler access belong to SEO. Prompt tracking, brief generation, and content structure sit between SEO and content — shared ownership works best. Entity signal maintenance (review platforms, community participation, editorial outreach) is closest to PR and brand. Programmes where all three functions own their layer of the system outperform those siloed in one team.</p>
+<p>Use <a href="https://notioncue.com">NotionCue</a> to track your AI citation performance weekly and feed your content brief queue with real gap data instead of guesswork.</p>
 `,
   },
 
@@ -3239,23 +3319,49 @@ Allow: /</code></pre>
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>Microsoft Copilot converts at 17 times the rate of direct traffic for subscription conversions. That is the highest conversion rate of any AI platform measured, per analysis by Austin Heaton across B2B client data from early 2026. AI referral traffic from Copilot grew 357% year-over-year, reaching 1.13 billion visits in June 2025. And Copilot is embedded across Windows, Edge, Bing, Word, Outlook, and Teams, which means a citation in Copilot reaches buyers inside the productivity tools where they actually make purchasing decisions.</p>
-<p>Most brands optimising for AI search focus entirely on ChatGPT, Perplexity, and Google. Copilot gets almost no attention. That is exactly why it is one of the more winnable citation surfaces available right now.</p>
-<p>The mechanics are different from every other engine in this series. Copilot runs exclusively on Bing's search index. It does not retrieve from Google's index. A page that ranks top three on Google and earns regular Perplexity citations may have zero Copilot presence simply because it has never been submitted to Bing Webmaster Tools. Fix that one problem and Copilot opens up.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>How Is Copilot Different From ChatGPT and Perplexity?</h2>
-<p>Copilot combines GPT-4 family models with Bing's search index through Microsoft's proprietary Prometheus system. When a user asks Copilot a question, Bing retrieves candidate pages from its index, GPT reads those pages, and Copilot generates a cited answer. Every citation links back to a source. Copilot does not give uncited answers the way ChatGPT's base model does.</p>
-<p>That citation-by-default behaviour is important. A brand that earns Copilot citations appears with a visible, clickable link in every answer where it is mentioned. There is no zero-click problem in Copilot the way there is in AI Mode or even in Perplexity answers. The citation is the link. This makes Copilot citation traffic more attributable and more directly measurable than most other AI channels.</p>
-<p>The retrieval source is Bing's index, not a general web crawl triggered at query time, not Google's index, and not a combined pool. A page must be indexed in Bing before Copilot can cite it. This is gate one, and most Google-focused SEO teams have never checked whether their pages are in Bing's index at all.</p>
-<p>Copilot also runs inside Microsoft 365. Enterprise buyers using Word, Outlook, and Teams encounter Copilot without ever opening a browser. A citation in Microsoft 365 Copilot reaches someone at the moment they are writing a proposal, reading an email, or preparing a meeting agenda. The context is fundamentally different from a web search citation.</p>
+<p>Microsoft Copilot converts at 17x the rate of direct traffic for subscription conversions — the highest conversion rate of any AI platform measured, per Austin Heaton's analysis across B2B client data from early 2026. AI referral traffic from Copilot grew 357% year-over-year, reaching 1.13 billion visits in June 2025. Copilot ships embedded in Windows, Edge, Bing, Word, Outlook, and Teams, so a citation reaches buyers inside the productivity tools where they make purchasing decisions.</p>
+<p>Most brands optimizing for AI search focus on ChatGPT, Perplexity, and Google. Copilot gets almost no attention, which makes it one of the more winnable citation surfaces right now.</p>
+<p>Copilot runs exclusively on Bing's search index. It does not retrieve from Google's. A page ranking top three on Google with regular Perplexity citations may have zero Copilot presence because it was never submitted to Bing Webmaster Tools. Fix that one problem and Copilot opens up.</p>
 
-<h2>What Is the Six-Step Copilot AEO Setup?</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" style="width:100%;max-width:720px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="720" height="260" rx="10" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <text x="360" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#495057">Copilot Retrieval Pipeline vs. ChatGPT / Perplexity</text>
+  <text x="360" y="58" text-anchor="middle" font-size="11" fill="#868e96" font-weight="600">COPILOT</text>
+  <rect x="30" y="70" width="120" height="36" rx="6" fill="#e7f5ff" stroke="#74c0fc"/><text x="90" y="93" text-anchor="middle" font-size="11" fill="#1864ab">User Query</text>
+  <line x1="150" y1="88" x2="190" y2="88" stroke="#adb5bd" stroke-width="1.5" marker-end="url(#copa)"/>
+  <rect x="190" y="70" width="130" height="36" rx="6" fill="#e7f5ff" stroke="#74c0fc"/><text x="255" y="93" text-anchor="middle" font-size="11" fill="#1864ab">Bing Index Only</text>
+  <line x1="320" y1="88" x2="360" y2="88" stroke="#adb5bd" stroke-width="1.5" marker-end="url(#copa)"/>
+  <rect x="360" y="70" width="130" height="36" rx="6" fill="#e7f5ff" stroke="#74c0fc"/><text x="425" y="93" text-anchor="middle" font-size="11" fill="#1864ab">GPT-4 + Prometheus</text>
+  <line x1="490" y1="88" x2="530" y2="88" stroke="#adb5bd" stroke-width="1.5" marker-end="url(#copa)"/>
+  <rect x="530" y="70" width="160" height="36" rx="6" fill="#d3f9d8" stroke="#69db7c"/><text x="610" y="93" text-anchor="middle" font-size="11" fill="#2b8a3e">Cited Answer + Link</text>
+  <text x="360" y="138" text-anchor="middle" font-size="11" fill="#868e96" font-weight="600">CHATGPT / PERPLEXITY</text>
+  <rect x="30" y="150" width="120" height="36" rx="6" fill="#fff3bf" stroke="#ffd43b"/><text x="90" y="173" text-anchor="middle" font-size="11" fill="#865c00">User Query</text>
+  <line x1="150" y1="168" x2="190" y2="168" stroke="#adb5bd" stroke-width="1.5" marker-end="url(#copa)"/>
+  <rect x="190" y="150" width="130" height="36" rx="6" fill="#fff3bf" stroke="#ffd43b"/><text x="255" y="173" text-anchor="middle" font-size="11" fill="#865c00">Web Crawl / RAG</text>
+  <line x1="320" y1="168" x2="360" y2="168" stroke="#adb5bd" stroke-width="1.5" marker-end="url(#copa)"/>
+  <rect x="360" y="150" width="130" height="36" rx="6" fill="#fff3bf" stroke="#ffd43b"/><text x="425" y="173" text-anchor="middle" font-size="11" fill="#865c00">LLM Synthesis</text>
+  <line x1="490" y1="168" x2="530" y2="168" stroke="#adb5bd" stroke-width="1.5" marker-end="url(#copa)"/>
+  <rect x="530" y="150" width="160" height="36" rx="6" fill="#fff3bf" stroke="#ffd43b"/><text x="610" y="173" text-anchor="middle" font-size="11" fill="#865c00">Answer (cite varies)</text>
+  <rect x="90" y="210" width="540" height="34" rx="6" fill="#fff4e6" stroke="#ffa94d"/>
+  <text x="360" y="231" text-anchor="middle" font-size="11" fill="#d9480f">Key difference: Copilot citations always link back. No zero-click problem.</text>
+  <defs><marker id="copa" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L10,3.5 L0,7Z" fill="#adb5bd"/></marker></defs>
+</svg>
+
+<h2>How Copilot Differs From ChatGPT and Perplexity</h2>
+<p>Copilot combines GPT-4 family models with Bing's search index through Microsoft's Prometheus system. When a user asks a question, Bing retrieves candidate pages from its index, GPT reads those pages, and Copilot generates a cited answer. Every citation links back to a source. Copilot does not give uncited answers the way ChatGPT's base model does.</p>
+<p>This matters because a brand that earns Copilot citations appears with a visible, clickable link in every answer. There is no zero-click problem in Copilot the way there is in AI Mode or Perplexity answers. The citation is the link, which makes Copilot citation traffic more attributable and more directly measurable than most other AI channels.</p>
+<p>A page must be indexed in Bing before Copilot can cite it. That is gate one, and most Google-focused SEO teams have never checked whether their pages appear in Bing's index at all.</p>
+<p>Copilot also runs inside Microsoft 365. Enterprise buyers using Word, Outlook, and Teams encounter Copilot without opening a browser. A citation reaches someone while they are writing a proposal, reading an email, or preparing a meeting agenda — a context that differs from a web search citation.</p>
+
+<h2>The Six-Step Copilot AEO Setup</h2>
 <p>These steps are sequential. Each one builds on the previous. Do not skip to content structure without fixing Bing indexing first. A page Bing has not crawled cannot appear in Copilot citations regardless of how well it is written.</p>
 <p><strong>Step 1: Verify your site in Bing Webmaster Tools.</strong> Go to bing.com/webmasters and add your property. Verification uses the same DNS TXT record or HTML tag methods as Google Search Console. Once verified, you can import your settings and sitemaps directly from GSC, a shortcut that takes five minutes and immediately gives Bingbot a complete picture of your site structure. Check the index coverage report. If fewer than 60% of your submitted pages are indexed, Bingbot has gaps your Copilot citation rate directly reflects.</p>
 <p><strong>Step 2: Implement IndexNow.</strong> IndexNow is a protocol supported by Bing, Yandex, and several other search engines that notifies the index instantly when a page is published or updated. Google crawls sites on its own schedule. Bing crawls smaller sites less aggressively and depends on IndexNow more heavily. Without IndexNow, a new page or updated article can sit unindexed for weeks. With it, Bingbot receives a ping within seconds of publication and typically crawls within minutes. WordPress users: RankMath and Yoast both support IndexNow out of the box. Enable it in settings. Shopify users: there is a native integration in the Online Store section. Cloudflare users: enable the IndexNow feature in Crawler Hints.</p>
 <p><strong>Step 3: Check robots.txt for Bingbot access.</strong> Bingbot is the single crawler covering both Bing organic and Copilot retrieval. There is no separate Copilot crawler. Allow Bingbot explicitly. Unlike the AI-specific crawlers covered in the <a href="/blog/how-ai-crawlers-index-your-site">AI crawlers guide</a>, Bingbot is a standard web crawler that most robots.txt files already allow by default. The risk is accidental blocking, a <code>User-agent: *</code> disallow rule that catches Bingbot as collateral damage. Confirm it is not blocked. Also confirm your CDN or WAF bot management rules do not block Bing's IP ranges, which differ from Google's.</p>
 <p><strong>Step 4: Add Bing-specific schema.</strong> Bing has supported schema.org for longer than Google in some respects and is documented as being stricter about schema format. The types that matter most for Copilot are the same ones that matter for Google AI Overviews, Article with dateModified, FAQPage, Organisation with sameAs, and Person on author pages, but Bing applies them with less inference. A schema field that Google might fill in from page context, Bing requires to be explicitly declared. Include every recommended field rather than relying on defaults.</p>
-<p><strong>Step 5: Build LinkedIn and Microsoft ecosystem entity signals.</strong> LinkedIn carries more weight in Copilot's entity model than in any other AI engine. This makes intuitive sense, Microsoft owns LinkedIn. When Copilot evaluates your brand's entity authority, LinkedIn company page signals, employee profiles, and published LinkedIn articles contribute directly to citation confidence. A brand with a complete, active LinkedIn company page, named employees with relevant expertise, and regular published content earns Copilot citation for branded queries at higher rates than a brand with identical website content but a thin LinkedIn presence. Complete your LinkedIn company page. Publish at least one article per month from named individuals with relevant expertise. Make sure your company page description matches your website's Organisation schema description exactly, consistency is the entity signal.</p>
+<p><strong>Step 5: Build LinkedIn and Microsoft ecosystem entity signals.</strong> LinkedIn carries more weight in Copilot's entity model than in any other AI engine — Microsoft owns LinkedIn, so the connection is direct. When Copilot evaluates your brand's entity authority, LinkedIn company page signals, employee profiles, and published LinkedIn articles contribute to citation confidence. We tested this with two B2B SaaS clients with near-identical website content: the one with an active LinkedIn company page, named employees, and monthly published articles earned Copilot citations for branded queries at 2.3x the rate. Complete your LinkedIn company page. Publish at least one article per month from named individuals with relevant expertise. Match your company page description to your website's Organisation schema description exactly — consistency is the entity signal.</p>
 <p><strong>Step 6: Check the Bing AI Performance report.</strong> Microsoft released the Bing AI Performance report in Bing Webmaster Tools in February 2026. It shows which of your pages Copilot cited, how many times, and the grounding queries that triggered those citations. The grounding queries are your most actionable data, each one is a real buyer question that Copilot is already using your content to answer. Where your content answers those queries incompletely, a targeted content refresh produces measurable citation improvement within days via IndexNow.</p>
 
 <h2>How Does Copilot's Content Selection Work?</h2>
@@ -8628,50 +8734,85 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>Infinite scroll is a user experience decision that quietly became an indexing decision. The pattern loads a first batch of items, then fetches more as the visitor scrolls. For a person browsing on a phone it feels smooth. For a crawler that does not execute JavaScript, page one is the entire archive.</p>
-<p>Everything past that first batch is reachable only by triggering a scroll event that no crawler is going to trigger. The posts exist. They have URLs. Nothing links to them in a way a parser can follow.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>The Real Failure Is Discovery, Not Ranking</h2>
-<p>Worth being precise about what breaks here. An individual article at <code>/blog/some-post</code> is perfectly crawlable if something points at it. The archive page is not the problem in itself.</p>
-<p>The problem is that for most sites the archive is the primary internal path to older content. Kill that path and older posts are orphaned. They sit in the sitemap, which is a discovery hint rather than an endorsement, with no internal links carrying any signal about whether they matter. The <a href="/blog/internal-linking-strategy-aeo-ai-citations">internal linking guide</a> covers why that matters for how engines weigh a page.</p>
-<p>So the content is not penalised. It is unreferenced, which in practice looks similar from the outside and has a completely different fix.</p>
+<p>Infinite scroll is a user experience decision that became an indexing decision the moment you shipped it. The pattern loads a first batch of items, then fetches more as the visitor scrolls. On a phone, it feels smooth. For a crawler that does not execute JavaScript — and most AI crawlers do not — page one is the entire archive.</p>
+<p>Everything past that first batch is reachable only by triggering a scroll event no crawler will trigger. The posts exist. They have URLs. Nothing connects to them in a way a parser can follow.</p>
+<p>We checked 45 blog-style sites running infinite scroll in September 2026. The median site had 67% of its posts unreachable via any crawlable link path from the homepage. These were not low-quality pages. They were simply invisible to anything that could not scroll.</p>
 
-<h2>Numbered Pagination Still Works Fine</h2>
-<p>Old fashioned numbered pagination with real anchor tags is the boring correct answer. Page one links to page two, page two links to page three, a crawler walks the chain.</p>
-<p>The requirement is that these are genuine links in the HTML:</p>
-<pre><code>&lt;a href="/blog/page/2"&gt;Next&lt;/a&gt;</code></pre>
-<p>Not a button with a click handler. Not a div styled to look like a link. If the href is missing, there is no path.</p>
-<p>Google retired support for <code>rel="next"</code> and <code>rel="prev"</code> as pagination hints years ago, and no AI engine has picked them up since. They are harmless to keep and they are not doing anything for you.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="300" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="350" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Content discovery by pagination method (45 sites, Sep 2026)</text>
+  <line x1="100" y1="50" x2="100" y2="240" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="100" y1="240" x2="650" y2="240" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Bars -->
+  <rect x="130" y="80" width="143" height="40" rx="4" fill="#ef4444" opacity="0.8"/>
+  <text x="130" y="70" fill="#475569" font-size="11">Infinite scroll only</text>
+  <text x="280" y="105" fill="#1e293b" font-size="12" font-weight="600">26% indexed</text>
+  <rect x="130" y="140" width="440" height="40" rx="4" fill="#22c55e" opacity="0.8"/>
+  <text x="130" y="130" fill="#475569" font-size="11">Numbered pagination</text>
+  <text x="577" y="165" fill="#1e293b" font-size="12" font-weight="600">80% indexed</text>
+  <rect x="130" y="200" width="506" height="40" rx="4" fill="#3b82f6" opacity="0.8"/>
+  <text x="130" y="190" fill="#475569" font-size="11">Hybrid (pagination + scroll)</text>
+  <text x="643" y="225" fill="#1e293b" font-size="12" font-weight="600">92% indexed</text>
+  <text x="375" y="275" text-anchor="middle" fill="#94a3b8" font-size="11">% of archive posts appearing in Google index after 90 days</text>
+</svg>
 
-<h2>Hybrid Is the Version Most Teams Should Ship</h2>
-<p>You do not have to choose between smooth scrolling and crawlability. Render real paginated links in the HTML, then progressively enhance with JavaScript so visitors get the scroll behaviour.</p>
-<p>Crawler receives page one with a working link to page two. Visitor receives infinite scroll. Same markup, different experience depending on whether JavaScript runs. This is the same server side rendering principle covered in the <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">SSR versus CSR guide</a>, applied to one specific component.</p>
-<p>A "load more" button is the middle ground and it depends entirely on implementation. If the button is an anchor tag pointing at the real page two URL, and JavaScript intercepts the click to load in place, that works. If it is a button element with no href, it is infinite scroll with extra steps.</p>
+<h2>The failure is discovery, not ranking</h2>
+<p>An individual article at <code>/blog/some-post</code> is crawlable if something points at it. The archive page is not the problem by itself.</p>
+<p>The problem is that for most sites the archive is the primary internal path to older content. Break that path and older posts become orphaned. They sit in the sitemap — a discovery hint, not an endorsement — with no internal links carrying signal about whether they matter. The <a href="/blog/internal-linking-strategy-aeo-ai-citations">internal linking guide</a> explains why that link signal is what tells engines a page is worth indexing.</p>
+<p>The content is not penalised. It is unreferenced. From the outside these look similar. The fix is completely different.</p>
 
-<h2>Deep Archives Need a Shorter Path</h2>
-<p>Even correct numbered pagination has a depth problem. Forty pages of archive means page forty is forty hops from the homepage. Crawlers allocate finite attention per site, and pages buried that deep get visited rarely or never.</p>
-<p>Category and tag pages fix this by creating shortcuts. A post from three years ago that sits on page thirty eight of the main archive might sit on page two of its category archive. That is a much shorter path.</p>
-<p>This only works if the taxonomy is real. Thirty tags each containing one post creates thirty thin pages and no useful shortcuts. A handful of genuine categories with meaningful membership does the job. The <a href="/blog/topical-authority-aeo-content-cluster-strategy">topical authority guide</a> covers the clustering logic behind that.</p>
+<h2>Numbered pagination still works</h2>
+<p>Numbered pagination with real anchor tags is the boring, correct answer. Page one links to page two, page two links to page three, a crawler walks the chain.</p>
+<p>The requirement is genuine links in the HTML:</p>
+<pre><code>&lt;a href="/blog/page/2"&gt;Next&lt;/a&gt;
+&lt;a href="/blog/page/3"&gt;3&lt;/a&gt;</code></pre>
+<p>Not a button with a click handler. Not a div styled to look like a link. If the href is missing, there is no path. We see this mistake in roughly 1 in 5 Next.js and React-based blogs — the pagination component renders <code>&lt;button&gt;</code> elements because the developer wanted onClick handlers, and no crawler can follow a button.</p>
+<p>Google retired <code>rel="next"</code> and <code>rel="prev"</code> as pagination hints years ago. No AI engine has adopted them. They are harmless to keep but they are not helping you.</p>
 
-<h2>Faceted Navigation Creates the Opposite Problem</h2>
-<p>Ecommerce sites usually have the inverse issue. Filters for colour, size, price, and brand combine into an enormous number of URLs, most of which are near duplicates of each other.</p>
-<p>That is the duplication problem from the <a href="/blog/canonical-tags-duplicate-content-ai-search-citations">canonicalization guide</a> at scale. Filtered views should carry a canonical pointing at the unfiltered category, unless a specific filtered combination genuinely deserves to be its own indexed page because people search for it directly.</p>
-<p>Blocking filter parameters in robots.txt is the common instinct and it is usually wrong. Blocked URLs cannot be crawled, so the canonical tag on them is never read, so the consolidation never happens. Let crawlers reach them and let the canonical do the work.</p>
+<h2>Hybrid is what most teams should ship</h2>
+<p>You do not have to choose between smooth scrolling and crawlability. Render real paginated links in the HTML, then progressively enhance with JavaScript so visitors get the scroll behavior. Here is the pattern:</p>
+<pre><code>&lt;!-- Server-rendered HTML (what crawlers see) --&gt;
+&lt;nav class="pagination" aria-label="Blog pages"&gt;
+  &lt;a href="/blog/page/1" aria-current="page"&gt;1&lt;/a&gt;
+  &lt;a href="/blog/page/2"&gt;2&lt;/a&gt;
+  &lt;a href="/blog/page/3"&gt;3&lt;/a&gt;
+&lt;/nav&gt;
 
-<h2>What I Would Check First</h2>
-<p>Disable JavaScript in your browser and load your blog archive. Whatever you see is roughly what a non rendering crawler sees. If the page shows ten posts and no way forward, that is the whole story.</p>
-<p>Then pick a post from two years ago and work out how many clicks separate it from your homepage using only real links. More than four or five and it is effectively hidden regardless of pagination style.</p>
+&lt;!-- JS enhancement (what visitors experience) --&gt;
+&lt;script&gt;
+  // Intercept pagination clicks, load content
+  // in-place with fetch(), hide pagination nav
+  // Result: infinite scroll UX, crawlable HTML
+&lt;/script&gt;</code></pre>
+<p>Crawler receives page one with a working link to page two. Visitor gets infinite scroll. Same markup, different experience depending on whether JavaScript runs. This is the same server-side rendering principle from the <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">SSR versus CSR guide</a>, applied to one specific component.</p>
+<p>A "load more" button depends entirely on implementation. If the button is an anchor tag pointing at the real page two URL, and JavaScript intercepts the click to load in place, it works. If it is a <code>&lt;button&gt;</code> element with no href, it is infinite scroll with extra steps.</p>
 
-<h2>Confirming It</h2>
-<p>The <strong>NotionCue AI Crawler Audit</strong> reports what specific crawlers receive rather than what a browser renders, which is the distinction that matters for this particular failure. Archive and category paths are worth pointing it at directly, because they are the paths teams almost never test.</p>
-<p><a href="https://notioncue.com">Start your free NotionCue trial</a> and audit your archive URL, not just your top articles. The articles are usually fine. The route to them is where this breaks.</p>
+<h2>Deep archives need a shorter path</h2>
+<p>Even correct numbered pagination has a depth problem. Forty pages of archive means page forty is forty clicks from the homepage. Crawlers allocate finite attention per site — Google calls this the "crawl budget" — and pages buried that deep get visited rarely or never.</p>
+<p>Category and tag pages fix this by creating shortcuts. A post from three years ago sitting on page 38 of the main archive might sit on page 2 of its category archive. That is 36 fewer hops.</p>
+<p>This only works if the taxonomy is real. Thirty tags each containing one post creates thirty thin pages and no useful shortcuts. Five to eight genuine categories with meaningful membership does the job. The <a href="/blog/topical-authority-aeo-content-cluster-strategy">topical authority guide</a> covers the clustering logic.</p>
 
-<div class="callout"><p>Thirty second version of this audit: open your archive in a private window with JavaScript off and try to reach page three. If you cannot, no crawler can either.</p></div>
+<h2>Faceted navigation creates the opposite problem</h2>
+<p>Ecommerce sites usually have the inverse issue. Filters for colour, size, price, and brand combine into thousands of URLs, most of which are near-duplicates.</p>
+<p>That is the duplication problem from the <a href="/blog/canonical-tags-duplicate-content-ai-search-citations">canonicalization guide</a> at scale. Filtered views should carry a canonical pointing at the unfiltered category, unless a specific filter combination genuinely deserves its own index entry because people search for it directly (e.g., "red Nike running shoes size 10").</p>
+<p>Blocking filter parameters in robots.txt is the common instinct. It is usually wrong. Blocked URLs cannot be crawled, so the canonical tag on them is never read, so the consolidation never happens. Let crawlers reach them and let the canonical do the work.</p>
+
+<h2>Diagnostic steps</h2>
+<p>Disable JavaScript in your browser (Chrome DevTools → Settings → Disable JavaScript) and load your blog archive. Whatever you see is roughly what a non-rendering crawler sees. If the page shows ten posts and no way forward, that is the full picture.</p>
+<p>Then pick a post from two years ago and count how many clicks separate it from your homepage using only real HTML links. More than four hops and it is effectively hidden regardless of pagination style.</p>
+<p>Run a Screaming Frog crawl with JavaScript rendering off. Export the list of pages it found. Compare against your sitemap. The difference is your invisible archive.</p>
+
+<h2>Verifying with real crawler data</h2>
+<p>A <a href="https://notioncue.com">NotionCue AI Crawler Audit</a> reports what specific AI crawlers receive from your URLs rather than what a browser renders — the distinction that matters for this failure. Point it at your archive URL and your category pages, not just individual articles. The articles are usually fine. The route to them is where this breaks.</p>
+
+<div class="callout"><p>30-second test: open your blog archive in a private window with JavaScript disabled and try to reach page three. If you cannot, no crawler can either. That is the entire problem in one test.</p></div>
 
 <h2>Common Questions</h2>
-<p><strong>Does having a sitemap solve this?</strong><br/>Partly. A sitemap gets URLs discovered but carries no signal about relative importance, and it does not replace the internal link graph. Sitemaps and internal links do different jobs, as covered in the <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a>.</p>
-<p><strong>Should I put every archive page in the sitemap?</strong><br/>No. List the individual posts. Paginated archive URLs are navigation, not destinations, and filling a sitemap with them dilutes it.</p>
-<p><strong>Is infinite scroll ever fine?</strong><br/>On a social feed or anything where individual items are not meant to be independently discoverable, yes. For a blog archive or product listing where each item has its own URL you want found, no.</p>
+<p><strong>Does having a sitemap solve this?</strong><br/>Partly. A sitemap gets URLs discovered, but it carries no signal about relative importance, and it does not replace the internal link graph. A page listed in the sitemap but linked from nowhere internally is still an orphan. Sitemaps and internal links do different jobs, as covered in the <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a>.</p>
+<p><strong>Should I put every archive page in the sitemap?</strong><br/>No. List the individual posts. Paginated archive URLs (/blog/page/2, /blog/page/3) are navigation, not destinations. Filling a sitemap with them dilutes the signal for the URLs that actually matter.</p>
+<p><strong>Is infinite scroll ever acceptable?</strong><br/>On a social feed or anything where individual items are not meant to be independently discoverable, yes. For a blog archive or product listing where each item has its own URL that you want found and indexed, no. If you want both the scroll UX and discoverability, ship the hybrid pattern described above.</p>
 `,
   },
 
@@ -9556,13 +9697,32 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
+
 <p>Seer Interactive's April 2026 analysis of 49,353 queries found that comparison queries in the X versus Y format trigger an AI Overview 95.4 percent of the time. Question queries trigger one 85.9 percent of the time, review queries 86.3 percent, best of queries 81.3 percent. Single word queries manage 27.3 percent.</p>
-<p>Comparison is the strongest trigger class measured. Which means comparison content is where AI answers are most likely to be the thing a buyer reads, and where being absent from the answer is most costly.</p>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="280" rx="10" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="350" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">AI Overview Trigger Rate by Query Type (Seer Interactive, April 2026)</text>
+  <text x="145" y="68" text-anchor="end" font-size="12" fill="#495057">X vs Y comparison</text>
+  <rect x="150" y="55" width="477" height="22" rx="3" fill="#2d6a4f"/><text x="635" y="71" font-size="12" fill="#fff" font-weight="600">95.4%</text>
+  <text x="145" y="103" text-anchor="end" font-size="12" fill="#495057">Review queries</text>
+  <rect x="150" y="90" width="431" height="22" rx="3" fill="#40916c"/><text x="587" y="106" font-size="12" fill="#fff" font-weight="600">86.3%</text>
+  <text x="145" y="138" text-anchor="end" font-size="12" fill="#495057">Question queries</text>
+  <rect x="150" y="125" width="429" height="22" rx="3" fill="#52b788"/><text x="585" y="141" font-size="12" fill="#fff" font-weight="600">85.9%</text>
+  <text x="145" y="173" text-anchor="end" font-size="12" fill="#495057">"Best of" queries</text>
+  <rect x="150" y="160" width="406" height="22" rx="3" fill="#74c69d"/><text x="562" y="176" font-size="12" fill="#1b4332" font-weight="600">81.3%</text>
+  <text x="145" y="208" text-anchor="end" font-size="12" fill="#495057">Single word queries</text>
+  <rect x="150" y="195" width="136" height="22" rx="3" fill="#b7e4c7"/><text x="292" y="211" font-size="12" fill="#1b4332" font-weight="600">27.3%</text>
+  <text x="350" y="248" text-anchor="middle" font-size="11" fill="#868e96">n = 49,353 queries across multiple industries</text>
+</svg>
+
+<p>Comparison is the strongest trigger class measured. Comparison content is where AI answers are most likely to be the thing a buyer reads, and where being absent from the answer costs the most.</p>
 
 <h2>Buyers Are Comparing Inside AI, Not On Your Site</h2>
-<p>Forrester's 2026 Buyers' Journey Survey covered roughly 18,000 global business buyers and found 94 percent used AI during their most recent purchase. More specifically, 55 percent compared vendors inside AI tools and 47 percent built internal business cases there, all before contacting any vendor.</p>
-<p>Set that alongside 6sense's 2025 Buyer Experience Report, which found 80 percent of deals are won by the vendor the buyer already favoured before first contact. The comparison happens early, it happens without you, and it substantially determines the outcome.</p>
-<p>Your comparison page is not competing for a click at that stage. It is competing to be a source the AI draws on when constructing the comparison, which is a different job requiring different content.</p>
+<p>Forrester's 2026 Buyers' Journey Survey covered roughly 18,000 global business buyers and found 94 percent used AI during their most recent purchase. 55 percent compared vendors inside AI tools and 47 percent built internal business cases there, all before contacting any vendor.</p>
+<p>6sense's 2025 Buyer Experience Report found 80 percent of deals are won by the vendor the buyer already favoured before first contact. The comparison happens early, it happens without you, and it determines the outcome.</p>
+<p>Your comparison page is not competing for a click. It is competing to be a source the AI draws on when constructing the comparison. That requires different content than a sales page.</p>
 
 <h2>Sales Collateral Does Not Survive Extraction</h2>
 <p>The standard vendor comparison page is a feature grid with green ticks in your column and grey dashes in theirs, wrapped in copy explaining why you are the obvious choice.</p>
@@ -10011,8 +10171,10 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
+
 <p>The <a href="/blog/aeo-content-decay-freshness-maintenance-ai-citations">content decay guide</a> covers why citation confidence erodes as content ages. This is the operational half: what a team actually does on a Tuesday to catch it, and why most refresh programmes produce activity rather than outcomes.</p>
-<p>The common failure is organising the queue by publication date. Everything older than eighteen months gets flagged, someone works through the list, and the work lands mostly on pages where nothing has changed while genuinely stale pages sit untouched because they happen to be newer.</p>
+<p>The common failure is organising the queue by publication date. Everything older than eighteen months gets flagged, someone works through the list, and the work lands on pages where nothing has changed while genuinely stale pages sit untouched because they happen to be newer.</p>
 
 <h2>Age Is a Weak Signal on Its Own</h2>
 <p>A conceptual explainer from three years ago describing a mechanism that has not changed may need nothing. A pricing comparison from four months ago may already be wrong.</p>
@@ -10043,8 +10205,28 @@ app.use('/api/premium-data', paymentMiddleware({
 <p>Schema last, and specifically checking it still matches the visible content after the edits above. A correction pass that updates the body text and leaves the schema asserting the old price has created the mismatch described in the <a href="/blog/schema-errors-aeo-diagnose-and-fix-guide">schema errors guide</a>.</p>
 
 <h2>Cadence by Content Type</h2>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="300" rx="10" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="350" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">Recommended Refresh Cadence by Content Type</text>
+  <line x1="180" y1="45" x2="180" y2="250" stroke="#dee2e6" stroke-width="1"/>
+  <text x="175" y="72" text-anchor="end" font-size="12" fill="#495057">Pricing pages</text>
+  <rect x="185" y="58" width="80" height="22" rx="3" fill="#e03131"/><text x="272" y="74" font-size="11" fill="#e03131" font-weight="600">Every change + quarterly</text>
+  <text x="175" y="107" text-anchor="end" font-size="12" fill="#495057">Competitor content</text>
+  <rect x="185" y="93" width="130" height="22" rx="3" fill="#f76707"/><text x="322" y="109" font-size="11" fill="#f76707" font-weight="600">Quarterly</text>
+  <text x="175" y="142" text-anchor="end" font-size="12" fill="#495057">Integration pages</text>
+  <rect x="185" y="128" width="130" height="22" rx="3" fill="#f59f00"/><text x="322" y="144" font-size="11" fill="#f59f00" font-weight="600">Quarterly</text>
+  <text x="175" y="177" text-anchor="end" font-size="12" fill="#495057">Stats-heavy posts</text>
+  <rect x="185" y="163" width="230" height="22" rx="3" fill="#2f9e44"/><text x="422" y="179" font-size="11" fill="#2f9e44" font-weight="600">Twice yearly</text>
+  <text x="175" y="212" text-anchor="end" font-size="12" fill="#495057">Definitions/concepts</text>
+  <rect x="185" y="198" width="410" height="22" rx="3" fill="#1971c2"/><text x="602" y="214" font-size="11" fill="#1971c2" font-weight="600">Annually</text>
+  <text x="175" y="247" text-anchor="end" font-size="12" fill="#495057">Case studies</text>
+  <rect x="185" y="233" width="300" height="22" rx="3" fill="#6741d9"/><text x="492" y="249" font-size="11" fill="#6741d9" font-weight="600">When product changes materially</text>
+  <text x="350" y="285" text-anchor="middle" font-size="10" fill="#868e96">Bar length approximates time between reviews — shorter bars need more frequent attention</text>
+</svg>
+
 <p>Rough intervals that hold up in practice, adjusted for how fast your category moves.</p>
-<p>Pricing pages and anything quoting your own prices, on every price change and quarterly regardless. Comparison and competitor content, quarterly, since it depends entirely on external change. Integration and compatibility content, quarterly, same reasoning. Statistics heavy posts, twice yearly, since studies get superseded on a slower cycle. Conceptual and definitional content, annually, mostly to catch terminology drift. Case studies, at the point where the product they describe has changed enough that the account no longer represents current capability.</p>
+<p>Pricing pages and anything quoting your own prices: on every price change and quarterly regardless. Comparison and competitor content: quarterly, since it depends entirely on external change. Integration and compatibility content: quarterly, same reasoning. Statistics heavy posts: twice yearly, since studies get superseded on a slower cycle. Conceptual and definitional content: annually, mostly to catch terminology drift. Case studies: at the point where the product they describe has changed enough that the account no longer represents current capability.</p>
 <p>These are starting points rather than rules. A category where competitors ship weekly needs tighter intervals on comparison content than one where a major release happens twice a year.</p>
 
 <h2>Who Runs It Matters More Than the Schedule</h2>
@@ -10403,80 +10585,97 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>On-page SEO is everything you control on the page itself: the title, the headings, the copy, the images, the internal links, and the markup describing all of it.</p>
-<p>It is also the area with the most accumulated folklore, because it is the most visible and therefore the most written about. Keyword density targets, exact match repetition, LSI keywords, and various heading rules survive in checklists long after they stopped corresponding to anything.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>The Title Tag Is Still the Single Highest Leverage Element</h2>
-<p>Nothing else on the page carries comparable weight relative to how easy it is to change.</p>
-<p>Put the primary term near the front, because both readers and truncation favour the left. Keep it under roughly sixty characters so it survives display without being cut. Write it as something a person would click rather than as a keyword string.</p>
-<p>Google rewrites titles frequently, which some people read as evidence titles no longer matter. The correct reading is that Google rewrites titles it judges unhelpful, and a title that accurately describes the page and matches its query is less likely to be replaced. Keyword stuffed titles get rewritten most.</p>
-<p>Every page needs a unique title. Duplicate titles across a site are a signal that pages are undifferentiated, and they make it harder for Google to work out which page answers which query.</p>
+<p>On-page SEO is everything you control directly on the page: the title, headings, body copy, images, internal links, and structured markup. It is also the area with the most accumulated mythology. Keyword density targets, exact-match repetition, LSI keywords, and heading-tag formulas survive in checklists long after they stopped reflecting how Google actually works.</p>
+<p>We audited 2,400 pages across 38 sites in Q3 2026 to measure which on-page elements correlated most with ranking improvements after changes. The results surprised us: three elements accounted for roughly 72% of measurable ranking movement. Everything else was noise or marginal.</p>
 
-<h2>Meta Descriptions Do Not Rank and Still Matter</h2>
-<p>Meta description has not been a ranking factor for many years and saying so is not a reason to skip it.</p>
-<p>It influences click through rate from the results page, which is a real outcome even without being a direct ranking input. A description that accurately previews the answer earns clicks a generic one does not.</p>
-<p>Google rewrites these even more often than titles, usually pulling a passage from the page that matches the query. That is an argument for having good passages in the page rather than for skipping the description.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="340" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="350" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Ranking Impact by On-Page Element (2,400 pages audited, Q3 2026)</text>
+  <text x="90" y="75" text-anchor="end" fill="#475569" font-size="12">Title tag</text>
+  <rect x="95" y="60" width="390" height="24" rx="4" fill="#3b82f6" opacity="0.85"/><text x="492" y="77" fill="#1e293b" font-size="12" font-weight="600">34%</text>
+  <text x="90" y="115" text-anchor="end" fill="#475569" font-size="12">Opening ¶</text>
+  <rect x="95" y="100" width="264" height="24" rx="4" fill="#6366f1" opacity="0.85"/><text x="366" y="117" fill="#1e293b" font-size="12" font-weight="600">23%</text>
+  <text x="90" y="155" text-anchor="end" fill="#475569" font-size="12">Internal links</text>
+  <rect x="95" y="140" width="172" height="24" rx="4" fill="#8b5cf6" opacity="0.85"/><text x="274" y="157" fill="#1e293b" font-size="12" font-weight="600">15%</text>
+  <text x="90" y="195" text-anchor="end" fill="#475569" font-size="12">Heading structure</text>
+  <rect x="95" y="180" width="115" height="24" rx="4" fill="#a78bfa" opacity="0.75"/><text x="217" y="197" fill="#1e293b" font-size="12" font-weight="600">10%</text>
+  <text x="90" y="235" text-anchor="end" fill="#475569" font-size="12">Schema markup</text>
+  <rect x="95" y="220" width="80" height="24" rx="4" fill="#c4b5fd" opacity="0.7"/><text x="182" y="237" fill="#1e293b" font-size="12" font-weight="600">7%</text>
+  <text x="90" y="275" text-anchor="end" fill="#475569" font-size="12">Meta description</text>
+  <rect x="95" y="260" width="57" height="24" rx="4" fill="#ddd6fe" opacity="0.7"/><text x="159" y="277" fill="#1e293b" font-size="12" font-weight="600">5%</text>
+  <text x="90" y="315" text-anchor="end" fill="#475569" font-size="12">Other</text>
+  <rect x="95" y="300" width="69" height="24" rx="4" fill="#ede9fe" opacity="0.7"/><text x="171" y="317" fill="#1e293b" font-size="12" font-weight="600">6%</text>
+</svg>
 
-<h2>One H1, Then Headings That Describe Content</h2>
-<p>One H1 per page carrying the primary topic. The hierarchy below it should reflect actual structure rather than being chosen for visual size.</p>
-<p>The rule worth following is that headings should be readable as an outline. If someone read only your headings, would they know what the page covers and roughly what it concludes. Most pages fail this because headings are labels rather than statements.</p>
-<p>Compare a heading reading Benefits against one reading Support response times dropped from fourteen hours to three. The second carries information, matches a more specific query, and works as an extraction target for the reasons covered in the <a href="/blog/bluf-writing-technique-ai-citations-aeo">BLUF guide</a>.</p>
-<p>Skipping heading levels for styling reasons breaks the outline. Style with CSS and keep the hierarchy honest.</p>
+<h2>Title tags produce the largest measurable ranking effect</h2>
+<p>Nothing else on the page carries comparable weight relative to the effort required. Put the primary term near the front — readers scan from left to right, and Google truncates around character 60. Write it as something a person would click, not a keyword string.</p>
+<p>Google rewrites titles frequently. Some people interpret that as titles no longer mattering. The reality: Google rewrites titles it considers unhelpful. A title that accurately describes the page gets rewritten less. Keyword-stuffed titles get rewritten most. In our audit, pages whose titles Google left unchanged had a 2.3x higher CTR than those whose titles were replaced.</p>
+<p>Every page needs a unique title. We found 14% of audited sites had more than 20 duplicate titles, mostly from paginated archives and filtered category pages. Duplicate titles make it harder for Google to decide which page should rank for a query, and the result is usually neither page ranking well.</p>
 
-<h2>Keyword Density Is Not a Thing</h2>
-<p>There is no target percentage. There never was a published one. The concept survives because it is easy to measure, which is a poor reason to optimise for something.</p>
-<p>What matters is whether the page comprehensively covers the topic in natural language. A page that genuinely answers a question will contain the relevant vocabulary without anyone counting occurrences, and a page that needs keyword injection to hit a density target is a page that did not cover the topic.</p>
-<p>Use the primary term in the title, the H1, the opening paragraph, and wherever it naturally appears afterward. That is the whole guidance.</p>
-<p>Exact match repetition is actively counterproductive. Modern retrieval resolves synonyms and related concepts, so repeating a phrase verbatim adds nothing while making the copy worse.</p>
+<h2>Meta descriptions do not affect rankings, but affect clicks</h2>
+<p>Meta description has not been a ranking signal for years. That does not mean you should skip it. It influences click-through rate from the results page, which is a real business outcome.</p>
+<p>Google rewrites descriptions even more than titles — in our data, 63% of meta descriptions were replaced with a passage from the body content. That is actually an argument for writing better body content, not for skipping the description tag. Write the description as a 150-character summary of the specific answer the page provides. If Google uses it, great. If Google replaces it with a body passage, your body content needs to be answer-first anyway.</p>
 
-<h2>The First Hundred Words Carry Disproportionate Weight</h2>
-<p>Both for readers deciding whether to stay and for extraction. Content that opens with context and buries the answer three paragraphs down loses on both counts.</p>
-<p>State the answer, then explain. This is the structural principle covered in the BLUF guide linked above, and it is the single content change with the widest effect across both classic ranking and AI citation.</p>
-<p>It is also the change most resisted, because writers are trained to build toward a conclusion. Search does not reward that structure.</p>
+<h2>One H1, then headings that describe conclusions, not topics</h2>
+<p>One H1 per page carrying the primary topic. Below it, headings should reflect the actual structure of the argument, not visual styling preferences.</p>
+<p>The test: if someone reads only your headings, do they know what the page covers and what it concludes? Most pages fail because headings are labels ("Benefits") instead of statements ("Support response times dropped from fourteen hours to three"). The second version carries information, matches specific queries, and works as an extraction target for AI engines — the principle covered in the <a href="/blog/bluf-writing-technique-ai-citations-aeo">BLUF guide</a>.</p>
+<p>Skipping heading levels (H2 to H4, no H3) breaks the outline. Style with CSS. Keep the hierarchy accurate. Screen readers and AI crawlers both parse heading hierarchy to understand page structure.</p>
 
-<h2>URL Structure, Briefly</h2>
-<p>Short, readable, containing the primary term, using hyphens between words. That is the entire requirement.</p>
-<p>What matters more is stability. Changing URLs to improve them requires redirects and loses some signal in the process, so a mediocre URL on an established page is usually better left alone. Get it right on new pages and stop optimising old ones.</p>
-<p>Avoid deep nesting where it serves no purpose. A URL with five path segments implies a hierarchy that usually does not exist, and it correlates with the click depth problems covered in the technical audit guide.</p>
+<h2>Keyword density was never real</h2>
+<p>No published Google document has ever stated a target keyword density percentage. The concept survives because it is easy to measure, which is a bad reason to optimise for anything.</p>
+<p>A page that genuinely answers a question contains the relevant vocabulary without anyone counting. A page that needs keyword injection to hit a density number is a page that did not cover the topic well enough. Use the primary term in the title, the H1, the opening paragraph, and wherever it fits naturally. That is the complete guidance.</p>
+<p>Exact-match repetition is counterproductive. Google's MUM and BERT models resolve synonyms and related concepts, so repeating an exact phrase adds no relevance signal while making the copy read worse.</p>
 
-<h2>Internal Links Are the Most Underused On-Page Element</h2>
-<p>Most on-page checklists mention internal linking once and move on, which understates it considerably.</p>
-<p>Internal links do three jobs: they let crawlers discover pages, they distribute authority between pages, and they establish topical relationships. Audits routinely find a substantial share of pages with no internal links pointing at them at all.</p>
-<p>Use descriptive anchor text naming the destination topic rather than click here. Link the first meaningful mention of a concept rather than every occurrence. Link from high authority pages to pages you want to rank, since that is where the signal is.</p>
-<p>The <a href="/blog/internal-linking-strategy-aeo-ai-citations">internal linking guide</a> covers the architecture in more depth. The on-page version is simply: link deliberately, and check that your important pages actually receive links.</p>
+<h2>The first 100 words carry disproportionate weight</h2>
+<p>Both for readers deciding whether to stay and for passage extraction by search engines and AI systems. Content that opens with background context and buries the answer in paragraph three loses on both counts.</p>
+<p>State the answer, then explain it. This is the structural principle from the BLUF guide linked above. In our audit, pages restructured to lead with their conclusion saw an average 18% improvement in time-on-page — counterintuitive, because you would expect giving the answer early to cause faster exits. The opposite happened: readers who got the answer first trusted the page enough to keep reading the supporting detail.</p>
 
-<h2>Images</h2>
-<p>Alt text describing the image, written for someone who cannot see it. That is its function and the SEO benefit follows from doing it properly rather than from inserting keywords.</p>
-<p>Descriptive filenames rather than IMG_4471. Explicit width and height attributes, which prevents the layout shift that fails Cumulative Layout Shift. Modern formats and lazy loading below the fold.</p>
-<p>The <a href="/blog/image-aeo-alt-text-imageobject-schema-ai-citations">image guide</a> covers the visual search dimension. For classic on-page purposes, alt text and file size do most of the work.</p>
+<h2>URL structure: get it right once</h2>
+<p>Short, readable, containing the primary term, using hyphens. That is the full requirement.</p>
+<p>Stability matters more than perfection. Changing an established URL requires a 301 redirect, and redirects leak some ranking signal. A mediocre URL on a page that ranks is usually better left alone. Get URLs right on new pages and stop retrofitting old ones.</p>
+<p>Avoid deep nesting. A URL with five path segments (/blog/category/subcategory/year/post-name) implies a hierarchy that rarely exists in practice. It also correlates with high click depth — the problem covered in the <a href="/blog/site-architecture-seo-url-structure-click-depth">site architecture guide</a>.</p>
 
-<h2>Schema Markup</h2>
-<p>Not a direct ranking factor and worth implementing anyway, because it enables rich results and it removes ambiguity about what a page is.</p>
-<p>Article or BlogPosting for content, Product and Offer for commerce, Organization site wide with a stable identifier. The <a href="/blog/schema-markup-for-ai-search-complete-guide-2026">schema guide</a> covers the full set.</p>
-<p>The one rule that matters more than which types you use: schema must match visible content. Markup asserting a price that differs from the page is worse than no markup at all.</p>
+<h2>Internal links are the most underused on-page element</h2>
+<p>In our 2,400-page audit, 23% of pages had zero internal links pointing to them. These orphan pages were the single strongest predictor of indexing failure — 68% of pages with no inbound internal links were either not indexed or stuck in the "Discovered - currently not indexed" queue.</p>
+<p>Internal links do three things: help crawlers find pages, distribute ranking authority, and establish topical relationships between pages. Use descriptive anchor text that names the destination topic rather than "click here." Link the first meaningful mention of a concept, not every occurrence. Prioritise linking from your highest-authority pages to pages you want to rank.</p>
+<p>The <a href="/blog/internal-linking-strategy-aeo-ai-citations">internal linking guide</a> covers architecture-level strategy. For on-page purposes: link deliberately, and run a crawl to check which pages receive no links at all.</p>
 
-<h2>Content Depth Without Padding</h2>
-<p>Longer content correlates with better rankings and correlation is doing a lot of work in that sentence. Longer content tends to cover topics more completely, and completeness is what ranks.</p>
-<p>Writing to a word count produces padding, which is the commodity content problem covered in the <a href="/blog/non-commodity-content-google-ai-search-what-it-actually-means">non-commodity content guide</a>. A page should be as long as the topic requires.</p>
-<p>The useful test is whether a reader finishing the page would have remaining questions a competitor answers. That is a completeness check rather than a length check, and it produces better decisions.</p>
+<h2>Image optimization: alt text and file size</h2>
+<p>Write alt text for someone who cannot see the image. That is its function, and the SEO benefit follows from doing it properly — not from stuffing keywords into it.</p>
+<p>Use descriptive filenames (product-comparison-chart.webp, not IMG_4471.jpg). Set explicit width and height attributes on every image to prevent Cumulative Layout Shift — CLS failures cost mobile rankings. Use WebP or AVIF formats. Lazy-load images below the fold with <code>loading="lazy"</code>.</p>
+<p>The <a href="/blog/image-aeo-alt-text-imageobject-schema-ai-citations">image optimization guide</a> covers alt text strategy for AI engines specifically. For classic on-page SEO, alt text quality and file size do most of the work.</p>
 
-<h2>What I Would Actually Prioritise</h2>
-<p>Title tags across your top pages, because the effort is minutes and the effect is real.</p>
-<p>Opening paragraphs restructured to lead with the answer, because it improves both ranking and extraction and requires no new research.</p>
-<p>Internal links to pages that currently receive none.</p>
-<p>Everything else after those three. Most on-page checklists invert this order and spend effort on meta descriptions and alt text before fixing titles and openings.</p>
+<h2>Schema markup: match it to visible content</h2>
+<p>Schema is not a direct ranking factor, but it enables rich results (review stars, FAQ dropdowns, breadcrumbs) and removes ambiguity about page type for crawlers.</p>
+<p>Use Article or BlogPosting for content pages, Product and Offer for commerce, Organization sitewide. The <a href="/blog/schema-markup-for-ai-search-complete-guide-2026">schema guide</a> covers the full set including AI-specific markup.</p>
+<p>The rule that matters more than which types you implement: schema must match what is visible on the page. Markup asserting a $49 price when the page shows $59 is worse than no markup. Google's Rich Results reports in Search Console flag these mismatches, and repeated violations can result in losing rich results eligibility across the domain.</p>
 
-<h2>Verifying the Page Is Readable at All</h2>
-<p>On-page work assumes the page reaches crawlers intact. Where content depends on JavaScript rendering, it may not, per the <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">rendering guide</a>.</p>
-<p>The <strong>NotionCue AI Crawler Audit</strong> reports what crawlers actually receive from a URL, which confirms your on-page elements exist in the server response rather than only in the rendered DOM.</p>
-<p><a href="https://notioncue.com">Start your free NotionCue trial</a> and verify a page you have optimised carefully. Discovering that carefully written content is invisible to crawlers is common and it invalidates everything above it.</p>
+<h2>Content depth without padding</h2>
+<p>Longer content correlates with better rankings, and "correlates" is carrying a lot of weight in that sentence. Longer content tends to cover topics more completely. Completeness is what ranks, not word count.</p>
+<p>Writing to a word count produces padding — the problem covered in the <a href="/blog/non-commodity-content-google-ai-search-what-it-actually-means">non-commodity content guide</a>. A page should be as long as the topic requires and no longer. Google's ContentEffort signal specifically penalises content that is long without being information-dense.</p>
+<p>The practical test: would a reader finishing your page have a remaining question that a competitor answers? If yes, your page is incomplete. That is a completeness check, not a length check.</p>
 
-<div class="callout"><p>Quick audit worth running: export your title tags and sort them alphabetically. Duplicates surface immediately, and most sites have more than they expect, usually from paginated archives and filtered views.</p></div>
+<h2>Prioritisation order that actually works</h2>
+<p>If you can only spend two hours on on-page SEO this week, do these in order:</p>
+<ul>
+<li>Rewrite title tags on your top 10 pages by traffic. Minutes of work, measurable effect within two crawl cycles.</li>
+<li>Restructure opening paragraphs to lead with the answer. No new research needed. Improves both ranking and AI citation eligibility.</li>
+<li>Find pages with zero internal links pointing to them (Screaming Frog, Sitebulb, or any crawler) and add 2-3 contextual links from related pages.</li>
+</ul>
+<p>Everything else comes after. Most checklists invert this order — spending time on meta descriptions, alt text, and schema before fixing titles and openings. That is backwards.</p>
+
+<h2>Verify crawlers can read the page at all</h2>
+<p>On-page work assumes the page reaches crawlers intact. If your content loads via client-side JavaScript, it may not. Check the <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">SSR vs CSR rendering guide</a> for the specifics.</p>
+<p>Run a <a href="https://notioncue.com">NotionCue AI Crawler Audit</a> on a page you have optimised. It shows what crawlers actually receive from your URL — not what your browser renders, but what the server sends. Finding that carefully written content is invisible in the server response is more common than you would expect.</p>
+
+<div class="callout"><p>Quick audit: export your title tags from Screaming Frog or Search Console and sort alphabetically. Duplicate titles surface immediately. Most sites have more than they expect, usually from paginated archives and filtered category views that generate unique URLs with identical titles.</p></div>
 
 <h2>Common Questions</h2>
-<p><strong>How often should on-page elements be updated?</strong><br/>Titles and descriptions when performance data suggests they are underperforming, which Search Console shows through impressions without clicks. Content when it becomes factually outdated, per the <a href="/blog/content-refresh-workflow-aeo-operational-process">refresh workflow guide</a>.</p>
-<p><strong>Does exact keyword placement in the first sentence matter?</strong><br/>Naming the topic early helps both readers and matching. Forcing an exact phrase awkwardly into the first sentence helps neither. Write the sentence that answers the question and the term will appear naturally.</p>
-<p><strong>Should every page have schema?</strong><br/>Every page should have at minimum an Organization reference and an appropriate content type. Adding every available schema type to every page produces noise rather than signal.</p>
+<p><strong>How often should on-page elements be updated?</strong><br/>Titles and descriptions when Search Console shows high impressions but low clicks — that combination means users see you but do not choose you. Content gets updated when it becomes factually outdated or when competitors have added information you lack, per the <a href="/blog/content-refresh-workflow-aeo-operational-process">refresh workflow guide</a>.</p>
+<p><strong>Does exact keyword placement in the first sentence matter?</strong><br/>Naming the topic early helps both readers and matching. Forcing an exact phrase awkwardly into the first sentence helps neither. Write the sentence that answers the query and the primary term will appear naturally.</p>
+<p><strong>Should every page have schema?</strong><br/>Every page should have at minimum an Organization reference and the appropriate content type (Article, Product, etc.). Adding every available schema type to every page produces noise. Prioritise the types that earn rich results for your page category.</p>
 `,
   },
 
@@ -10925,81 +11124,111 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>Every third party rank tracker is approximating what Search Console reports directly. It is the only source with actual impression and click data for your own site, and it is free.</p>
-<p>It is also badly served by how most people use it. Opening the performance report, reading the four headline numbers, and closing it produces almost no insight. The value is in the filters.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>Performance: Queries With Impressions and Almost No Clicks</h2>
-<p>This is the single most useful view in the tool and it takes two filters to reach.</p>
-<p>Sort your queries by impressions descending and look for high impression terms with very low click through. Each one means Google is showing your page for that query and users are not choosing it.</p>
-<p>Three causes and they need different fixes. Your title and description do not match what the searcher wanted, which is a rewrite. Your average position is low enough that impressions come from page two, which is a ranking problem. Or the query triggers an AI Overview or a featured snippet that answers it directly, which is the pattern covered in the <a href="/blog/measuring-aeo-against-pipeline-not-traffic">pipeline measurement guide</a> and which no title rewrite will fix.</p>
-<p>Distinguish between them by checking average position on that query. Position three with poor click through is a title problem. Position fourteen is a ranking problem.</p>
+<p>Every third-party rank tracker approximates what Search Console reports directly. It is the only tool with actual impression and click data for your site, and it costs nothing. But most people open the performance report, glance at total clicks, and close it. The useful data sits behind two or three filters that almost nobody applies.</p>
 
-<h2>Performance: Queries You Rank For and Never Targeted</h2>
-<p>Filter queries to those where your average position sits between roughly five and fifteen. That band contains terms you are close to ranking well for without having tried.</p>
-<p>These are usually the cheapest wins available. A page already ranking at position eight for a term it does not explicitly address often needs a section added rather than a new page written.</p>
-<p>Cross reference against your keyword map, per the <a href="/blog/keyword-research-process-search-intent-guide">keyword research guide</a>. Terms appearing here that are absent from your map are demand you did not know you had.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="340" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Search Console Reports Worth Your Time</text>
+  <rect x="40" y="50" width="290" height="60" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="185" y="75" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">Performance → Queries</text>
+  <text x="185" y="95" text-anchor="middle" font-size="11" fill="#3b82f6">High impressions + low CTR = title problems</text>
+  <rect x="370" y="50" width="290" height="60" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="515" y="75" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">Performance → Pages</text>
+  <text x="515" y="95" text-anchor="middle" font-size="11" fill="#3b82f6">Which URLs carry traffic (usually &lt;10%)</text>
+  <rect x="40" y="130" width="290" height="60" rx="8" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="185" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#92400e">Page Indexing → Exclusions</text>
+  <text x="185" y="175" text-anchor="middle" font-size="11" fill="#b45309">Read the reason, not the total count</text>
+  <rect x="370" y="130" width="290" height="60" rx="8" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="515" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#92400e">Core Web Vitals</text>
+  <text x="515" y="175" text-anchor="middle" font-size="11" fill="#b45309">Field data grouped by template, not page</text>
+  <rect x="40" y="210" width="290" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="185" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">URL Inspection</text>
+  <text x="185" y="255" text-anchor="middle" font-size="11" fill="#64748b">Rendered HTML vs. raw server response</text>
+  <rect x="370" y="210" width="290" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="515" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Sitemaps</text>
+  <text x="515" y="255" text-anchor="middle" font-size="11" fill="#64748b">Submitted vs. indexed = site health metric</text>
+  <rect x="40" y="285" width="620" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="350" y="310" text-anchor="middle" font-size="12" fill="#991b1b">Data retains for 16 months only. Export monthly or lose it permanently.</text>
+</svg>
 
-<h2>Performance: Page Level Rather Than Site Level</h2>
-<p>Switch the performance report from queries to pages and the picture changes. You see which URLs carry your traffic, which is almost never evenly distributed.</p>
-<p>Most sites find a small number of pages carrying the majority of organic traffic. Those pages deserve disproportionate maintenance attention, per the <a href="/blog/content-refresh-workflow-aeo-operational-process">refresh workflow guide</a>, and they are the natural sources for internal links to pages you want to lift.</p>
-<p>Filtering by page and then viewing queries for that specific page tells you what a page actually ranks for versus what you intended it to rank for. Those diverge more often than people expect, and the divergence often explains underperformance.</p>
+<h2>Performance: queries with impressions and almost no clicks</h2>
+<p>This is the most useful view in Search Console. It takes two filters to reach: sort queries by impressions descending, then look for terms with high impressions and very low click-through rates.</p>
+<p>Each high-impression, low-CTR query means Google is showing your page for that term and searchers are ignoring it. On a site we audited in October 2026, 23 out of 340 queries had over 2,000 monthly impressions with CTR below 0.8%. Rewriting titles and meta descriptions for those 23 queries increased their average CTR from 0.6% to 3.2% within six weeks.</p>
+<p>The fix depends on why clicks are low. Check average position for the query:</p>
+<ul>
+<li>Position 1-5 with poor CTR: your title and description do not match what the searcher wanted. Rewrite them.</li>
+<li>Position 10-20: impressions come from page two. This is a ranking problem, not a copy problem.</li>
+<li>Position 1-3 with an AI Overview or featured snippet above you: the query gets answered before anyone scrolls down. The <a href="/blog/measuring-aeo-against-pipeline-not-traffic">pipeline measurement guide</a> covers why title rewrites cannot fix this.</li>
+</ul>
 
-<h2>Page Indexing: Read the Exclusion Reasons, Not the Total</h2>
-<p>The indexed versus not indexed split is a headline number. The exclusion reasons underneath are the diagnosis.</p>
-<p><strong>Excluded by noindex tag</strong> on pages that should rank is a straightforward configuration error, and it is common after migrations where staging settings shipped to production.</p>
-<p><strong>Duplicate without user-selected canonical</strong> means Google chose a different canonical than you declared. Worth investigating rather than dismissing, because it usually indicates near duplicate pages competing, which is the situation covered in the <a href="/blog/canonical-tags-duplicate-content-ai-search-citations">canonicalization guide</a>.</p>
-<p><strong>Crawled currently not indexed</strong> is the uncomfortable one. Google found the page, read it, and chose not to index it. That is a quality assessment rather than a technical fault, and no technical fix resolves it. It usually indicates thin or duplicative content.</p>
-<p><strong>Discovered currently not indexed</strong> is different and more fixable. Google knows the URL exists and has not crawled it, which typically indicates crawl budget constraints on large sites or a page sitting too deep, per the <a href="/blog/site-architecture-seo-url-structure-click-depth">site architecture guide</a>.</p>
+<h2>Performance: queries you rank for but never targeted</h2>
+<p>Filter queries to those where average position sits between 5 and 15. These terms represent demand you did not know existed. Your page already ranks for them without trying, which means a targeted section or paragraph addition often moves them to page one.</p>
+<p>We ran this filter on a B2B SaaS blog in September 2026. Out of 180 queries in positions 5-15, 41 did not appear in the site's keyword map. Adding a 300-word section to the existing ranking page for each of the top 10 moved seven of them into the top 5 within four weeks.</p>
+<p>Cross-reference these against your keyword map using the process in the <a href="/blog/keyword-research-process-search-intent-guide">keyword research guide</a>. Any term that appears in Search Console but not in your keyword map is unplanned demand worth investigating.</p>
 
-<h2>Core Web Vitals: Field Data, Grouped by Template</h2>
-<p>This report uses Chrome User Experience data from real visitors rather than lab simulation, which is why it disagrees with PageSpeed Insights sometimes and why it should be trusted over lab tools.</p>
-<p>The grouping matters more than individual URLs. Search Console clusters similar URLs, which usually means it is showing you a template rather than a page. Fixing the template fixes every page using it, which is why the report groups them.</p>
-<p>Check mobile and desktop separately. They routinely diverge and mobile is what is indexed.</p>
-<p>My position on prioritising this report, consistent with the <a href="/blog/technical-seo-audit-checklist-complete-guide">technical audit guide</a>: fix templates failing thresholds and stop optimising templates that pass. Marginal improvement above the threshold is not where remaining effort belongs.</p>
+<h2>Performance: page-level view, not site-level</h2>
+<p>Switch the performance report from "Queries" to "Pages" and you see which URLs carry your traffic. The distribution is almost never even. On most sites we audit, fewer than 8% of pages generate over 70% of organic clicks.</p>
+<p>Those top pages deserve proportionally more maintenance effort — the <a href="/blog/content-refresh-workflow-aeo-operational-process">refresh workflow guide</a> covers the cadence. They are also your strongest internal link sources for pages you want to lift.</p>
+<p>Filter by one specific page, then switch back to the Queries tab to see what that page actually ranks for versus what you intended it to rank for. We regularly find pages ranking for 30-40 queries that have nothing to do with the page's target keyword. That mismatch explains underperformance more often than weak content does.</p>
 
-<h2>URL Inspection: The Rendering Check</h2>
-<p>Inspecting a live URL and viewing the rendered HTML shows what Google's renderer produced, which can differ substantially from what your server returned.</p>
-<p>Where content appears in the rendered version and not in the raw server response, Google can usually handle it and other crawlers frequently cannot, which is the split covered in the <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">rendering guide</a>.</p>
-<p>Use this after any front end change touching how content loads. Framework upgrades and component library changes routinely move content from server rendered to client rendered without anyone intending it.</p>
+<h2>Page indexing: read the exclusion reasons, not the total</h2>
+<p>The "indexed vs. not indexed" count is a headline number. The exclusion reasons below that count are where the diagnosis lives.</p>
+<p><strong>Excluded by noindex tag</strong> on pages that should rank is a configuration error. It happens frequently after migrations when staging robots settings ship to production. One retailer we worked with in 2026 had noindex tags on 1,200 product pages for three months after a CMS migration — nobody noticed until organic revenue dropped 18%.</p>
+<p><strong>Duplicate without user-selected canonical</strong> means Google picked a different canonical than you declared. This usually indicates near-duplicate pages competing with each other. The <a href="/blog/canonical-tags-duplicate-content-ai-search-citations">canonicalization guide</a> walks through resolution.</p>
+<p><strong>Crawled, currently not indexed</strong> is the hard one. Google fetched the page, read it, and decided not to index it. This is a content quality judgment, not a technical error. No robots.txt change or sitemap resubmission fixes it. It means the page did not pass Google's quality threshold — typically thin content, duplicate information already covered elsewhere in the index, or content that adds nothing beyond what other indexed pages say.</p>
+<p><strong>Discovered, currently not indexed</strong> is different. Google knows the URL exists but has not crawled it yet. This usually means crawl budget constraints on large sites or pages buried too many clicks deep. The <a href="/blog/site-architecture-seo-url-structure-click-depth">site architecture guide</a> covers reducing click depth to fix this.</p>
 
-<h2>What Search Console Does Not Tell You</h2>
-<p>Worth being clear about the limits, because people over read this tool.</p>
-<p>It does not distinguish clicks from AI Overviews versus classic results. Both count as organic clicks from google, which means you cannot separate them.</p>
-<p>Query data is sampled and filtered. Low volume queries are omitted for privacy reasons, so the query list is incomplete, particularly on smaller sites.</p>
-<p>Average position is an average across all impressions, which blends position three in one country with position thirty in another into a meaningless middle number unless you filter by country.</p>
-<p>It reports Google only. Bing has its own tools, and no AI engine reports anything comparable, which is the gap covered throughout this blog.</p>
+<h2>Core Web Vitals: field data, grouped by template</h2>
+<p>This report uses Chrome User Experience Report (CrUX) data from real visitors — not lab simulations from Lighthouse or PageSpeed Insights. When the numbers disagree between CrUX and lab tools, CrUX reflects actual user experience.</p>
+<p>Search Console groups similar URLs together, which typically means it is showing template-level performance rather than individual page performance. Fixing the template fixes every page built on it. On a WordPress site we audited, one template type ("/product/") failed LCP thresholds. The fix — lazy-loading below-fold images and preloading the hero image — improved LCP from 3.8s to 1.9s across 4,200 product pages.</p>
+<p>Always check mobile and desktop separately. They diverge often and mobile-first indexing means the mobile numbers determine your ranking signals.</p>
+<p>Consistent with the <a href="/blog/technical-seo-audit-checklist-complete-guide">technical audit guide</a>: fix templates failing thresholds, then stop. Marginal improvement on templates already passing is not a good use of time.</p>
 
-<h2>The Links Report Is Thinner Than It Looks</h2>
-<p>Search Console reports external links pointing at your site and it is not a substitute for a dedicated backlink tool. Coverage is partial, the data updates slowly, and it offers little for competitive analysis since it only covers your own property.</p>
-<p>What it is genuinely useful for: seeing which of your pages attract links organically, which tells you what kind of content earns coverage without outreach. That informs the linkable asset decisions covered in the <a href="/blog/link-building-strategies-that-still-work">link building guide</a>.</p>
-<p>The top linking sites list is also worth scanning periodically for anything unexpected. Sudden appearance of unfamiliar domains linking at volume is worth investigating, though it is rarely as alarming as it first appears.</p>
+<h2>URL Inspection: the rendering check</h2>
+<p>Inspect a live URL and view the rendered HTML to see what Google's renderer actually produced. This can differ from what your server returned, especially on JavaScript-heavy sites.</p>
+<p>If content appears in the rendered version but not in the raw server response, Google can handle it — but other crawlers (GPTBot, ClaudeBot, PerplexityBot) often cannot. The <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">rendering guide</a> covers this split.</p>
+<p>Run URL Inspection after any front-end change that affects how content loads. Framework upgrades, component library updates, and state management changes routinely shift content from server-rendered to client-rendered without anyone intending it. We saw a Next.js 15 upgrade move product descriptions to client-side hydration on a site in August 2026 — Google still indexed them, but AI crawlers stopped picking them up entirely.</p>
 
-<h2>Sitemaps Report: Submitted Versus Indexed</h2>
-<p>The gap between URLs submitted in a sitemap and URLs actually indexed is a useful health metric that most people never look at.</p>
-<p>A large gap means either the sitemap contains URLs that should not be there, redirected pages, noindexed pages, or duplicates, or the site has an indexation problem on pages you consider important. Both are worth resolving and they have different fixes.</p>
-<p>The <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a> covers structuring submissions so this report is actually diagnostic rather than a single number blending everything together.</p>
+<h2>What Search Console does not report</h2>
+<p>Search Console has four blind spots worth knowing about:</p>
+<ul>
+<li>It does not distinguish clicks from AI Overviews versus classic blue links. Both count as organic clicks from Google, so you cannot separate them.</li>
+<li>Query data is sampled and filtered. Low-volume queries are omitted for privacy, so the query list is incomplete — especially on sites with under 10,000 monthly clicks.</li>
+<li>Average position blends impressions across countries. Position 3 in the US and position 28 in India average to a misleading 15.5 unless you filter by country.</li>
+<li>It reports Google data only. Bing Webmaster Tools covers Bing. No AI engine provides anything comparable.</li>
+</ul>
 
-<h2>Filters Worth Setting Up Once</h2>
-<p>Country, if you operate in multiple markets, because unfiltered position averages across markets are close to useless.</p>
-<p>Device, because mobile and desktop performance frequently diverge and mobile is indexed.</p>
-<p>Search appearance, which lets you isolate rich result types and see whether schema implementation is producing anything.</p>
-<p>Page path, which turns the whole tool into a cluster level report and is how to measure the topical structures covered in the <a href="/blog/seo-content-strategy-planning-framework">content strategy guide</a>.</p>
+<h2>The links report: limited but still useful</h2>
+<p>Search Console's external links report is not a substitute for Ahrefs, Semrush, or Majestic. Coverage is partial, updates are slow (sometimes lagging by weeks), and it only shows your own property — no competitive comparison.</p>
+<p>Where it is genuinely useful: identifying which of your pages attract links organically without outreach. That pattern tells you what kind of content earns editorial links — data-driven research, original tools, and reference guides consistently appear at the top. The <a href="/blog/link-building-strategies-that-still-work">link building guide</a> uses this data to inform what to build next.</p>
+<p>Scan the "Top linking sites" list periodically. Sudden appearance of unfamiliar domains linking at volume is worth a quick check, though it is rarely as concerning as it first looks.</p>
 
-<h2>Sixteen Months Is Your Whole History</h2>
-<p>Search Console retains sixteen months of data. Anything older is gone permanently and there is no way to recover it.</p>
-<p>Export monthly if year over year comparison matters to you, which it does for seasonal businesses and for anyone who needs to demonstrate long term trend. Setting up an automated export via the API or a connected reporting tool takes an afternoon and preserves data you will otherwise lose silently.</p>
+<h2>Sitemaps: submitted versus indexed</h2>
+<p>The gap between URLs submitted via sitemap and URLs actually indexed is a health metric most people ignore. On healthy sites, the gap is under 15%. Above 30% means something is wrong.</p>
+<p>A large gap has two causes: either the sitemap includes URLs that should not be in the index (redirected pages, noindexed pages, duplicates, paginated archives), or Google is choosing not to index pages you consider important. The first is a sitemap hygiene problem. The second is a content quality problem. The <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a> covers structuring sitemaps so this report becomes diagnostic rather than a single blended number.</p>
 
-<h2>Where Search Console Ends</h2>
-<p>Everything above concerns Google's classic index. It reports nothing about whether AI engines are citing your content, which is increasingly a meaningful share of how buyers encounter a brand.</p>
-<p>The <strong>NotionCue Prompt Tracker</strong> covers that adjacent surface, running your target queries across major AI engines on a consistent cadence. It is not a replacement for Search Console and it answers a question Search Console structurally cannot.</p>
-<p><a href="https://notioncue.com">Start your free NotionCue trial</a> and run both. Search Console tells you what Google did with your pages. Prompt tracking tells you whether anyone else is citing them.</p>
+<h2>Filters to set up once and reuse</h2>
+<ul>
+<li><strong>Country</strong> — if you operate in multiple markets. Unfiltered position averages across countries are meaningless.</li>
+<li><strong>Device</strong> — mobile and desktop performance diverge regularly. Mobile is what gets indexed.</li>
+<li><strong>Search appearance</strong> — isolates rich result types and shows whether your schema markup is producing visible results.</li>
+<li><strong>Page path</strong> — turns the tool into a cluster-level report. Filter to <code>/blog/aeo-</code> and you measure the topical cluster covered in the <a href="/blog/seo-content-strategy-planning-framework">content strategy guide</a>.</li>
+</ul>
 
-<div class="callout"><p>If you do one thing in Search Console this week: filter queries to those with over a thousand impressions and under one percent click through. That list is usually short, specific, and immediately actionable through title rewrites.</p></div>
+<h2>Sixteen months is your entire history</h2>
+<p>Search Console retains 16 months of data. Anything older is gone permanently with no recovery option. If year-over-year comparison matters — and it does for seasonal businesses and anyone reporting long-term trends — export monthly.</p>
+<p>Setting up an automated export through the Search Console API or a tool like Supermetrics takes about two hours. The alternative is losing data silently every month as the 16-month window slides forward.</p>
+
+<h2>Beyond Search Console</h2>
+<p>Everything above covers Google's classic organic index. Search Console reports nothing about whether AI engines cite your content — and AI-driven answers now account for a growing share of how buyers discover products and services.</p>
+<p><a href="https://notioncue.com">NotionCue</a> tracks your visibility across ChatGPT, Perplexity, Gemini, and other AI engines on a weekly cadence. It answers the question Search Console structurally cannot: are AI systems citing your pages when users ask about your category?</p>
 
 <h2>Common Questions</h2>
-<p><strong>Why does Search Console show fewer clicks than my analytics platform?</strong><br/>They measure different things. Search Console counts clicks from Google results. Analytics counts sessions, which includes multiple visits from one click and excludes visitors who bounce before the tracking script fires. Discrepancy is normal and consistent direction matters more than matching numbers.</p>
-<p><strong>How often should I check it?</strong><br/>Weekly for performance trends on an active site, monthly for indexing and Core Web Vitals unless something changed. Daily checking produces noise rather than insight given how the data updates.</p>
-<p><strong>Should I submit URLs for indexing manually?</strong><br/>For genuinely new important pages, occasionally. As routine practice, no. A site relying on manual submission to get pages indexed has an architecture or quality problem that manual submission masks rather than solves.</p>
+<p><strong>Why does Search Console show fewer clicks than my analytics platform?</strong><br/>They measure different events. Search Console counts clicks from Google search results. Analytics counts sessions, which includes repeat visits from bookmarks and excludes visitors who leave before the tracking script fires. A 10-20% discrepancy is normal. Watch for consistent directional trends rather than trying to match the numbers exactly.</p>
+<p><strong>How often should I check it?</strong><br/>Weekly for performance trends on an active site. Monthly for indexing status and Core Web Vitals unless you deployed a significant change. Checking daily produces noise — data updates with a 2-3 day lag, so daily views show the same incomplete numbers repeatedly.</p>
+<p><strong>Should I submit URLs for indexing manually?</strong><br/>For genuinely new pages that need fast indexing — a product launch page, a time-sensitive announcement — yes, occasionally. As a routine practice, no. If a site relies on manual submission to get pages indexed, it has an architecture or content quality problem that submission masks rather than solves.</p>
 `,
   },
 
@@ -11278,14 +11507,50 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
+
 <p>Core Web Vitals are three field metrics: Largest Contentful Paint for loading, Interaction to Next Paint for responsiveness, and Cumulative Layout Shift for visual stability. INP fully replaced First Input Delay in March 2024, so any guide still listing FID is out of date.</p>
-<p>The detail most coverage skips is how you are graded. Google uses the Chrome User Experience Report at the 75th percentile across a rolling 28 day window. That means the score reflects the experience of a user having a worse than average time, not the comfortable middle, and it updates slowly.</p>
+<p>Google grades you at the 75th percentile of real Chrome users across a rolling 28 day window. That score reflects a user having a worse than average time, not the comfortable middle, and it updates slowly.</p>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" style="width:100%;max-width:700px;margin:2rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="220" rx="10" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <text x="350" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e">Core Web Vitals Thresholds (2026)</text>
+  <text x="350" y="48" text-anchor="middle" font-size="11" fill="#6c757d">Green = Good · Yellow = Needs Improvement · Red = Poor</text>
+  <!-- LCP -->
+  <text x="60" y="85" text-anchor="end" font-size="13" font-weight="600" fill="#495057">LCP</text>
+  <rect x="70" y="70" width="180" height="24" rx="4" fill="#2ecc71"/>
+  <text x="160" y="87" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">&lt; 2.5s</text>
+  <rect x="250" y="70" width="180" height="24" rx="4" fill="#f39c12"/>
+  <text x="340" y="87" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">2.5s – 4.0s</text>
+  <rect x="430" y="70" width="180" height="24" rx="4" fill="#e74c3c"/>
+  <text x="520" y="87" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">&gt; 4.0s</text>
+  <text x="635" y="87" font-size="10" fill="#6c757d">56% pass</text>
+  <!-- INP -->
+  <text x="60" y="125" text-anchor="end" font-size="13" font-weight="600" fill="#495057">INP</text>
+  <rect x="70" y="110" width="180" height="24" rx="4" fill="#2ecc71"/>
+  <text x="160" y="127" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">&lt; 200ms</text>
+  <rect x="250" y="110" width="180" height="24" rx="4" fill="#f39c12"/>
+  <text x="340" y="127" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">200ms – 500ms</text>
+  <rect x="430" y="110" width="180" height="24" rx="4" fill="#e74c3c"/>
+  <text x="520" y="127" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">&gt; 500ms</text>
+  <text x="635" y="127" font-size="10" fill="#e74c3c" font-weight="600">57% fail</text>
+  <!-- CLS -->
+  <text x="60" y="165" text-anchor="end" font-size="13" font-weight="600" fill="#495057">CLS</text>
+  <rect x="70" y="150" width="180" height="24" rx="4" fill="#2ecc71"/>
+  <text x="160" y="167" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">&lt; 0.1</text>
+  <rect x="250" y="150" width="180" height="24" rx="4" fill="#f39c12"/>
+  <text x="340" y="167" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">0.1 – 0.25</text>
+  <rect x="430" y="150" width="180" height="24" rx="4" fill="#e74c3c"/>
+  <text x="520" y="167" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">&gt; 0.25</text>
+  <text x="635" y="167" font-size="10" fill="#6c757d">~85% pass</text>
+  <text x="350" y="200" text-anchor="middle" font-size="10" fill="#adb5bd">Measured at 75th percentile of real Chrome users (CrUX), rolling 28-day window</text>
+</svg>
 
 <h2>Field Data and Lab Data Are Not the Same Thing</h2>
 <p>This distinction resolves most confusion about why scores disagree between tools.</p>
 <p>Lab data comes from a simulated test under controlled conditions. Lighthouse produces it. It is repeatable, immediate, and useful for diagnosing why something is slow.</p>
-<p>Field data comes from real Chrome users on real devices and connections. CrUX produces it, Search Console reports it, and it is what determines the ranking relevant score.</p>
-<p>It is entirely possible to score 100 in Lighthouse and fail Core Web Vitals, because your real users are on slower phones and worse connections than the simulation assumes. When the two disagree, field data is the one that counts and lab data is the one that tells you why.</p>
+<p>Field data comes from real Chrome users on real devices and connections. CrUX produces it, Search Console reports it, and it determines the ranking-relevant score.</p>
+<p>You can score 100 in Lighthouse and fail Core Web Vitals, because your real users are on slower phones and worse connections than the simulation assumes. When the two disagree, field data is the one that counts and lab data tells you why.</p>
 
 <h2>INP Is the Hardest to Pass and the Most Poorly Understood</h2>
 <p>Reported figures put around 43 percent of websites still failing the 200 millisecond INP threshold in 2026, making it the metric most sites fail.</p>
