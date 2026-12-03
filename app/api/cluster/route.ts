@@ -1,27 +1,13 @@
+import { callAIForJson, aiErrorResponse } from '@/lib/ai'
+
 export async function POST(req: Request) {
   try {
     const { topic } = await req.json()
     if (!topic) return Response.json({ error: 'Topic is required' }, { status: 400 })
 
-    const apiKey = process.env.OPENAI_API_KEY
-    if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
-
-    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
-        messages: [
-          {
-            role: 'system',
-            content: 'You are an expert content strategist specialising in topic clustering for both traditional SEO and AI Answer Engine Optimisation (AEO). Always respond with valid JSON only — no markdown, no code fences, no extra text.'
-          },
-          {
-            role: 'user',
-            content: `Build a complete hub-and-spoke content cluster for the pillar topic: "${topic}"
+    const data = await callAIForJson({
+      system: 'You are an expert content strategist specialising in topic clustering for both traditional SEO and AI Answer Engine Optimisation (AEO). Always respond with valid JSON only — no markdown, no code fences, no extra text.',
+      user: `Build a complete hub-and-spoke content cluster for the pillar topic: "${topic}"
 
 Return ONLY this exact JSON structure:
 
@@ -66,34 +52,15 @@ Return ONLY this exact JSON structure:
   }
 }
 
-Generate exactly 5 spokes. Each spoke should have 5-7 articles. Score search_volume_score and aeo_score independently — a topic can be high SEO volume but low AEO potential (e.g. broad commercial terms LLMs rarely cite directly) or vice versa (e.g. specific how-to content that LLMs love to quote even with modest search volume). Identify 2-4 realistic cannibalization risks where spoke or article topics could compete with each other.`
-          }
-        ],
-        max_tokens: 6000,
-        temperature: 0.7
-      })
+Generate exactly 5 spokes. Each spoke should have 5-7 articles. Score search_volume_score and aeo_score independently — a topic can be high SEO volume but low AEO potential (e.g. broad commercial terms LLMs rarely cite directly) or vice versa (e.g. specific how-to content that LLMs love to quote even with modest search volume). Identify 2-4 realistic cannibalization risks where spoke or article topics could compete with each other.`,
+      temperature: 0.7,
+      maxTokens: 6000,
     })
 
-    const rawText = await response.text()
-
-    if (!response.ok) {
-      console.error('NVIDIA API error:', rawText)
-      return Response.json({ error: `API error: ${rawText}` }, { status: 500 })
-    }
-
-    const json = JSON.parse(rawText)
-    const text = json.choices?.[0]?.message?.content
-
-    if (!text) {
-      return Response.json({ error: 'Empty response', raw: json }, { status: 500 })
-    }
-
-    const clean = text.replace(/```json|```/g, '').trim()
-    const data = JSON.parse(clean)
     return Response.json(data)
 
   } catch (err) {
     console.error('Cluster API Error:', err)
-    return Response.json({ error: String(err) }, { status: 500 })
+    return aiErrorResponse(err)
   }
 }

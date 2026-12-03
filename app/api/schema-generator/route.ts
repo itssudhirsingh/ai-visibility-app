@@ -1,3 +1,5 @@
+import { callAIForJson, aiErrorResponse } from '@/lib/ai'
+
 export async function POST(req: Request) {
   try {
     const { url, schema_type } = await req.json()
@@ -5,9 +7,6 @@ export async function POST(req: Request) {
 
     let targetUrl = url.trim()
     if (!/^https?:\/\//i.test(targetUrl)) targetUrl = `https://${targetUrl}`
-
-    const apiKey = process.env.OPENAI_API_KEY
-    if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
 
     // Fetch page content
     let pageText = ''
@@ -28,14 +27,9 @@ export async function POST(req: Request) {
       pageText = ''
     }
 
-    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
-        messages: [
-          { role: 'system', content: 'You are a structured data and schema markup expert specialising in AEO. Always respond with valid JSON only — no markdown, no code fences.' },
-          { role: 'user', content: `Generate schema markup for "${targetUrl}".
+    const data = await callAIForJson({
+      system: 'You are a structured data and schema markup expert specialising in AEO. Always respond with valid JSON only — no markdown, no code fences.',
+      user: `Generate schema markup for "${targetUrl}".
 ${schema_type ? `Requested schema type: ${schema_type}` : 'Auto-detect the best schema types from the page content.'}
 
 Page content:
@@ -57,25 +51,15 @@ Return ONLY this JSON:
   "aeo_impact": "<estimated improvement in AI citation rate with these schemas applied>"
 }
 
-IMPORTANT: The json_ld fields must be real, filled-in schema objects using actual content from the page. Do not use placeholder text like [Your Name] or TODO.` }
-        ],
-        max_tokens: 3000,
-        temperature: 0.2
-      })
+IMPORTANT: The json_ld fields must be real, filled-in schema objects using actual content from the page. Do not use placeholder text like [Your Name] or TODO.`,
+      temperature: 0.2,
+      maxTokens: 3000,
     })
 
-    const rawText = await response.text()
-    if (!response.ok) return Response.json({ error: rawText }, { status: 500 })
-
-    const json = JSON.parse(rawText)
-    const text = json.choices?.[0]?.message?.content
-    if (!text) return Response.json({ error: 'Empty response' }, { status: 500 })
-
-    const data = JSON.parse(text.replace(/```json|```/g, '').trim())
-    return Response.json({ ...data, url: targetUrl })
+    return Response.json({ ...data as Record<string, unknown>, url: targetUrl })
 
   } catch (err) {
     console.error('Schema generator error:', err)
-    return Response.json({ error: String(err) }, { status: 500 })
+    return aiErrorResponse(err)
   }
 }

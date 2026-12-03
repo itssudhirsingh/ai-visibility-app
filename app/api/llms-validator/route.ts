@@ -1,3 +1,5 @@
+import { callAIForJson, aiErrorResponse } from '@/lib/ai'
+
 export async function POST(req: Request) {
   try {
     const { url } = await req.json()
@@ -6,9 +8,6 @@ export async function POST(req: Request) {
     let targetUrl = url.trim()
     if (!/^https?:\/\//i.test(targetUrl)) targetUrl = `https://${targetUrl}`
     const domain = new URL(targetUrl).hostname
-
-    const apiKey = process.env.OPENAI_API_KEY
-    if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
 
     // 1. Fetch llms.txt
     let llmsContent = ''
@@ -71,22 +70,9 @@ export async function POST(req: Request) {
     }
 
     // 4. AI validation
-    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
-        messages: [
-          {
-            role: 'system',
-            content: 'You are an llms.txt and robots.txt expert. Validate files line by line and check for AEO configuration issues. Always respond with valid JSON only.',
-          },
-          {
-            role: 'user',
-            content: `Validate the llms.txt and robots.txt for "${domain}".
+    const data = await callAIForJson({
+      system: 'You are an llms.txt and robots.txt expert. Validate files line by line and check for AEO configuration issues. Always respond with valid JSON only.',
+      user: `Validate the llms.txt and robots.txt for "${domain}".
 
 llms.txt status: HTTP ${llmsStatus}
 llms.txt URL checked: https://${domain}/llms.txt
@@ -132,24 +118,14 @@ Return ONLY this JSON:
   "overall_verdict": "<pass|warn|fail>",
   "top_fix": "<single most important fix to make right now>"
 }`,
-          },
-        ],
-        max_tokens: 2000,
-        temperature: 0.2,
-      }),
+      temperature: 0.2,
+      maxTokens: 2000,
     })
 
-    const rawText = await response.text()
-    if (!response.ok) return Response.json({ error: rawText }, { status: 500 })
+    return Response.json({ ...data as Record<string, unknown>, raw_llms: llmsContent.slice(0, 2000) })
 
-    const json = JSON.parse(rawText)
-    const text = json.choices?.[0]?.message?.content
-    if (!text) return Response.json({ error: 'Empty response' }, { status: 500 })
-
-    const data = JSON.parse(text.replace(/```json|```/g, '').trim())
-    return Response.json({ ...data, raw_llms: llmsContent.slice(0, 2000) })
   } catch (err) {
     console.error('llms.txt validator error:', err)
-    return Response.json({ error: String(err) }, { status: 500 })
+    return aiErrorResponse(err)
   }
 }

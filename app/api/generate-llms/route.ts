@@ -1,14 +1,9 @@
 import { NextRequest } from 'next/server'
+import { callAIForJson, aiErrorResponse } from '@/lib/ai'
 
 // app/api/generate-llms/route.ts
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.NVIDIA_API_KEY
-  if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
-
-  console.log('Key exists:', !!apiKey)
-  console.log('Key prefix:', apiKey.slice(0, 10))
-
   // ── Parse request body ──────────────────────────────────────────────────────
   let domain: string
   let incBot:  boolean
@@ -43,40 +38,7 @@ Reply with ONLY this JSON object. Keep all values on ONE LINE — no line breaks
 
 {"company_name":"<name>","tagline":"<one sentence what they do and who for>","category":"<SaaS|eCommerce|Blog|Agency|Tool|Media|Other>","description":"<2-3 sentences about the company — factual, no hype>","offers":["<offer1>","<offer2>","<offer3>","<offer4>"],"topics":["<topic1>","<topic2>","<topic3>","<topic4>","<topic5>"],"pages":{"home":"<one sentence BLUF for homepage>","about":"<one sentence BLUF for about page>","pricing":"<one sentence BLUF for pricing page>","blog":"<one sentence BLUF for blog>","docs":"<one sentence BLUF for docs>","contact":"<one sentence BLUF for contact page>"},"aeo_score_impact":<number 8-18>,"pages_indexed":<number 6-14>}`
 
-  const metaRes = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model: 'openai/gpt-oss-20b',
-      messages: [
-        {
-          role: 'system',
-          content: 'You are a company research assistant. Respond with valid JSON only. All string values must be on a single line — no newlines inside strings. No markdown. No code fences.'
-        },
-        { role: 'user', content: metaPrompt }
-      ],
-      temperature: 0.2,
-      max_tokens: 1200
-    })
-  })
-
-  if (!metaRes.ok) {
-    const err = await metaRes.json().catch(() => ({})) as { message?: string }
-    console.error('NVIDIA error:', metaRes.status, err?.message)
-    if (metaRes.status === 401) return Response.json({ error: 'Invalid NVIDIA API key.' }, { status: 401 })
-    if (metaRes.status === 429) return Response.json({ error: 'Rate limited. Try again shortly.' }, { status: 429 })
-    return Response.json({ error: err?.message ?? `API error ${metaRes.status}` }, { status: metaRes.status })
-  }
-
-  // ── Parse metadata response ─────────────────────────────────────────────────
-  const metaApiData = await metaRes.json() as { choices?: { message?: { content?: string } }[] }
-  const metaRaw = metaApiData.choices?.[0]?.message?.content ?? ''
-  console.log('Meta raw:', metaRaw.slice(0, 400))
-
-  // Defaults — used if parse fails
+  // Defaults — used if AI call fails
   const rawName = domain.split('.')[0]
   const defaultName = rawName.charAt(0).toUpperCase() + rawName.slice(1)
 
@@ -112,20 +74,16 @@ Reply with ONLY this JSON object. Keep all values on ONE LINE — no line breaks
   }
 
   try {
-    // Strip any accidental fences, then extract the JSON object
-    const cleaned = metaRaw
-      .replace(/```json/g, '')
-      .replace(/```/g, '')
-      // Remove literal newlines INSIDE string values (between " ") to fix broken JSON
-      .replace(/"([^"]*)\n([^"]*)"/g, '"$1 $2"')
-      .trim()
-    const match = cleaned.match(/\{[\s\S]*\}/)
-    if (match) {
-      const parsed = JSON.parse(match[0]) as Partial<MetaShape>
-      meta = { ...meta, ...parsed }
-    }
+    const parsed = await callAIForJson<Partial<MetaShape>>({
+      system: 'You are a company research assistant. Respond with valid JSON only. All string values must be on a single line — no newlines inside strings. No markdown. No code fences.',
+      user: metaPrompt,
+      temperature: 0.2,
+      maxTokens: 1200,
+    })
+    meta = { ...meta, ...parsed }
   } catch (e) {
-    console.warn('Meta JSON parse failed — using defaults. Error:', e)
+    console.warn('AI metadata call failed — using defaults. Error:', e)
+    // Continue with defaults — the file generation still works
   }
 
   // ── Build llms.txt in code — never trust model for multiline strings ────────

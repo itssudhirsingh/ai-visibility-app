@@ -1,10 +1,9 @@
+import { callAIForJson, aiErrorResponse } from '@/lib/ai'
+
 export async function POST(req: Request) {
   try {
     const { url, text: inputText } = await req.json()
     if (!url && !inputText) return Response.json({ error: 'URL or text required' }, { status: 400 })
-
-    const apiKey = process.env.OPENAI_API_KEY
-    if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
 
     let pageText = inputText || ''
     let fetchedUrl = ''
@@ -34,14 +33,9 @@ export async function POST(req: Request) {
 
     if (!pageText.trim()) return Response.json({ error: 'No content to analyse.' }, { status: 400 })
 
-    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
-        messages: [
-          { role: 'system', content: 'You are an AEO content analyst. Score content for AI engine readability and citation likelihood. Always respond with valid JSON only — no markdown, no code fences.' },
-          { role: 'user', content: `Analyse this content for AI readability and AEO citation potential:
+    const data = await callAIForJson({
+      system: 'You are an AEO content analyst. Score content for AI engine readability and citation likelihood. Always respond with valid JSON only — no markdown, no code fences.',
+      user: `Analyse this content for AI readability and AEO citation potential:
 
 """${pageText.slice(0, 3000)}"""
 
@@ -65,25 +59,15 @@ Return ONLY this JSON:
   ],
   "rewrite_suggestion": "<rewrite the opening 2-3 sentences of this content using BLUF structure — make it AI-citation-ready>",
   "keyword_clusters": ["<main topic>", "<subtopic>", "<subtopic>", "<subtopic>"]
-}` }
-        ],
-        max_tokens: 1500,
-        temperature: 0.3
-      })
+}`,
+      temperature: 0.3,
+      maxTokens: 1500,
     })
 
-    const rawText = await response.text()
-    if (!response.ok) return Response.json({ error: rawText }, { status: 500 })
-
-    const json = JSON.parse(rawText)
-    const text2 = json.choices?.[0]?.message?.content
-    if (!text2) return Response.json({ error: 'Empty response' }, { status: 500 })
-
-    const data = JSON.parse(text2.replace(/```json|```/g, '').trim())
-    return Response.json({ ...data, source_url: fetchedUrl })
+    return Response.json({ ...data as Record<string, unknown>, source_url: fetchedUrl })
 
   } catch (err) {
     console.error('Readability error:', err)
-    return Response.json({ error: String(err) }, { status: 500 })
+    return aiErrorResponse(err)
   }
 }

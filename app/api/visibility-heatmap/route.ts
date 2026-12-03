@@ -1,3 +1,5 @@
+import { callAIForJson, aiErrorResponse } from '@/lib/ai'
+
 export async function POST(req: Request) {
   try {
     const { url } = await req.json()
@@ -6,9 +8,6 @@ export async function POST(req: Request) {
     let targetUrl = url.trim()
     if (!/^https?:\/\//i.test(targetUrl)) targetUrl = `https://${targetUrl}`
     const domain = new URL(targetUrl).hostname
-
-    const apiKey = process.env.OPENAI_API_KEY
-    if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
 
     // 1. Try to fetch sitemap
     let pages: { url: string; slug: string }[] = []
@@ -46,22 +45,9 @@ export async function POST(req: Request) {
     }
 
     // 2. Ask AI to score each page for AEO citation potential
-    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
-        messages: [
-          {
-            role: 'system',
-            content: 'You are an AEO expert. Score web pages for AI citation potential based on their URL slug and content type. Always respond with valid JSON only — no markdown, no code fences.',
-          },
-          {
-            role: 'user',
-            content: `Score these pages from "${domain}" for AI citation potential across 6 engines.
+    const data = await callAIForJson<{ pages?: any[] } & Record<string, unknown>>({
+      system: 'You are an AEO expert. Score web pages for AI citation potential based on their URL slug and content type. Always respond with valid JSON only — no markdown, no code fences.',
+      user: `Score these pages from "${domain}" for AI citation potential across 6 engines.
 
 Pages to score:
 ${pages.map((p, i) => `${i + 1}. ${p.slug}`).join('\n')}
@@ -93,21 +79,9 @@ Return ONLY this JSON:
     "biggest_gap": "<the most common AEO issue across all pages>"
   }
 }`,
-          },
-        ],
-        max_tokens: 3000,
-        temperature: 0.3,
-      }),
+      temperature: 0.3,
+      maxTokens: 3000,
     })
-
-    const rawText = await response.text()
-    if (!response.ok) return Response.json({ error: rawText }, { status: 500 })
-
-    const json = JSON.parse(rawText)
-    const text = json.choices?.[0]?.message?.content
-    if (!text) return Response.json({ error: 'Empty response' }, { status: 500 })
-
-    const data = JSON.parse(text.replace(/```json|```/g, '').trim())
 
     // Merge full URLs back in
     data.pages = data.pages?.map((p: any) => {
@@ -118,6 +92,6 @@ Return ONLY this JSON:
     return Response.json(data)
   } catch (err) {
     console.error('Heatmap error:', err)
-    return Response.json({ error: String(err) }, { status: 500 })
+    return aiErrorResponse(err)
   }
 }

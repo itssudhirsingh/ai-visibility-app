@@ -1,21 +1,57 @@
 // lib/ai.ts — shared helper for all NotionCue tool API routes.
 //
-// Every tool route calls Llama 3.1 via the NVIDIA-compatible
-// /chat/completions endpoint, then parses the response as JSON. This
-// file centralises that call so every route gets, for free:
+// Provider waterfall: NVIDIA → Groq → OpenAI.  Each route gets:
 //
-//   1. A timeout on the model call itself (previously only page-fetch
-//      steps had timeouts — a hung NVIDIA call would hang the whole
-//      request until Vercel's function timeout killed it).
-//   2. One automatic retry if the model returns malformed JSON
-//      (truncation, stray markdown fences, trailing commas) instead
-//      of failing the user's request on the first parse error.
-//   3. A lightweight JSON repair pass before giving up.
-//   4. Consistent, user-readable error messages instead of raw
-//      `String(err)` stack traces leaking to the client.
+//   1. Automatic failover across up to three providers.
+//   2. A per-provider timeout (default 25 s).
+//   3. One automatic retry per provider if the model returns malformed
+//      JSON (truncation, stray markdown fences, trailing commas).
+//   4. A lightweight JSON repair pass before giving up.
+//   5. Consistent, user-readable error messages.
 
-const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions'
-const DEFAULT_MODEL = 'openai/gpt-oss-20b' // ← Changed to the faster Llama model
+// ── Provider configuration ────────────────────────────────────────────────────
+
+interface Provider {
+  name: string
+  endpoint: string
+  key: string
+  model: string
+}
+
+function getProviders(): Provider[] {
+  const providers: Provider[] = []
+
+  if (process.env.NVIDIA_API_KEY) {
+    providers.push({
+      name: 'NVIDIA',
+      endpoint: 'https://integrate.api.nvidia.com/v1/chat/completions',
+      key: process.env.NVIDIA_API_KEY,
+      model: 'openai/gpt-oss-20b',
+    })
+  }
+
+  if (process.env.GROQ_API_KEY) {
+    providers.push({
+      name: 'Groq',
+      endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+      key: process.env.GROQ_API_KEY,
+      model: 'llama-3.3-70b-versatile',
+    })
+  }
+
+  if (process.env.OPENAI_API_KEY) {
+    providers.push({
+      name: 'OpenAI',
+      endpoint: 'https://api.openai.com/v1/chat/completions',
+      key: process.env.OPENAI_API_KEY,
+      model: 'gpt-4o-mini',
+    })
+  }
+
+  return providers
+}
+
+// ── Public types ──────────────────────────────────────────────────────────────
 
 export class AICallError extends Error {
   status: number
@@ -25,17 +61,16 @@ export class AICallError extends Error {
   }
 }
 
-interface CallOpts {
-  apiKey: string
+export interface CallOpts {
   system: string
   user: string
   temperature?: number
   maxTokens?: number
-  model?: string
-  /** Timeout for the NVIDIA call itself, ms. Default 25s — Llama 3.1
-   *  is fast; this is generous headroom before Vercel's own function timeout. */
+  /** Per-provider timeout, ms. Default 25 s. */
   timeoutMs?: number
 }
+
+// ── JSON helpers ──────────────────────────────────────────────────────────────
 
 /** Strip markdown fences and extract the first {...} or [...] block. */
 function extractJsonBlock(raw: string): string {
@@ -63,16 +98,10 @@ function extractJsonBlock(raw: string): string {
  * Best-effort repair for the handful of malformations LLMs
  * occasionally produce under load: trailing commas before a closing
  * bracket, and an unterminated string at the very end (from truncation).
- * This is NOT a general JSON5 parser — it only handles the patterns
- * we've actually seen, and falls through to the original string if a
- * fix doesn't apply.
  */
 function attemptJsonRepair(block: string): string {
   let s = block
-  // Trailing commas: { "a": 1, } or [1, 2, ]
   s = s.replace(/,(\s*[}\]])/g, '$1')
-  // Truncated mid-string (odd number of unescaped quotes on the last
-  // line) — close the string and try to close any open brackets.
   const lastLine = s.split('\n').pop() ?? ''
   const quoteCount = (lastLine.match(/(?<!\\)"/g) || []).length
   if (quoteCount % 2 === 1) {
@@ -95,92 +124,119 @@ function parseJsonLoose(raw: string): unknown | null {
   }
 }
 
-async function singleCall(opts: CallOpts): Promise<string> {
+// ── Single provider call ──────────────────────────────────────────────────────
+
+async function singleCall(
+  provider: Provider,
+  opts: CallOpts,
+): Promise<string> {
   const {
-    apiKey, system, user,
+    system, user,
     temperature = 1, maxTokens = 4096,
-    model = DEFAULT_MODEL, timeoutMs = 25000,
+    timeoutMs = 25000,
   } = opts
 
   let response: Response
   try {
-    response = await fetch(NVIDIA_ENDPOINT, {
+    response = await fetch(provider.endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${provider.key}`,
       },
       body: JSON.stringify({
-        model,
+        model: provider.model,
         messages: [
           { role: 'system', content: system },
           { role: 'user', content: user },
         ],
         temperature,
         max_tokens: maxTokens,
-        response_format: { type: 'json_object' }, // ← Added to enforce JSON structure
+        response_format: { type: 'json_object' },
       }),
       signal: AbortSignal.timeout(timeoutMs),
     })
   } catch (err) {
     if (err instanceof Error && err.name === 'TimeoutError') {
-      throw new AICallError('The AI model took too long to respond. Please try again.', 504)
+      throw new AICallError(`${provider.name} timed out`, 504)
     }
-    throw new AICallError('Could not reach the AI model. Please try again.', 502)
+    throw new AICallError(`Could not reach ${provider.name}`, 502)
   }
 
   const rawText = await response.text()
 
   if (!response.ok) {
-    if (response.status === 401) throw new AICallError('AI provider authentication failed.', 500)
-    if (response.status === 429) throw new AICallError('Rate limited by the AI provider. Please try again shortly.', 429)
-    throw new AICallError(`AI provider error (${response.status}). Please try again.`, 502)
+    if (response.status === 401) throw new AICallError(`${provider.name} auth failed`, 500)
+    if (response.status === 429) throw new AICallError(`${provider.name} rate limited`, 429)
+    throw new AICallError(`${provider.name} error (${response.status})`, 502)
   }
 
   let json: { choices?: { message?: { content?: string } }[] }
   try {
     json = JSON.parse(rawText)
   } catch {
-    throw new AICallError('The AI provider returned an unreadable response. Please try again.', 502)
+    throw new AICallError(`${provider.name} returned unreadable response`, 502)
   }
 
   const text = json.choices?.[0]?.message?.content
   if (!text) {
-    throw new AICallError('The AI model returned an empty response. Please try again.', 502)
+    throw new AICallError(`${provider.name} returned empty response`, 502)
   }
   return text
 }
 
+// ── Waterfall caller ──────────────────────────────────────────────────────────
+
 /**
- * Call the model and parse its reply as JSON, retrying once if the
- * first attempt produces unparseable JSON. Throws AICallError with a
- * clean, user-safe message on final failure — callers should catch
- * this and return `{ error: err.message }` with `err.status`.
+ * Call the model via the provider waterfall (NVIDIA → Groq → OpenAI) and
+ * parse its reply as JSON.  Each provider gets one retry on malformed JSON
+ * before the waterfall moves on.
+ *
+ * Throws AICallError with a clean, user-safe message on final failure.
  */
 export async function callAIForJson<T = unknown>(opts: CallOpts): Promise<T> {
-  let lastRaw = ''
+  const providers = getProviders()
 
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const text = await singleCall(opts)
-    lastRaw = text
-    const parsed = parseJsonLoose(text)
-    if (parsed !== null) return parsed as T
-    // First attempt failed to parse — retry once before giving up.
-    // (No extra delay: Llama 3.1 is fast and this is a
-    // best-effort recovery, not a backoff strategy for rate limits.)
+  if (providers.length === 0) {
+    throw new AICallError(
+      'No AI API key configured. Add NVIDIA_API_KEY, GROQ_API_KEY or OPENAI_API_KEY to environment variables.',
+      500,
+    )
+  }
+
+  let lastError = ''
+
+  for (const provider of providers) {
+    // Each provider gets up to 2 attempts (retry once on bad JSON)
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const text = await singleCall(provider, opts)
+        const parsed = parseJsonLoose(text)
+        if (parsed !== null) {
+          if (providers.indexOf(provider) > 0) {
+            console.log(`[ai] success via ${provider.name} (fallback)`)
+          }
+          return parsed as T
+        }
+        lastError = `${provider.name} returned unparseable JSON`
+        // Retry once on the same provider before moving on
+      } catch (err) {
+        lastError = err instanceof AICallError ? err.message : String(err)
+        console.warn(`[ai] ${provider.name} attempt ${attempt + 1} failed:`, lastError)
+        break // move to next provider on network/auth errors
+      }
+    }
   }
 
   throw new AICallError(
-    'The AI model returned a response that could not be processed. Please try again — this usually works on a second attempt.',
+    'All AI providers failed. Please try again — this usually works on a second attempt.',
     502,
   )
-  // lastRaw is intentionally unused in the thrown message — never leak
-  // raw model output to the client, but it's available here if you
-  // want to log it server-side for debugging:
-  // console.error('Unparseable AI response:', lastRaw.slice(0, 500))
 }
 
-/** Convenience: turn any caught error into a Response.json the same way every route should. */
+// ── Error response helper ─────────────────────────────────────────────────────
+
+/** Turn any caught error into a Response.json the same way every route should. */
 export function aiErrorResponse(err: unknown) {
   if (err instanceof AICallError) {
     return Response.json({ error: err.message }, { status: err.status })

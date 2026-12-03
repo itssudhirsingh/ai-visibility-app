@@ -1,3 +1,5 @@
+import { callAIForJson, aiErrorResponse } from '@/lib/ai'
+
 export async function POST(req: Request) {
   try {
     const { url } = await req.json()
@@ -5,9 +7,6 @@ export async function POST(req: Request) {
 
     let targetUrl = url.trim()
     if (!/^https?:\/\//i.test(targetUrl)) targetUrl = `https://${targetUrl}`
-
-    const apiKey = process.env.OPENAI_API_KEY
-    if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
 
     // Fetch page content
     let pageText = ''
@@ -36,14 +35,9 @@ export async function POST(req: Request) {
     const hasAboutLink = /href=["'][^"']*about[^"']*["']/i.test(pageHtml)
     const hasPrivacyLink = /href=["'][^"']*privacy[^"']*["']/i.test(pageHtml)
 
-    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
-        messages: [
-          { role: 'system', content: 'You are an E-E-A-T and AEO authority expert. Always respond with valid JSON only — no markdown, no code fences.' },
-          { role: 'user', content: `Audit the E-E-A-T signals for "${targetUrl}".
+    const data = await callAIForJson({
+      system: 'You are an E-E-A-T and AEO authority expert. Always respond with valid JSON only — no markdown, no code fences.',
+      user: `Audit the E-E-A-T signals for "${targetUrl}".
 
 Detected signals:
 - SSL/HTTPS: ${hasSSL}
@@ -100,25 +94,15 @@ Return ONLY this JSON:
     "perplexity": "<good|fair|poor>",
     "reason": "<1 sentence on which engine benefits most from E-E-A-T improvement for this site>"
   }
-}` }
-        ],
-        max_tokens: 1500,
-        temperature: 0.3
-      })
+}`,
+      temperature: 0.3,
+      maxTokens: 1500,
     })
 
-    const rawText = await response.text()
-    if (!response.ok) return Response.json({ error: rawText }, { status: 500 })
-
-    const json = JSON.parse(rawText)
-    const text = json.choices?.[0]?.message?.content
-    if (!text) return Response.json({ error: 'Empty response' }, { status: 500 })
-
-    const data = JSON.parse(text.replace(/```json|```/g, '').trim())
-    return Response.json({ ...data, url: targetUrl, detected: { hasSSL, hasAuthorSchema, hasOrgSchema, hasAboutLink, hasPrivacyLink } })
+    return Response.json({ ...data as Record<string, unknown>, url: targetUrl, detected: { hasSSL, hasAuthorSchema, hasOrgSchema, hasAboutLink, hasPrivacyLink } })
 
   } catch (err) {
     console.error('EEAT audit error:', err)
-    return Response.json({ error: String(err) }, { status: 500 })
+    return aiErrorResponse(err)
   }
 }
