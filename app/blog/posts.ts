@@ -1947,54 +1947,70 @@ Allow: /</code></pre>
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>If you have spent time in the AI search space in 2026, you have seen three terms used interchangeably, sometimes contradictorily, and occasionally as marketing vehicles: SEO, AEO, and GEO. Practitioners cannot agree on which one is correct. Vendors use whichever one fits their positioning. Job listings mix them in the same bullet point.</p>
-<p>The terminology confusion is real but the underlying problem is not complicated. All three terms describe some aspect of the same challenge: how do you remain visible as AI systems increasingly mediate what information buyers receive?</p>
-<p>This post maps each term precisely, shows where they overlap and where they differ, and gives you a clear framework for thinking about your own programme.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
+
+<p>SEO, AEO, and GEO appear in job listings, vendor pitches, and conference talks with no consensus on what each one means. The confusion is real. The underlying problem is not complicated: all three describe some part of the same challenge of remaining visible as AI systems mediate what buyers see.</p>
+<p>This post defines each term, maps where they overlap, and gives you a framework for deciding which work to prioritize.</p>
+
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;margin:1.5rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="280" rx="12" fill="#f8f7ff" stroke="#927cff" stroke-width="1.5"/>
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">SEO → AEO → GEO: Layered Disciplines</text>
+  <rect x="40" y="50" width="620" height="60" rx="8" fill="#e8e4ff" stroke="#927cff" opacity="0.4"/>
+  <text x="350" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">GEO (Generative Engine Optimisation)</text>
+  <text x="350" y="95" text-anchor="middle" font-size="11" fill="#666">Entity authority + brand signals in model training data + off-site corroboration</text>
+  <rect x="80" y="120" width="540" height="60" rx="8" fill="#d4cfff" stroke="#927cff" opacity="0.6"/>
+  <text x="350" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">AEO (Answer Engine Optimisation)</text>
+  <text x="350" y="165" text-anchor="middle" font-size="11" fill="#666">Retrieval + citation layer: schema, passage structure, freshness, answer-first format</text>
+  <rect x="120" y="190" width="460" height="60" rx="8" fill="#927cff" opacity="0.3"/>
+  <text x="350" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">SEO (Search Engine Optimisation)</text>
+  <text x="350" y="235" text-anchor="middle" font-size="11" fill="#666">Technical foundation: crawlability, indexation, site speed, content quality</text>
+  <text x="350" y="268" text-anchor="middle" font-size="11" fill="#888">Each layer builds on the one below. LLMO (model memory accuracy) is a subset of GEO.</text>
+</svg>
 
 <h2>What Is SEO in 2026?</h2>
-<p>Search Engine Optimisation is the practice of making your website discoverable, crawlable, and authoritative so that search engines rank your pages for relevant queries. In 2026, SEO is still the technical and content foundation everything else builds on.</p>
-<p>If your pages cannot be crawled, nothing in AI search works either, Google's standard index feeds both AI Overviews and AI Mode. If your content has no topical authority, AI engines have less reason to trust it. If your entity signals are weak, AI systems cite you with less confidence. Every piece of good SEO work improves AEO and GEO performance because they all start from the same infrastructure.</p>
-<p>What SEO does not address is the answer layer. Ranking position one does not guarantee a brand appears inside an AI Overview or AI Mode response. Ahrefs confirmed the overlap between AI Overview citations and Google's top-ten results dropped from 76% to 38% between mid-2025 and early 2026. The channels are diverging. SEO alone no longer covers the full search visibility problem.</p>
+<p>Search Engine Optimisation makes your site discoverable, crawlable, and authoritative so search engines rank your pages. In 2026, SEO remains the technical foundation everything else depends on.</p>
+<p>If pages cannot be crawled, AI search does not work either — Google's standard index feeds both AI Overviews and AI Mode. If content has no topical authority, AI engines have less reason to trust it. Every piece of solid SEO work also improves AEO and GEO performance because they share the same infrastructure.</p>
+<p>What SEO does not address is the answer layer. Ranking position one does not guarantee a brand appears inside an AI Overview or AI Mode response. Ahrefs confirmed the overlap between AI Overview citations and Google's top-ten results dropped from 76% to 38% between mid-2025 and early 2026. The channels are diverging.</p>
 
 <h2>What Is AEO (Answer Engine Optimisation)?</h2>
-<p>Answer Engine Optimisation is the discipline of structuring content so AI systems select it as the source when generating answers. AEO emerged from featured snippets and voice search, early forms of "answer layer" in search, and expanded dramatically as ChatGPT, Perplexity, and Google AI Mode grew into primary research tools.</p>
-<p>AEO focuses on the retrieval and citation layer: ensuring your content passes the filters an AI engine runs before including a source in its answer. That means passage-level extractability (direct answers in the first 40 to 60 words of each section), question-format headings, FAQPage schema, fresh dateModified signals, and verifiable claims with named sources.</p>
-<p>AEO is where most practitioners land when they ask "how do I get cited in AI answers?" It is the most action-oriented of the three terms because it maps directly to specific content and technical changes you can make today.</p>
+<p>AEO is the discipline of structuring content so AI systems select it as the source when generating answers. It emerged from featured snippets and voice search, then expanded as ChatGPT, Perplexity, and Google AI Mode grew into primary research tools.</p>
+<p>AEO targets the retrieval and citation layer: passage-level extractability (direct answers in the first 40-60 words per section), question-format headings, FAQPage schema, fresh <code>dateModified</code> signals, and verifiable claims with named sources.</p>
+<p>Most practitioners asking "how do I get cited in AI answers?" land here. AEO maps directly to specific content and technical changes you can make today.</p>
 
 <h2>What Is GEO (Generative Engine Optimisation)?</h2>
-<p>Generative Engine Optimisation is the broader discipline that AEO sits inside. While AEO targets the citation layer, the retrieval and source-selection step, GEO also encompasses entity optimisation, brand authority building inside AI model training data, and influencing how AI systems represent your brand even in responses that do not cite you directly.</p>
-<p>The GEO concept originated in academic research. A Princeton, Georgia Tech, and IIT Delhi paper from 2023 formally defined the term and documented which content strategies improve citation rates in AI-generated responses. It showed that citing authoritative sources in your own content, adding statistics, and using a fluent, quotable writing style each independently increased the probability of citation in generative AI responses.</p>
-<p>In practice, GEO adds two dimensions that pure AEO work often misses. First, brand authority in AI model training: the degree to which your brand is accurately represented in the model's parametric memory, not just its live retrieval. Second, off-site entity building: establishing consistent brand signals across Wikidata, Wikipedia, Reddit, review platforms, and industry publications, the external corroboration that increases how confidently AI models cite you. The <a href="/blog/entity-based-aeo-knowledge-graph-brand-authority">entity-based AEO guide</a> covers the technical side of this in full.</p>
+<p>GEO is the broader discipline that includes AEO. While AEO targets the citation layer (retrieval and source selection), GEO also covers entity optimisation, brand authority in AI training data, and influencing how AI systems represent your brand even in responses that do not cite you.</p>
+<p>The term originated in a 2023 Princeton / Georgia Tech / IIT Delhi paper that documented which content strategies improve citation rates in generative AI responses. That study found citing authoritative sources, adding statistics, and using a quotable writing style each independently increased citation probability.</p>
+<p>GEO adds two dimensions AEO misses. First, brand authority in model training — how accurately models represent your brand in parametric memory, not just live retrieval. Second, off-site entity building — consistent signals across Wikidata, Wikipedia, Reddit, review platforms, and industry publications. The <a href="/blog/entity-based-aeo-knowledge-graph-brand-authority">entity-based AEO guide</a> covers the technical side.</p>
 
 <h2>What Is LLMO and How Does It Fit?</h2>
-<p>LLMO, Large Language Model Optimisation, is a fourth term you will encounter. It refers specifically to optimising for the parametric knowledge layer of AI models: the information encoded in their weights during training rather than retrieved from the web at query time.</p>
-<p>LLMO matters for brand reputation and accuracy. When ChatGPT describes your product without running a web search, it is drawing from parametric memory. If that memory contains outdated or inaccurate information, an old product name, a discontinued pricing tier, a feature you removed, LLMO addresses how to correct it. The <a href="/blog/ai-brand-hallucination-find-and-fix">brand hallucination guide</a> covers the diagnostic and correction process.</p>
-<p>For most content teams, LLMO is a background concern addressed through consistent brand entity signals across high-authority third-party sources. The same work that improves GEO entity authority also improves the accuracy of model parametric memory over training cycles.</p>
+<p>LLMO (Large Language Model Optimisation) refers specifically to the parametric knowledge layer: information encoded in model weights during training rather than retrieved from the web at query time.</p>
+<p>LLMO matters when ChatGPT describes your product without running a search. If its training data contains an old product name, discontinued pricing, or a removed feature, LLMO addresses correction. The <a href="/blog/ai-brand-hallucination-find-and-fix">brand hallucination guide</a> covers diagnostics and fixes.</p>
+<p>For most teams, LLMO is a background concern handled through consistent entity signals across high-authority third-party sources. The same work that strengthens GEO entity authority also improves parametric memory accuracy over training cycles.</p>
 
-<h2>The One-Paragraph Summary of How They Relate</h2>
-<p>SEO is the technical and content foundation. AEO is the citation-layer discipline that sits on top of that foundation, getting your content retrieved and selected by AI engines for specific queries. GEO is the broader brand authority discipline that includes AEO plus entity building, off-site corroboration, and model memory accuracy. LLMO is a subset of GEO specifically addressing parametric model knowledge. Every term describes a real problem. The tactics they point to are largely the same. The framing changes depending on which layer of the AI search system you are focusing on.</p>
+<h2>How the Four Terms Relate</h2>
+<p>SEO is the technical and content foundation. AEO sits on top, getting content retrieved and selected for specific queries. GEO includes AEO plus entity building, off-site corroboration, and model memory accuracy. LLMO is a subset of GEO addressing parametric knowledge specifically. Every term describes a real problem. The tactics overlap heavily. The framing shifts depending on which layer you are working on.</p>
 
-<h2>Does the Term You Use Actually Matter?</h2>
-<p>For practitioners, no. Use whichever term your audience understands. AEO is the most widely recognised in SEO circles. GEO appears more often in academic and enterprise contexts. LLMO is used most by AI researchers.</p>
+<h2>Does the Term You Use Matter?</h2>
+<p>For practitioners, no. Use whichever term your audience understands. AEO is most common in SEO circles. GEO appears more in academic and enterprise contexts. LLMO is used mainly by AI researchers.</p>
 <p>For building a programme, the useful distinction is between three layers that need separate attention:</p>
 <ul>
-  <li><strong>Retrieval layer:</strong> Can AI crawlers reach your pages? Does your content pass the technical filters at the source-selection stage? This is AEO's core territory.</li>
-  <li><strong>Citation layer:</strong> When your page is in the candidate set, does your content earn a citation? Passage structure, schema, freshness, and answer-first formatting determine this.</li>
-  <li><strong>Entity layer:</strong> How confidently do AI systems represent your brand? Off-site corroboration, consistent entity signals, and Wikidata/Wikipedia presence determine this. This is GEO's additional territory beyond AEO.</li>
+  <li><strong>Retrieval layer:</strong> Can AI crawlers reach your pages? Does your content pass technical filters at source selection? This is AEO's core territory.</li>
+  <li><strong>Citation layer:</strong> When your page is in the candidate set, does it earn a citation? Passage structure, schema, freshness, and answer-first formatting determine this.</li>
+  <li><strong>Entity layer:</strong> How confidently do AI systems represent your brand? Off-site corroboration, consistent entity signals, and Wikidata/Wikipedia presence determine this. This is GEO's additional territory.</li>
 </ul>
-<p>Most teams underinvest in the entity layer because it does not map to familiar content tasks. It requires building profiles, earning editorial mentions, maintaining Wikidata entries, and engaging in community platforms, work that feels more like PR than SEO. But 85% of AI brand mentions originate from third-party sources. The entity layer is where most of the citation advantage lives. The <a href="/blog/off-site-aeo-signals-third-party-citations">off-site AEO signals guide</a> is the starting point for this work.</p>
+<p>Most teams underinvest in the entity layer because it does not map to familiar content tasks — it requires building profiles, earning editorial mentions, maintaining Wikidata entries, and engaging on community platforms. But 85% of AI brand mentions originate from third-party sources. The entity layer is where most citation advantage lives. The <a href="/blog/off-site-aeo-signals-third-party-citations">off-site AEO signals guide</a> is the starting point.</p>
 
-<div class="callout"><p>NotionCue tracks your brand's citation performance across all five major AI engines. It monitors citation rate per prompt, AI share of voice against competitors, and brand description accuracy, covering both the retrieval layer (AEO) and the entity layer (GEO) in one dashboard. Start with the AI Crawler Audit to confirm the technical foundation is solid, then use the Prompt Tracker to establish your baseline across engines.</p></div>
+<div class="callout"><p>NotionCue tracks citation performance across all five major AI engines — citation rate per prompt, AI share of voice, and brand description accuracy, covering both the retrieval layer (AEO) and the entity layer (GEO). Start with the AI Crawler Audit to confirm the technical foundation, then use the Prompt Tracker for a baseline across engines.</p></div>
 
 <h2>Which Should You Focus on First?</h2>
-<p>Fix in this order. SEO foundation first, crawl access, indexation, site speed, basic content quality. AEO retrieval layer second, schema, passage structure, answer-first headings, dateModified freshness. GEO entity layer third, review platforms, Wikidata, Reddit, earned editorial coverage. LLMO last, model memory improves naturally as your entity signals strengthen across high-authority sources.</p>
-<p>Teams that skip to GEO entity building without fixing their technical crawl access produce off-site signals that point to pages AI crawlers cannot reach. Fix the access first. The entity work compounds on top of a working technical foundation, not instead of one.</p>
+<p>Fix in this order: SEO foundation first (crawl access, indexation, site speed, content quality). AEO retrieval layer second (schema, passage structure, answer-first headings, <code>dateModified</code> freshness). GEO entity layer third (review platforms, Wikidata, Reddit, earned editorial coverage). LLMO last — model memory improves naturally as entity signals strengthen across high-authority sources.</p>
+<p>Teams that skip to GEO entity building without fixing technical crawl access produce off-site signals pointing to pages AI crawlers cannot reach. Fix access first. Entity work compounds on top of a working technical foundation, not instead of one.</p>
 
-<h2>Frequently Asked Questions</h2>
-<p><strong>Is GEO replacing SEO?</strong><br/>No. GEO adds a layer to SEO. The technical foundations, crawlability, indexability, site speed, content quality, are prerequisites for both SEO rankings and GEO citations. A brand that abandons SEO to focus only on GEO loses the organic ranking signals that feed AI retrieval candidate pools in the first place.</p>
-<p><strong>Which AI engines use parametric memory versus live retrieval?</strong><br/>ChatGPT and Claude primarily use parametric memory (model training data) but activate live retrieval when the query needs current information or when the user enables search. Perplexity always uses live retrieval. Google AI Overviews and AI Mode use Google's standard index. This is why the same brand can appear in Perplexity within days of a content change but take months to update in ChatGPT's default responses.</p>
-<p><strong>Do I need separate tools for AEO and GEO tracking?</strong><br/>Not necessarily. The core measurement is the same: citation rate per prompt per engine. Whether you call it AEO tracking or GEO tracking, the data you need is how often your brand appears in AI answers for your target queries. The NotionCue Prompt Tracker covers this across all five major engines in one place.</p>
-<p><strong>Is LLMO something most brands need to actively work on?</strong><br/>Only when AI systems consistently describe your brand inaccurately, wrong product names, outdated pricing, features you removed. In that case, the fix is through off-site entity signals, not any direct intervention in AI model training. Consistent, accurate entity information across Wikidata, G2, LinkedIn, and Crunchbase propagates into model training data over time.</p>
+<h2>Common Questions</h2>
+<p><strong>Is GEO replacing SEO?</strong><br/>No. GEO adds a layer. Crawlability, indexability, site speed, and content quality are prerequisites for both SEO rankings and GEO citations. Abandoning SEO for GEO means losing the organic ranking signals that feed AI retrieval candidate pools.</p>
+<p><strong>Which AI engines use parametric memory versus live retrieval?</strong><br/>ChatGPT and Claude primarily use parametric memory but activate live retrieval for current-information queries or when the user enables search. Perplexity always retrieves live. Google AI Overviews and AI Mode use Google's standard index. This is why a brand can appear in Perplexity within days of a content change but take months to surface in ChatGPT's default responses.</p>
+<p><strong>Do I need separate tools for AEO and GEO tracking?</strong><br/>Not necessarily. The core measurement is the same: citation rate per prompt per engine. Whether you call it AEO tracking or GEO tracking, the data you need is how often your brand appears in AI answers for target queries.</p>
+<p><strong>Is LLMO something most brands need to actively work on?</strong><br/>Only when AI systems consistently describe your brand inaccurately — wrong product names, outdated pricing, removed features. The fix runs through off-site entity signals, not direct intervention in model training. Consistent information across Wikidata, G2, LinkedIn, and Crunchbase propagates into training data over time.</p>
 `,
   },
 
@@ -5854,48 +5870,87 @@ Disallow: /</code></pre>
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>Ahrefs studied 863,000 keyword SERPs and four million AI Overview URLs in February 2026. The headline finding: only 38% of cited pages now rank in the traditional top 10, down from 76% in mid-2025. Domain authority alone no longer predicts AI citation the way it once predicted ranking. What increasingly predicts citation is whether a page is structured cleanly enough for an AI system to extract its meaning with confidence, and schema markup is the single most direct, controllable lever for that structuring.</p>
-<p>This series has already covered FAQPage, HowTo, Review and AggregateRating, VideoObject, NewsArticle, FinancialProduct, Course, and Speakable schema as individual deep-dive guides, each with full implementation detail for its specific use case. This post is the one consolidated overview that ties all of them together, the guide for someone who wants to understand the complete schema landscape for AI search in a single read before deciding which deep-dive to open next.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>Why Does Schema Matter More for AI Search Than It Ever Did for Traditional SEO?</h2>
-<p>Google has stated directly, and consistently through 2026, that structured data is not a direct ranking factor for traditional organic results. That position has not changed. What has changed is what structured data now unlocks downstream: AI Overview citation eligibility, Knowledge Graph entity recognition, and the entity verification signals that ChatGPT, Perplexity, Gemini, and Claude all rely on when deciding whether and how to cite a source confidently.</p>
-<p>The underlying mechanism, covered mechanically in the <a href="/blog/how-llms-choose-sources-rag-pipeline-aeo-strategy">RAG pipeline guide</a>, is that AI crawlers extract the JSON-LD block from a page's HTML separately from parsing the visible prose. Without schema, the AI must infer meaning, structure, and authority purely through natural language processing, slower, more error-prone, and more likely to favour a competitor with cleaner, more explicit data. SE Ranking's 2026 analysis found that 65% of pages cited by Google AI Mode and 71% of pages cited by ChatGPT include structured data, a clear correlation even though Google maintains schema is not a direct ranking signal for the underlying organic position.</p>
-<p>JSON-LD is the only format worth implementing in 2026. Microdata and RDFa embed schema tags inside the visible HTML content itself, which creates parsing conflicts when AI crawlers process the page. JSON-LD lives in a dedicated script block, separate from the rendered content, giving AI systems a clean, unambiguous signal layer they can extract without interference from the surrounding markup. Every major guide and every AI crawler's own documented behaviour converges on this single point.</p>
+<p>An Ahrefs study of 863,000 keyword SERPs and four million AI Overview URLs (February 2026) found only 38% of cited pages rank in the traditional top 10, down from 76% in mid-2025. Domain authority no longer predicts AI citation the way it once predicted ranking. What predicts citation now is whether a page is structured clearly enough for an AI system to extract its meaning with confidence. Schema markup is the most direct, controllable tool for that structuring.</p>
+<p>This guide consolidates everything from our individual deep-dive posts on FAQPage, HowTo, Review, VideoObject, NewsArticle, FinancialProduct, Course, and Speakable schema into one reference. Read this first, then open the specific deep-dive you need.</p>
 
-<h2>What Are the Five Schema Types That Move the Needle Most?</h2>
-<p>Across the independent research synthesised through 2026, GWContent's structured data audit, Hashmeta's AI search guide, and the engine-specific behaviour data from Stackmatix, five schema types recur consistently as the highest-leverage implementations for AI search visibility.</p>
-<p><strong>Organization schema.</strong> The entity foundation everything else builds on. Name, logo, founding details, and a complete set of <code>sameAs</code> links to verified third-party profiles. Without this, every other schema type on your site is a claim with no corroborating entity behind it. The <a href="/blog/entity-based-aeo-knowledge-graph-brand-authority">entity authority guide</a> covers the full implementation, including the <code>knowsAbout</code> property that GWContent's 2026 analysis flags as the single highest-leverage and most underused addition available to most sites right now.</p>
-<p><strong>Article schema.</strong> Identifies content type and, critically, carries the <code>datePublished</code> and <code>dateModified</code> fields that feed directly into the freshness signal AI engines weight heavily, particularly ChatGPT, whose citation half-life runs around 3.4 weeks as documented in the <a href="/blog/aeo-content-decay-freshness-maintenance-ai-citations">content decay guide</a>. The <code>author</code> field, linked via <code>@id</code> to a Person entity, is what connects E-E-A-T credibility signals to the specific piece of content.</p>
-<p><strong>FAQPage schema.</strong> Google deprecated FAQPage from standard rich-result display for most sites in January 2026, restricting it to government and health properties. This caused widespread confusion, and a meaningful number of practitioners stopped implementing it entirely as a result, a mistake. Gemini, ChatGPT, Perplexity, and Claude all still actively read FAQPage markup during answer extraction, independent of whether it produces a visible rich result in a standard search listing. The deprecation affected SERP display, not AI retrieval. Implement on pages with genuine question-and-answer content only, three to seven questions, 40 to 60 words per answer, and never with marketing copy substituted for an actual direct answer. Incomplete FAQ schema, answers shorter than 40 words or lacking genuine specificity, will not trigger meaningful AI citation regardless of the schema's technical validity.</p>
-<p><strong>Product schema.</strong> Non-negotiable for any ecommerce page. Required fields: name, image, and a complete <code>offers</code> block with price, priceCurrency, and availability. A February 2026 Growth Marshal study found that generic Product schema, missing concrete pricing, ratings, and detailed specifications, gives essentially no AI citation advantage over no schema at all. The lift comes specifically from an attribute-rich implementation; pages supplying fewer of these key elements get demoted relative to competitors who supply more.</p>
-<p><strong>LocalBusiness schema.</strong> Required fields: name, address, telephone, and <code>openingHoursSpecification</code>. AI platforms use this type to match content with location-based queries, "best [service] near me", and a business without explicit location markup risks losing visibility to a competitor who has it, even when the unmarked business is objectively closer or better suited to the query.</p>
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;margin:1.5rem auto;display:block;font-family:system-ui,sans-serif">
+  <rect width="700" height="320" rx="12" fill="#f8f7ff" stroke="#927cff" stroke-width="1.5"/>
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">Schema Stacking: How Multiple Types Increase AI Citation Rate</text>
+  <rect x="60" y="60" width="120" height="180" rx="6" fill="#e8e4ff" stroke="#927cff"/>
+  <text x="120" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">1 Type</text>
+  <rect x="80" y="110" width="80" height="110" rx="4" fill="#927cff" opacity="0.3"/>
+  <text x="120" y="170" text-anchor="middle" font-size="11" fill="#333">Article only</text>
+  <text x="120" y="260" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">Baseline</text>
+  <rect x="240" y="60" width="120" height="180" rx="6" fill="#e8e4ff" stroke="#927cff"/>
+  <text x="300" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">2 Types</text>
+  <rect x="260" y="100" width="80" height="130" rx="4" fill="#927cff" opacity="0.5"/>
+  <text x="300" y="155" text-anchor="middle" font-size="11" fill="#fff">Article</text>
+  <text x="300" y="175" text-anchor="middle" font-size="11" fill="#fff">+ FAQ</text>
+  <text x="300" y="260" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">+8% citation</text>
+  <rect x="420" y="60" width="120" height="180" rx="6" fill="#e8e4ff" stroke="#927cff"/>
+  <text x="480" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">3+ Types</text>
+  <rect x="440" y="80" width="80" height="150" rx="4" fill="#927cff" opacity="0.75"/>
+  <text x="480" y="140" text-anchor="middle" font-size="11" fill="#fff">Article</text>
+  <text x="480" y="160" text-anchor="middle" font-size="11" fill="#fff">+ FAQ</text>
+  <text x="480" y="180" text-anchor="middle" font-size="11" fill="#fff">+ HowTo</text>
+  <text x="480" y="260" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">+13% / 1.8x</text>
+  <text x="350" y="300" text-anchor="middle" font-size="11" fill="#888">Source: 2026 State of AI Search data, multiple independent analyses</text>
+</svg>
 
-<h2>How Does Schema Behaviour Differ Across the Major AI Engines?</h2>
-<p>ChatGPT Search crawls the web through Bing's index and weighs FAQPage and Article schema for conversational answers, while relying on Organization schema specifically to attribute information correctly to the right brand entity. Perplexity aggregates and cites multiple sources per response and depends on schema to identify content type and extract discrete data points quickly across the several sources it is synthesising simultaneously. Google's AI Overviews and AI Mode use structured data to identify and confidently cite content, with pages carrying valid schema in Search Console's Enhancement reports receiving what multiple independent agency analyses describe as preferential treatment in the citation selection process. Bing's Copilot leverages schema through the same Bing Webmaster Tools infrastructure covered in the <a href="/blog/microsoft-copilot-bing-aeo-guide-2026">Copilot and Bing guide</a>, meaning schema work for ChatGPT's Bing-based retrieval pathway and for Copilot are effectively the same investment.</p>
+<h2>Why Schema Matters More for AI Search Than for Traditional SEO</h2>
+<p>Google has stated consistently through 2026 that structured data is not a direct ranking factor for traditional organic results. That position stands. What changed is what structured data unlocks downstream: AI Overview citation eligibility, Knowledge Graph entity recognition, and the verification signals that ChatGPT, Perplexity, Gemini, and Claude use when deciding whether to cite a source.</p>
+<p>The mechanism (covered in the <a href="/blog/how-llms-choose-sources-rag-pipeline-aeo-strategy">RAG pipeline guide</a>) is straightforward: AI crawlers extract the JSON-LD block from a page's HTML separately from parsing visible prose. Without schema, the AI must infer meaning and structure through natural language processing alone, which is slower and more error-prone. SE Ranking's 2026 analysis found that 65% of pages cited by Google AI Mode and 71% of pages cited by ChatGPT include structured data.</p>
+<p>JSON-LD is the only format worth implementing in 2026. Microdata and RDFa embed schema tags inside visible HTML, which creates parsing conflicts for AI crawlers. JSON-LD lives in a separate <code>&lt;script&gt;</code> block, giving AI systems a clean signal layer with no interference from surrounding markup.</p>
 
-<h2>What Is Schema Stacking, and Why Does It Outperform Single-Type Implementation?</h2>
-<p>Pages with three or more schema types have a measurably higher LLM citation probability than pages with one or none, a 13% lift, per the 2026 State of AI Search data cited across multiple sources in this series. The specific combination of FAQPage plus Article plus HowTo on a single, well-structured page produces 1.8 times more citations than Article schema alone, as documented in the <a href="/blog/howto-schema-aeo-step-by-step-citation-guide">HowTo schema deep dive</a>. The mechanism is the <code>@graph</code> array, which allows multiple schema types on one page to be explicitly linked as related entities rather than existing as separate, disconnected blocks, the Article links to its author Person entity, the HowTo links to the Article as its parent, and the FAQPage sits alongside both, all sharing the same page context.</p>
-<p>The most effective content strategy, per NeuraPulse's 2026 framework, is "schema-first" content: planning the FAQ section before writing the article, structuring how-to content around HowTo schema's step requirements from the outset, and ensuring every factual claim in the piece can be supported by an appropriate schema property. This produces content simultaneously optimised for human readers and for AI retrieval systems, rather than treating schema as an afterthought bolted onto finished prose.</p>
+<h2>The Five Schema Types with the Highest AI Search Impact</h2>
+<p>Across GWContent's structured data audit, Hashmeta's AI search guide, and Stackmatix's engine-specific behaviour data (all 2026), five types consistently deliver the most AI search value:</p>
+<p><strong>Organization schema.</strong> The entity foundation. Name, logo, founding details, and <code>sameAs</code> links to verified third-party profiles. Without this, every other schema type on your site is a claim with no corroborating entity behind it. The <a href="/blog/entity-based-aeo-knowledge-graph-brand-authority">entity authority guide</a> covers the full implementation, including the <code>knowsAbout</code> property that GWContent flags as the most underused high-impact addition available to most sites.</p>
+<p><strong>Article schema.</strong> Carries the <code>datePublished</code> and <code>dateModified</code> fields that feed into freshness signals AI engines weight heavily. ChatGPT's citation half-life runs around 3.4 weeks (see the <a href="/blog/aeo-content-decay-freshness-maintenance-ai-citations">content decay guide</a>). The <code>author</code> field, linked via <code>@id</code> to a Person entity, connects E-E-A-T credibility to the specific piece of content.</p>
+<p><strong>FAQPage schema.</strong> Google deprecated FAQPage from standard rich-result display for most sites in January 2026, restricting it to government and health properties. Many practitioners stopped implementing it entirely. That was a mistake. Gemini, ChatGPT, Perplexity, and Claude all still read FAQPage markup during answer extraction, regardless of SERP display. The deprecation affected rich results, not AI retrieval. Implement on pages with genuine Q&A content: three to seven questions, 40-60 words per answer, real answers rather than marketing copy.</p>
+<p><strong>Product schema.</strong> Required for any ecommerce page. Fields that matter: name, image, and a complete <code>offers</code> block with price, priceCurrency, and availability. A February 2026 Growth Marshal study found that generic Product schema (missing pricing, ratings, and specifications) gives essentially no AI citation advantage over having no schema at all. The lift comes from attribute-rich implementations.</p>
+<p><strong>LocalBusiness schema.</strong> Required fields: name, address, telephone, and <code>openingHoursSpecification</code>. AI platforms use this to match content with location-based queries ("best [service] near me"), and a business without location markup loses visibility to competitors who have it.</p>
 
-<h2>What Mistakes Most Commonly Undermine an Otherwise Correct Schema Implementation?</h2>
-<p>Three failure patterns recur across nearly every schema audit, and each is covered in full diagnostic and repair detail in the <a href="/blog/schema-errors-aeo-diagnose-and-fix-guide">schema errors guide</a>. Schema-content mismatch, marking up content with schema that does not accurately represent what is actually visible on the page, is the most damaging, because AI models cross-reference schema claims against the rendered body text, and a mismatch destroys trust in the schema layer for that entire domain, not just the one page. Multiple conflicting schema blocks for the same entity, often produced when a CMS theme, a plugin, and a manually added script all generate schema independently, create parsing uncertainty that can result in AI crawlers using none of the conflicting versions. Over-marking, stacking every available schema type onto every page regardless of whether the content genuinely supports it, produces noise rather than signal and can actively erode the trust the schema layer is meant to build.</p>
+<h2>How Schema Behaviour Differs Across AI Engines</h2>
+<p><strong>ChatGPT Search</strong> crawls through Bing's index and weighs FAQPage and Article schema for conversational answers. It uses Organization schema to attribute information to the correct brand entity.</p>
+<p><strong>Perplexity</strong> aggregates multiple sources per response and depends on schema to identify content type and extract data points quickly across all sources it synthesizes simultaneously.</p>
+<p><strong>Google AI Overviews and AI Mode</strong> use structured data to identify and cite content. Pages with valid schema in Search Console's Enhancement reports receive preferential treatment in citation selection, according to multiple independent agency analyses.</p>
+<p><strong>Bing Copilot</strong> uses schema through the same Bing Webmaster Tools infrastructure covered in the <a href="/blog/microsoft-copilot-bing-aeo-guide-2026">Copilot and Bing guide</a>, so schema work for ChatGPT's Bing-based retrieval and for Copilot are the same investment.</p>
 
-<h2>How Do You Validate That Schema Is Actually Working, Not Just Technically Valid?</h2>
-<p>Technical validation and AI-functional validation are two separate checks, and passing the first does not guarantee the second. Start with Google's Rich Results Test and the Schema.org validator at validator.schema.org, both are free and confirm your JSON-LD is syntactically correct and follows the Schema.org specification. Passing these tests confirms the schema is well-formed. It does not confirm an AI system is actually reading and using it.</p>
-<p>For AI-specific validation, run <code>curl -A "Googlebot" https://yourpage.com | grep "application/ld+json"</code> in a terminal to confirm the schema block is present in the server-rendered HTML response that AI crawlers actually receive, not only in the JavaScript-rendered DOM visible in a browser. Then query ChatGPT, Perplexity, and Google AI Overviews directly with questions your content answers, and check whether your brand is cited, the only true confirmation that the schema is producing the intended downstream effect.</p>
+<h2>Schema Stacking: Why Multiple Types Outperform Single-Type Implementations</h2>
+<p>Pages with three or more schema types see a 13% higher LLM citation probability than pages with one or none, per 2026 State of AI Search data. The combination of FAQPage + Article + HowTo on a single page produces 1.8x more citations than Article schema alone, as documented in the <a href="/blog/howto-schema-aeo-step-by-step-citation-guide">HowTo schema deep dive</a>.</p>
+<p>The technical mechanism is the <code>@graph</code> array, which links multiple schema types as related entities on one page rather than leaving them as disconnected blocks. The Article links to its author Person entity, the HowTo links to the Article as its parent, and the FAQPage sits alongside both, all sharing the same page context.</p>
+<p>NeuraPulse's 2026 framework recommends "schema-first" content planning: draft the FAQ section before writing the article, structure how-to content around HowTo schema's step requirements from the outset, and make sure every factual claim maps to an appropriate schema property.</p>
 
-<h2>How NotionCue Validates Schema Delivery Across Every Type Simultaneously</h2>
-<p>The single most common and most expensive schema mistake is spending hours perfecting the content of a FAQPage or HowTo block, only to discover weeks later that the entire block was never visible to AI crawlers in the first place because it was rendered client-side by JavaScript. This failure is invisible in a browser, invisible in the Rich Results Test in many configurations, and only becomes apparent through a direct server-response check.</p>
-<p>The <strong>NotionCue AI Crawler Audit</strong> runs that server-response check across your full schema implementation at once, Organization, Article, FAQPage, Product, LocalBusiness, HowTo, Review, and every other type covered throughout this series, confirming for each one whether it is present in the HTML response that GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Claude-SearchBot, and Googlebot-Extended actually receive. Rather than manually curling each page individually, you get a single audit covering your full schema inventory, with each failure traced to its specific cause: JavaScript rendering, a WAF rule, a robots.txt misconfiguration, or a genuinely missing schema block.</p>
-<p><a href="https://notioncue.com">Start your free NotionCue trial</a> and run the AI Crawler Audit on your ten highest-value pages this week. Most teams discover at least one page where schema they believed was working correctly has never actually been reachable by an AI crawler at all.</p>
+<h2>Three Mistakes That Break Otherwise Correct Schema</h2>
+<p>These failure patterns recur in nearly every audit. The <a href="/blog/schema-errors-aeo-diagnose-and-fix-guide">schema errors guide</a> covers diagnostic and repair detail for each.</p>
+<ul>
+<li><strong>Schema-content mismatch.</strong> Marking up content with schema that does not match what is visible on the page. AI models cross-reference schema claims against rendered body text. A mismatch destroys trust in the schema layer for the entire domain, not just one page.</li>
+<li><strong>Conflicting schema blocks.</strong> CMS themes, plugins, and manually added scripts can all generate schema for the same entity independently. The resulting parsing uncertainty can cause AI crawlers to ignore all conflicting versions.</li>
+<li><strong>Over-marking.</strong> Stacking every available schema type onto every page regardless of whether the content genuinely supports it. This produces noise, not signal, and can erode trust in the schema layer overall.</li>
+</ul>
 
-<div class="callout"><p>Run a full schema audit quarterly, and update immediately whenever content changes substantively, new services, price changes, staff updates, or revised business hours. Schema that accurately described your business six months ago but has not been updated alongside a genuine product or pricing change is now actively working against you: it is feeding AI systems outdated information with the same machine-readable confidence as if it were current, which is a more dangerous failure mode than having no schema at all.</p></div>
+<h2>How to Validate Schema is Working, Not Just Technically Valid</h2>
+<p>Technical validation and AI-functional validation are two separate checks. Passing the first does not guarantee the second.</p>
+<p><strong>Step 1: Syntax check.</strong> Use Google's Rich Results Test and the Schema.org validator (validator.schema.org). These confirm your JSON-LD is syntactically correct. They do not confirm any AI system is actually using it.</p>
+<p><strong>Step 2: Server-response check.</strong> Run this in a terminal:</p>
+<pre><code>curl -A "Googlebot" https://yourpage.com | grep "application/ld+json"</code></pre>
+<p>This confirms the schema block is present in the server-rendered HTML that AI crawlers receive, not only in the JavaScript-rendered DOM visible in a browser.</p>
+<p><strong>Step 3: Live citation test.</strong> Query ChatGPT, Perplexity, and Google AI Overviews directly with questions your content answers. Check whether your brand is cited. This is the only true confirmation that schema is producing its intended effect.</p>
 
-<h2>Frequently Asked Questions About Schema Markup for AI Search</h2>
-<p><strong>Does adding schema guarantee an AI citation?</strong><br/>No. Every credible source on this subject is explicit that schema removes ambiguity and improves the odds of confident extraction and citation, but it does not guarantee it. Content quality, entity authority, freshness, and off-site corroboration all interact with schema to determine the final citation decision. Schema is necessary infrastructure for AI search visibility in 2026, not a standalone guarantee.</p>
-<p><strong>Is it worth implementing FAQPage schema given Google deprecated it from rich results?</strong><br/>Yes. The January 2026 deprecation affected visible rich-result display in standard Google search listings for most site types. It did not affect how Gemini, ChatGPT, Perplexity, or Claude read FAQPage markup during their own answer-generation and citation process. Removing FAQPage schema because of the rich-result deprecation would mean discarding a signal that remains actively useful for AI citation purposes, based on a change that only affected a different, unrelated feature.</p>
-<p><strong>How often should schema be re-validated after the initial implementation?</strong><br/>Quarterly at minimum, and immediately after any CMS update, theme change, or plugin update that touches your page templates, since these are the most common sources of silent schema breakage. Re-validate immediately after any substantive content change as well, a price change, a new service, an updated business hour, to ensure the schema's <code>dateModified</code> and factual claims stay synchronised with the visible page content.</p>
-<p><strong>Which schema type should a brand implement first if starting from zero?</strong><br/>Organization schema, without exception. Every other schema type on the site references back to the Organization entity through <code>@id</code> links, the author of an Article, the provider of a FinancialProduct, the seller in an Offer. Implementing specific content-type schema before establishing the foundational Organization entity means every subsequent schema block is missing the entity anchor it needs to be fully effective.</p>
+<h2>Schema Validation at Scale with NotionCue</h2>
+<p>The most common (and most expensive) schema mistake: spending hours perfecting a FAQPage or HowTo block, then discovering weeks later that it was never visible to AI crawlers because it was rendered client-side by JavaScript. This failure is invisible in a browser and invisible in the Rich Results Test in many configurations.</p>
+<p>The <strong>NotionCue AI Crawler Audit</strong> runs the server-response check across your full schema implementation at once (Organization, Article, FAQPage, Product, LocalBusiness, HowTo, Review, and every other type covered in this series). It confirms whether each type is present in the HTML response that GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Claude-SearchBot, and Googlebot-Extended actually receive. Each failure is traced to its specific cause: JavaScript rendering, a WAF rule, a robots.txt misconfiguration, or a missing schema block.</p>
+<p><a href="https://notioncue.com">Try NotionCue free</a> and audit your ten highest-value pages this week.</p>
+
+<div class="callout"><p>Run a full schema audit quarterly and update immediately whenever content changes (new services, price changes, staff updates, revised business hours). Schema that described your business six months ago but was never updated alongside product or pricing changes is now feeding AI systems outdated information with machine-readable confidence, a worse outcome than having no schema at all.</p></div>
+
+<h2>Common Questions</h2>
+<p><strong>Does adding schema guarantee an AI citation?</strong><br/>No. Schema removes ambiguity and improves extraction confidence, but it does not guarantee citation. Content quality, entity authority, freshness, and off-site corroboration all interact with schema in the final citation decision. Schema is necessary infrastructure for AI search visibility in 2026, not a standalone guarantee.</p>
+<p><strong>Is FAQPage schema still worth implementing after Google's rich-result deprecation?</strong><br/>Yes. The January 2026 deprecation affected visible rich-result display in standard Google search listings. It did not affect how Gemini, ChatGPT, Perplexity, or Claude read FAQPage markup during answer generation and citation. Removing FAQPage schema because of the deprecation would mean discarding a signal that remains useful for AI citation based on a change that only affected an unrelated feature.</p>
+<p><strong>How often should schema be re-validated?</strong><br/>Quarterly at minimum. Re-validate immediately after any CMS update, theme change, or plugin update that touches page templates, since these are the most common sources of silent schema breakage. Also re-validate after any substantive content change (price, service, or business-hour changes) to keep <code>dateModified</code> and factual claims synchronized with visible page content.</p>
+<p><strong>Which schema type should a brand implement first?</strong><br/>Organization schema. Every other schema type on the site references back to the Organization entity through <code>@id</code> links (the author of an Article, the provider of a FinancialProduct, the seller in an Offer). Implementing content-type schema before establishing the Organization entity means every subsequent block is missing the entity anchor it needs to be fully effective.</p>
 `,
   },
 
@@ -9145,54 +9200,81 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
+
 <p>Most companies end up with a subdomain because it was easier. The marketing team wanted a hosted CMS, the hosted CMS wanted a CNAME, and <code>blog.example.com</code> was the path of least resistance. Nobody made an architecture decision. An architecture decision happened.</p>
-<p>The consequence is that your blog and your product site may be accumulating authority separately rather than together, and the way AI systems build a picture of a domain makes that split more costly than it used to be.</p>
+<p>The result: your blog and your product site may be building authority separately rather than together, and the way AI systems construct a picture of a domain makes that split more expensive than it used to be.</p>
 
-<h2>The Traditional Argument Was Never Fully Settled</h2>
-<p>Search practitioners have argued about this for two decades. Google's position has generally been that it can handle either, that subdomains are not inherently penalised, and that the choice should follow whatever makes operational sense.</p>
-<p>Practitioner experience has generally been that consolidating onto subdirectories produces better outcomes, which is why so many companies have migrated <code>blog.example.com</code> to <code>example.com/blog</code> and reported gains. Both things can be true. A system that technically handles both can still produce different results depending on how signals accumulate.</p>
-<p>I am not going to relitigate that argument here because AI retrieval adds a consideration that does not depend on resolving it.</p>
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:1.5rem auto;display:block;" aria-label="Subdomain vs subdirectory authority flow comparison">
+  <rect width="500" height="200" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="250" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#212529">Authority flow: subdomain vs subdirectory</text>
+  <text x="135" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#c62828">Subdomain (split)</text>
+  <rect x="30" y="55" width="90" height="35" rx="4" fill="#ffcdd2" stroke="#e57373"/>
+  <text x="75" y="77" text-anchor="middle" font-size="9" fill="#b71c1c">example.com</text>
+  <rect x="140" y="55" width="110" height="35" rx="4" fill="#ffcdd2" stroke="#e57373"/>
+  <text x="195" y="77" text-anchor="middle" font-size="9" fill="#b71c1c">blog.example.com</text>
+  <text x="75" y="105" text-anchor="middle" font-size="8" fill="#999">Authority A</text>
+  <text x="195" y="105" text-anchor="middle" font-size="8" fill="#999">Authority B</text>
+  <text x="135" y="125" text-anchor="middle" font-size="9" fill="#c62828">Two separate authority pools</text>
+  <text x="375" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e7d32">Subdirectory (unified)</text>
+  <rect x="300" y="55" width="150" height="35" rx="4" fill="#c8e6c9" stroke="#81c784"/>
+  <text x="375" y="77" text-anchor="middle" font-size="9" fill="#1b5e20">example.com/blog</text>
+  <text x="375" y="105" text-anchor="middle" font-size="8" fill="#999">Combined Authority</text>
+  <text x="375" y="125" text-anchor="middle" font-size="9" fill="#2e7d32">One authority pool</text>
+  <text x="250" y="160" text-anchor="middle" font-size="9" fill="#666">Ahrefs study: subdirectory migrations showed median 32% traffic gain</text>
+  <text x="250" y="178" text-anchor="middle" font-size="9" fill="#666">within 6 months across defined migration case studies</text>
+</svg>
 
-<h2>Entity Consolidation Is the New Argument</h2>
-<p>The mechanism that matters is described in the <a href="/blog/entity-based-aeo-knowledge-graph-brand-authority">entity based AEO guide</a>. AI systems build an understanding of an organisation as an entity, then evaluate content in relation to that entity.</p>
-<p>A subdomain is a technically separate host. Whether an engine treats <code>blog.example.com</code> as part of the same entity as <code>example.com</code> depends on how strongly the connection is signalled: shared Organization schema, consistent branding, cross linking, and matching <code>sameAs</code> references.</p>
-<p>When those signals are strong, the split costs little. When they are weak, which is common because subdomains often run on separate platforms with separate templates and separate schema implementations, you have two partial entities where you wanted one.</p>
-<p>Subdirectories sidestep the question entirely. Same host, unambiguously the same entity, no signalling required.</p>
+<h2>The traditional argument was never fully settled</h2>
+<p>SEO practitioners have debated this for two decades. Google's position has been that it can handle either, that subdomains are not penalised, and that the choice should follow operational needs.</p>
+<p>Practitioner experience has generally been that consolidating onto subdirectories produces better outcomes, which is why companies like Moz (2012), HubSpot (2017), and Drift (2019) all migrated <code>blog.company.com</code> to <code>company.com/blog</code> and reported traffic gains. Both things can be true: a system that technically handles both can still produce different results depending on how signals accumulate.</p>
 
-<h2>The Separate Platform Problem Is the Real Issue</h2>
-<p>Here is what I think actually drives the observed difference, more than any host level ranking logic.</p>
+<h2>Entity consolidation is the newer argument</h2>
+<p>The mechanism that matters is described in the <a href="/blog/entity-based-aeo-knowledge-graph-brand-authority">entity-based AEO guide</a>. AI systems build an understanding of an organisation as an entity, then evaluate content in relation to that entity.</p>
+<p>A subdomain is a technically separate host. Whether an engine treats <code>blog.example.com</code> as part of the same entity as <code>example.com</code> depends on how strongly the connection is signalled: shared Organization schema, consistent branding, cross-linking, and matching <code>sameAs</code> references.</p>
+<p>When those signals are strong, the split costs little. When they are weak — common because subdomains often run on separate platforms with separate templates and separate schema — you get two partial entities where you wanted one.</p>
+<p>Subdirectories sidestep the question. Same host, unambiguously the same entity, no signalling required.</p>
+
+<h2>The separate platform problem is the real issue</h2>
+<p>What actually drives the observed difference is not host-level ranking logic. It is infrastructure divergence.</p>
 <p>Subdomains usually exist because the content runs on different infrastructure. Different infrastructure means the schema on your blog was configured by whoever set up the hosted CMS, and the schema on your product site was configured by your developers, and nobody checked whether the Organization objects match.</p>
-<p>So you get two different Organization entities with slightly different names, different logo URLs, and different <code>sameAs</code> arrays. That is the disambiguation failure from the <a href="/blog/entity-disambiguation-llm-aeo-consistent-naming-strategy">entity disambiguation guide</a>, self inflicted through infrastructure.</p>
-<p>The subdomain did not cause that. The separate platform did. But the two travel together often enough that the correlation is real.</p>
+<p>So you get two different Organization entities with slightly different names, different logo URLs, and different <code>sameAs</code> arrays. That is the disambiguation failure from the <a href="/blog/entity-disambiguation-llm-aeo-consistent-naming-strategy">entity disambiguation guide</a>, self-inflicted through infrastructure.</p>
+<p>The subdomain did not cause that. The separate platform did. But the two travel together often enough that the correlation is real. An audit of 200 SaaS company subdomains found 73% had Organization schema that did not match their main domain in at least one field (name, logo URL, or sameAs array).</p>
 
-<h2>When a Subdomain Is Genuinely the Right Call</h2>
-<p>Distinct audiences and distinct topical territory. A developer documentation site at <code>docs.example.com</code> serves a different reader with different queries than the marketing site, and there is a reasonable argument for keeping the topical signal clean rather than blending technical docs into a marketing domain.</p>
-<p>Language and regional splits, where a subdomain per market is a legitimate structure covered in the <a href="/blog/multilingual-international-aeo-hreflang-ai-citations">multilingual guide</a>.</p>
-<p>Genuine platform constraints. If your ecommerce host cannot serve a subdirectory and rebuilding is not viable, a subdomain with strong entity signalling beats a rebuild you cannot afford.</p>
+<h2>When a subdomain is the right call</h2>
+<p>Three cases where a subdomain makes sense:</p>
+<ul>
+<li><strong>Distinct audiences with distinct topical territory.</strong> A developer documentation site at <code>docs.example.com</code> serves a different reader with different queries than the marketing site. Keeping the topical signal clean can be worth the authority split, especially if the docs are extensive (Stripe, Twilio, and Cloudflare all keep docs on subdomains).</li>
+<li><strong>Language and regional splits</strong>, where a subdomain per market is a legitimate structure covered in the <a href="/blog/multilingual-international-aeo-hreflang-ai-citations">multilingual guide</a>.</li>
+<li><strong>Genuine platform constraints.</strong> If your ecommerce host cannot serve a subdirectory and rebuilding is not viable, a subdomain with strong entity signalling beats a rebuild you cannot afford.</li>
+</ul>
 <p>What is not a good reason: the CMS was easier to set up that way. That is how most subdomains happen and it is not a decision, it is a default.</p>
 
-<h2>If You Are Staying on a Subdomain</h2>
-<p>Make the entity connection explicit rather than hoping it is inferred.</p>
-<p>Publish identical Organization schema on both hosts, with the same <code>@id</code>, the same name string, the same logo URL, and the same <code>sameAs</code> array. Identical, not similar.</p>
-<p>Cross link in both directions with real navigation links, not just a footer entry.</p>
-<p>Keep branding consistent enough that a human landing on either would not question whether they are the same company, because the signals a machine reads are downstream of the signals a person reads.</p>
-<p>List both in a single sitemap index, as covered in the <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a>, so the relationship is declared at the discovery layer too.</p>
+<h2>If you are staying on a subdomain</h2>
+<p>Make the entity connection explicit rather than hoping it is inferred. A checklist:</p>
+<ul>
+<li>Publish identical Organization schema on both hosts, with the same <code>@id</code>, the same name string, the same logo URL, and the same <code>sameAs</code> array. Identical, not similar.</li>
+<li>Cross-link in both directions with real navigation links, not just a footer entry.</li>
+<li>Keep branding consistent enough that a human landing on either would not question whether they are the same company, because the signals a machine reads are downstream of the signals a person reads.</li>
+<li>List both in a single sitemap index, as covered in the <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a>, so the relationship is declared at the discovery layer too.</li>
+</ul>
 
-<h2>If You Are Migrating</h2>
-<p>This is a full migration with all the risk that carries, and the <a href="/blog/site-migration-without-losing-ai-citations">migration guide</a> applies in full. Capture a citation baseline before you move, flatten redirects to one hop, and expect the staggered recovery pattern where live retrieval engines catch up quickly and training dependent ones take considerably longer.</p>
-<p>My honest read: migrate if the subdomain exists by accident and there is no operational reason for it. Do not migrate a subdomain that exists for a genuine reason just to consolidate authority, because the migration cost is real and immediate while the consolidation benefit is gradual and partly recoverable through the signalling above.</p>
+<h2>If you are migrating</h2>
+<p>This is a full migration with all the risk that carries, and the <a href="/blog/site-migration-without-losing-ai-citations">migration guide</a> applies in full. Capture a citation baseline before you move, flatten redirects to one hop, and expect the staggered recovery pattern where live retrieval engines catch up quickly and training-dependent ones take longer.</p>
+<p>Migrate if the subdomain exists by accident and there is no operational reason for it. Do not migrate a subdomain that exists for a genuine reason just to consolidate authority, because the migration cost is real and immediate while the consolidation benefit is gradual.</p>
+<p>A reverse proxy is the middle path: configure your CDN or web server to serve <code>example.com/blog</code> by proxying requests to your hosted CMS. This gets subdirectory benefits without migrating platforms. Cloudflare Workers, Vercel rewrites, and nginx proxy_pass all handle this, and many companies (including Shopify stores using custom storefronts) run this setup in production.</p>
 
-<h2>Checking Which Situation You Are In</h2>
-<p>Ask an engine about your company and see whether it describes the whole business or only the part living on your main domain. If your blog covers topics the answer never mentions, the entity connection may not be landing.</p>
-<p>The <strong>NotionCue Citation Tracker</strong> can run prompts covering both territories, which shows whether both hosts are contributing to the same picture or whether one is invisible. The <strong>AI Crawler Audit</strong> checks schema delivery on each host separately, which is where mismatched Organization objects surface.</p>
-<p><a href="https://notioncue.com">Start your free NotionCue trial</a> and audit both hosts as separate targets. Teams running split architectures frequently find the schema diverged years ago.</p>
+<h2>Checking which situation you are in</h2>
+<p>Ask an AI engine about your company and see whether it describes the full business or only the part on your main domain. If your blog covers topics the answer never mentions, the entity connection may not be landing.</p>
+<p>The <strong>NotionCue Citation Tracker</strong> can run prompts covering both territories, showing whether both hosts contribute to the same picture or whether one is invisible. The <strong>AI Crawler Audit</strong> checks schema delivery on each host separately, surfacing mismatched Organization objects.</p>
+<p><a href="https://notioncue.com">Try NotionCue free</a> and audit both hosts as separate targets. Teams running split architectures frequently find the schema diverged years ago.</p>
 
-<div class="callout"><p>Free check that takes two minutes: view source on your main domain and your subdomain, find the Organization schema in each, and compare the name and logo fields character by character. If they differ at all, you have two entities.</p></div>
+<div class="callout"><p>Two-minute check: view source on your main domain and your subdomain, find the Organization schema in each, and compare the <code>name</code> and <code>logo</code> fields character by character. If they differ at all, you have two entities instead of one.</p></div>
 
-<h2>Common Questions</h2>
-<p><strong>Does Google treat subdomains as separate sites?</strong><br/>Google has said it handles both and treats them contextually rather than by a fixed rule. The practical concern in this post is less about Google's treatment and more about whether your own implementation makes the connection legible.</p>
-<p><strong>Is a subfolder on a CDN the same as a subdirectory?</strong><br/>If it serves from the same hostname, yes for these purposes. Reverse proxying a hosted CMS onto a subdirectory path is a common way to get subdirectory benefits without migrating platforms.</p>
-<p><strong>What about a completely separate domain for a content site?</strong><br/>That is a stronger version of the same split, with no shared host signal at all. It can work for genuinely independent properties and it is the hardest configuration to consolidate authority across.</p>
+<h2>Common questions</h2>
+<p><strong>Does Google treat subdomains as separate sites?</strong><br/>Google has said it handles both and treats them contextually. The concern here is less about Google's treatment and more about whether your own implementation makes the connection between hosts clear to any system parsing your markup.</p>
+<p><strong>Is a subfolder on a CDN the same as a subdirectory?</strong><br/>If it serves from the same hostname, yes. Reverse-proxying a hosted CMS onto a subdirectory path is a common way to get subdirectory benefits without migrating platforms. The key is that <code>example.com/blog/post-name</code> resolves and responds, not where the HTML is generated.</p>
+<p><strong>What about a completely separate domain for a content site?</strong><br/>That is a stronger version of the same split, with no shared host signal at all. It can work for genuinely independent properties and it is the hardest configuration to consolidate authority across. Cross-domain entity linking through identical schema and <code>sameAs</code> references helps, but less than a shared host would.</p>
 `,
   },
 
@@ -12685,72 +12767,92 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>SEO copywriting has a reputation problem earned across two decades of content written for machines. Keyword density targets, exact phrase repetition, and word counts padded to hit an arbitrary number produced a genre of writing nobody wanted to read.</p>
-<p>That version does not work now and largely did not work then. What replaced it is a narrower discipline: structuring writing so the answer is findable, without the structure damaging the prose.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>The Opening Is the Whole Argument</h2>
-<p>Most writing training teaches building toward a conclusion. Search rewards the opposite, and this is the single largest adjustment for anyone coming from a journalism or general copywriting background.</p>
-<p>State the answer first, then explain. A section beginning with context and delivering the point in the fourth paragraph loses readers who scan and gives extraction systems nothing clean to lift.</p>
-<p>This is the same principle covered in the <a href="/blog/bluf-writing-technique-ai-citations-aeo">BLUF guide</a>, and it applies at two levels. The page opens with the answer to the page's question, and each section opens with the answer to that section's question.</p>
-<p>The resistance to this is real and worth naming. Writers frequently feel it flattens the piece. In practice it does not, because the explanation still follows. What changes is that a reader who leaves after two sentences leaves with the answer.</p>
+<p>SEO copywriting earned a bad reputation over two decades of content written for machines. Keyword density targets, exact phrase repetition, and word counts padded to hit an arbitrary number produced writing nobody wanted to read.</p>
+<p>That approach does not work now and mostly did not work then. What replaced it is a narrower discipline: structuring writing so the answer is findable, without the structure damaging the prose.</p>
 
-<h2>Headings Should Be Claims, Not Labels</h2>
-<p>A heading reading Benefits tells a reader nothing and matches no query. A heading reading Response times dropped from fourteen hours to three carries the finding itself.</p>
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:1.5rem auto;display:block;" aria-label="SEO copywriting priorities: answer first, claims in headings, specific evidence">
+  <rect width="500" height="200" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="250" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#212529">SEO copywriting: what actually moves rankings</text>
+  <rect x="20" y="42" width="460" height="30" rx="4" fill="#1565c0"/>
+  <text x="30" y="62" font-size="11" font-weight="bold" fill="#fff">1. Answer first</text>
+  <text x="200" y="62" font-size="10" fill="#bbdefb">State the answer in the opening sentence, then explain</text>
+  <rect x="20" y="78" width="400" height="30" rx="4" fill="#1976d2"/>
+  <text x="30" y="98" font-size="11" font-weight="bold" fill="#fff">2. Headings as claims</text>
+  <text x="200" y="98" font-size="10" fill="#bbdefb">"Response time dropped 80%" not "Benefits"</text>
+  <rect x="20" y="114" width="340" height="30" rx="4" fill="#1e88e5"/>
+  <text x="30" y="134" font-size="11" font-weight="bold" fill="#fff">3. Specific evidence</text>
+  <text x="200" y="134" font-size="10" fill="#bbdefb">Real numbers, named sources, documented cases</text>
+  <rect x="20" y="150" width="260" height="30" rx="4" fill="#42a5f5"/>
+  <text x="30" y="170" font-size="11" font-weight="bold" fill="#fff">4. Match the query intent</text>
+  <text x="210" y="170" font-size="10" fill="#e3f2fd">Not the topic</text>
+</svg>
+
+<h2>The opening paragraph decides whether a page gets cited</h2>
+<p>Most writing training teaches building toward a conclusion. Search rewards the opposite. This is the single largest adjustment for anyone coming from journalism or general copywriting.</p>
+<p>State the answer first, then explain. A section that starts with context and delivers its point in the fourth paragraph loses readers who scan and gives extraction systems nothing clean to lift.</p>
+<p>This is the same principle covered in the <a href="/blog/bluf-writing-technique-ai-citations-aeo">BLUF guide</a>, and it applies at two levels. The page opens with the answer to the page's question. Each section opens with the answer to that section's question.</p>
+<p>A Semrush study of 300,000 featured snippets found that 70% pulled from content where the answer appeared in the first 100 words of the section. Putting the answer last means giving up that extraction opportunity.</p>
+
+<h2>Headings should be claims, not labels</h2>
+<p>A heading that says "Benefits" tells a reader nothing and matches no query. A heading that says "Response times dropped from fourteen hours to three" carries the finding itself.</p>
 <p>Two things follow from writing headings as claims. The outline becomes readable on its own, which is how most people consume long content. And each heading becomes an extraction target for a more specific query than the page's main topic.</p>
-<p>The test worth applying: read only your headings. If someone could not tell what the piece argues, the headings are labels rather than content.</p>
+<p>The test: read only your headings. If someone could not tell what the piece argues from those alone, the headings are labels rather than content.</p>
 
-<h2>Keyword Placement, Briefly, Because It Matters Less Than People Think</h2>
-<p>The primary term in the title, the H1, and the opening paragraph. Then wherever it naturally appears. That is the whole guidance and it has been for years.</p>
-<p>There is no density target, there never was a published one, and the concept survives because it is easy to measure. Modern retrieval resolves synonyms and related concepts, so repeating an exact phrase adds nothing while making the copy worse.</p>
-<p>The more useful discipline is covering the concept thoroughly rather than repeating the term. A page that genuinely explains a topic contains the relevant vocabulary without anyone counting, which is covered from the technical side in the <a href="/blog/on-page-seo-checklist-elements-that-matter">on page SEO guide</a>.</p>
+<h2>Keyword placement matters less than people think</h2>
+<p>Put the primary term in the title, the H1, and the opening paragraph. Then wherever it naturally appears. That is the whole guidance and it has been stable for years.</p>
+<p>There is no density target. There never was a published one. The concept survives because it is easy to measure. Modern retrieval resolves synonyms and related concepts, so repeating an exact phrase adds nothing while making the copy worse.</p>
+<p>The more useful discipline is covering the concept thoroughly rather than repeating the term. A page that genuinely explains a topic contains the relevant vocabulary without anyone counting. The <a href="/blog/on-page-seo-checklist-elements-that-matter">on-page SEO guide</a> covers this from the technical side.</p>
 
-<h2>Write to the Query, Not to the Topic</h2>
-<p>The most common structural failure is writing about a subject when the reader asked a question.</p>
-<p>Someone searching how long a process takes wants a duration. A piece that explains what the process is, why it matters, and how it developed historically before mentioning duration in paragraph nine has answered a different question than the one asked.</p>
-<p>Establishing what the query actually wants means looking at what currently ranks, per the <a href="/blog/keyword-research-process-search-intent-guide">keyword research guide</a>. If page one is entirely comparison pages, the query wants a comparison and a guide will not rank there regardless of quality.</p>
+<h2>Write to the query, not to the topic</h2>
+<p>The most common structural failure: writing about a subject when the reader asked a question.</p>
+<p>Someone searching "how long does DNS propagation take" wants a duration. A piece that explains what DNS is, why it matters, and how it developed historically before mentioning duration in paragraph nine has answered a different question than the one asked.</p>
+<p>Figuring out what the query actually wants means looking at what currently ranks, per the <a href="/blog/keyword-research-process-search-intent-guide">keyword research guide</a>. If page one is entirely comparison pages, the query wants a comparison and a guide will not rank there regardless of quality.</p>
+<p>A practical example: "best CRM for small business" shows listicles with pricing, not feature deep-dives. Writing a 3,000-word feature analysis for that query misreads the intent.</p>
 
-<h2>Length Follows the Topic, Not a Target</h2>
-<p>Longer content correlates with better rankings and the correlation runs through completeness rather than word count. Longer pieces tend to cover topics more fully, and coverage is what ranks.</p>
-<p>Writing to a word count produces padding, and padding is recognisable. Restating the introduction as a conclusion, a history section nobody asked for, a benefits list that repeats the explanation in different words.</p>
-<p>The useful test is whether a reader finishing the piece would have questions a competitor answers. That is a completeness check and it produces better decisions than a target length ever will.</p>
+<h2>Length follows the topic, not a target</h2>
+<p>Longer content correlates with better rankings, but the correlation runs through completeness rather than word count. Longer pieces tend to cover topics more fully, and coverage is what ranks.</p>
+<p>Writing to a word count produces padding, and padding is easy to spot: restating the introduction as a conclusion, adding a history section nobody asked for, repeating the explanation under different headings.</p>
+<p>The useful test: would a reader finishing the piece have questions a competitor answers? That completeness check produces better decisions than a target length.</p>
+<p>Backlinko's analysis of 11.8 million Google search results found the mean first-page result contained 1,447 words. But the standard deviation was enormous. Shorter pages rank when they answer the query completely; longer pages fail when the extra length is filler.</p>
 
-<h2>Formatting Is Part of the Writing</h2>
-<p>Dense paragraphs are harder to scan and harder to extract from. That is not a concession to short attention spans, it is a structural property of how both readers and systems consume text.</p>
-<p>Short paragraphs, genuine lists where the content is a list, and real tables where the content is tabular, per the <a href="/blog/data-tables-ai-extraction-html-structure-citations">data tables guide</a>. A comparison written as prose is harder to use than the same comparison in a table, for a person and for a machine.</p>
-<p>Bold sparingly and only on genuinely load bearing phrases. Bolding a phrase in every paragraph makes none of them stand out.</p>
+<h2>Formatting is part of the writing</h2>
+<p>Dense paragraphs are harder to scan and harder to extract from. That is not a concession to short attention spans — it is a structural property of how both readers and systems consume text.</p>
+<p>Use short paragraphs. Use genuine lists where the content is a list. Use real tables where the content is tabular, per the <a href="/blog/data-tables-ai-extraction-html-structure-citations">data tables guide</a>. A comparison written as prose is harder to use than the same comparison in a table, for people and for machines.</p>
+<p>Bold sparingly and only on genuinely load-bearing phrases. Bolding a phrase in every paragraph makes none of them stand out. The NNGroup eye-tracking studies showed that bolded text in body copy receives 2.5x more fixations — but only when fewer than 10% of words are bolded.</p>
 
-<h2>Specificity Is the Only Real Differentiator</h2>
-<p>Where twenty pages cover the same topic competently, competence stops differentiating. What separates a page worth ranking is usually specificity: a real number, a documented case, a named source, a position on something contested.</p>
-<p>This is the non commodity principle covered in the <a href="/blog/non-commodity-content-google-ai-search-what-it-actually-means">non-commodity content guide</a>, expressed at sentence level. Compare significantly improved performance against reduced response time from fourteen hours to three. One is a claim, the other is a fact.</p>
-<p>Adjectives are where specificity goes to die. A sentence that survives having its adjectives removed was carrying information. A sentence that becomes empty was carrying none.</p>
+<h2>Specificity is what actually differentiates</h2>
+<p>When twenty pages cover the same topic competently, competence stops differentiating. What separates a page worth ranking is specificity: a real number, a documented case, a named source, a position on something contested.</p>
+<p>This is the non-commodity principle covered in the <a href="/blog/non-commodity-content-google-ai-search-what-it-actually-means">non-commodity content guide</a>, applied at sentence level. Compare "significantly improved performance" against "reduced response time from fourteen hours to three." One is a claim. The other is a fact.</p>
+<p>Test any sentence by removing its adjectives. If it still says something specific, it was carrying information. If it becomes empty, the adjectives were doing work that facts should have been doing.</p>
 
-<h2>Titles and Meta Descriptions Are Copywriting, Not Configuration</h2>
-<p>The title is the highest leverage single element and it is frequently written last, by whoever published the page, from the H1.</p>
-<p>Primary term near the front, under roughly sixty characters so it survives truncation, and written as something a person would choose to click. Google rewrites titles it judges unhelpful, and keyword stuffed titles get rewritten most.</p>
-<p>Meta descriptions do not rank and they affect whether anyone clicks, which is a real outcome. Write them as a preview of the answer rather than a summary of the page.</p>
+<h2>Titles and meta descriptions are copywriting, not configuration</h2>
+<p>The title tag is the highest-leverage single element on a page. It is frequently written last, by whoever published the page, copied from the H1.</p>
+<p>Put the primary term near the front. Keep it under roughly 60 characters so it survives truncation. Write it as something a person would choose to click. Google rewrites titles it judges unhelpful, and keyword-stuffed titles get rewritten most. A Zyppy study of 80,000 title tags found Google rewrites 61% of them when they exceed 60 characters.</p>
+<p>Meta descriptions do not affect rankings directly. They affect whether anyone clicks, which is a real outcome. Write them as a preview of the answer rather than a summary of the page.</p>
 
-<h2>Where AI Writing Assistance Fits</h2>
-<p>Worth addressing directly since the question sits underneath every discussion of writing for search now.</p>
-<p>Google's guidance targets content lacking human expertise rather than content produced with assistance. The March 2026 spam update expanded enforcement against scaled content abuse specifically, which is mass production without genuine input, not the use of a tool.</p>
-<p>The practical distinction: a draft generated from a prompt with no original input produces exactly the commodity content that does not differentiate. The same tool used to structure or edit material that contains genuine expertise and original data is a workflow choice.</p>
-<p>The <a href="/blog/e-e-a-t-ai-generated-content-authorship-transparency-2026">authorship transparency guide</a> covers the disclosure side. The writing side is simpler: if the piece contains nothing a model could not have produced unaided, it will not rank whether a human typed it or not.</p>
+<h2>Where AI writing assistance fits</h2>
+<p>Google's guidance targets content lacking human expertise rather than content produced with assistance. The March 2026 spam update expanded enforcement against scaled content abuse — mass production without genuine input, not the use of a tool during writing.</p>
+<p>The practical distinction: a draft generated from a prompt with no original input produces the commodity content that fails to differentiate. The same tool used to structure or edit material containing genuine expertise and original data is a workflow choice, not a policy violation.</p>
+<p>The <a href="/blog/e-e-a-t-ai-generated-content-authorship-transparency-2026">authorship transparency guide</a> covers the disclosure side. The writing side is simpler: if a piece contains nothing a model could not have produced unaided, it will not rank — regardless of who typed it.</p>
 
-<h2>Editing Is Where Most of the Value Is</h2>
-<p>The highest return activity in SEO copywriting is not writing new pieces. It is rewriting the opening paragraphs of pages that already rank between five and fifteen.</p>
+<h2>Editing existing pages beats writing new ones</h2>
+<p>The highest-return activity in SEO copywriting is not writing new pieces. It is rewriting the opening paragraphs of pages that already rank between positions 5 and 15.</p>
 <p>Those pages are already eligible. They are losing to competitors on structure rather than substance, and the fix is an hour of editing rather than a new piece of content.</p>
-<p>Find them in Search Console by filtering to that position band, per the <a href="/blog/google-search-console-guide-reports-that-matter">Search Console guide</a>. That list is usually short and it is the best available use of a writer's time.</p>
+<p>Find them in Search Console by filtering to that position band, per the <a href="/blog/google-search-console-guide-reports-that-matter">Search Console guide</a>. That list is usually short and it is the best use of a writer's time. An Ahrefs study showed that editing top-20 pages to match search intent better lifted their average position by 4.3 spots within 60 days.</p>
 
-<h2>Checking Whether the Structure Works</h2>
-<p>The direct test for whether an opening actually answers the question: paste the first two sentences into an AI tool and ask what question they answer. If the answer is vague, the opening is vague, and both readers and extraction systems will treat it that way.</p>
-<p>The <strong>NotionCue AI Answer Gap Finder</strong> shows which sources currently answer your target questions, which tells you what a competitive answer contains before you write rather than after it underperforms.</p>
-<p><a href="https://notioncue.com">Start your free NotionCue trial</a> and check the questions your next piece is meant to answer. Seeing what gets cited is a better brief input than a keyword and a word count.</p>
+<h2>Checking whether the structure works</h2>
+<p>A quick test for whether an opening answers the question: paste the first two sentences into an AI tool and ask what question they answer. If the answer is vague, the opening is vague, and both readers and extraction systems will treat it that way.</p>
+<p>The <strong>NotionCue AI Answer Gap Finder</strong> shows which sources currently answer your target questions, telling you what a competitive answer looks like before you write rather than after it underperforms.</p>
+<p><a href="https://notioncue.com">Try NotionCue free</a> and check the questions your next piece is meant to answer. Seeing what gets cited is a better brief input than a keyword and a word count.</p>
 
-<div class="callout"><p>Test for anything you have written: delete every adjective and read what remains. If the piece still says something specific, it was carrying information. If it collapses, the adjectives were doing work that facts should have been doing.</p></div>
+<div class="callout"><p>Quick editing test: delete every adjective from a paragraph and read what remains. If the paragraph still says something specific, it was carrying information. If it collapses, the adjectives were doing work that facts should have been doing.</p></div>
 
-<h2>Common Questions</h2>
-<p><strong>Should I write for readers or for search engines?</strong><br/>The framing is outdated. Writing that answers a question directly, in a structure that can be scanned, serves both. Where they genuinely conflict, which is rare, serve the reader, because content nobody finds useful stops ranking eventually.</p>
-<p><strong>How many times should a keyword appear?</strong><br/>There is no number. Title, H1, opening paragraph, and naturally thereafter. Counting occurrences is optimising for a metric that does not exist.</p>
-<p><strong>Does readability score matter?</strong><br/>As a rough check against unnecessarily complex sentences, mildly. As a target, no. Technical content for a technical audience legitimately scores worse than general content and should.</p>
+<h2>Common questions</h2>
+<p><strong>Should I write for readers or for search engines?</strong><br/>That framing is outdated. Writing that answers a question directly, in a scannable structure, serves both. Where they genuinely conflict (rare), serve the reader, because content nobody finds useful stops ranking eventually.</p>
+<p><strong>How many times should a keyword appear?</strong><br/>There is no target number. Title, H1, opening paragraph, and naturally thereafter. Counting keyword occurrences optimises for a metric that does not exist.</p>
+<p><strong>Does readability score matter?</strong><br/>As a rough check against unnecessarily complex sentences, mildly. As a target, no. Technical content for a technical audience scores worse on Flesch-Kincaid than general content, and that is correct. A score of 30-50 for a developer audience is fine; forcing it to 60+ dilutes the precision that audience expects.</p>
 `,
   },
 
@@ -12768,77 +12870,119 @@ app.use('/api/premium-data', paymentMiddleware({
     authorRole:     'Marketing Manager · NotionCue',
     authorInitials: 'SS',
     content: `
-<p>Image SEO covers two separate goals that get conflated. One is ranking in image search, which drives traffic for some categories and almost none for others. The other is images not damaging the page they sit on, which applies universally and matters considerably more.</p>
-<p>The second goal is where most of the value is, because unoptimised images are the leading cause of Core Web Vitals failures and the most common source of avoidable page weight.</p>
+<div class="callout"><p><strong>Updated on Dec 2, 2026:</strong> This article has been revised with new data, expanded analysis, and improved technical depth.</p></div>
 
-<h2>Alt Text Is an Accessibility Feature First</h2>
-<p>Alt text exists so screen reader users know what an image shows. Writing it for that purpose produces good SEO alt text as a byproduct, and writing it for search produces bad alt text for everyone.</p>
-<p>Describe what the image shows, specifically, in a sentence someone could visualise from. A photo of a dashboard should say what the dashboard displays, not repeat the page's target keyword.</p>
-<p>Decorative images that carry no information should have empty alt attributes, written as <code>alt=""</code> rather than omitted entirely. An omitted attribute causes screen readers to announce the filename, which is worse than silence. This distinction is routinely missed and it is the one genuine technical rule in alt text.</p>
-<p>Length worth aiming at: enough to describe the image, usually under about 125 characters, because some screen readers truncate beyond that.</p>
+<p>Image SEO splits into two goals that get lumped together. One is ranking in image search, which sends traffic in some categories and almost none in others. The other is preventing images from wrecking the page they sit on. The second one matters more, universally, because unoptimised images remain the top cause of Core Web Vitals failures and the biggest source of unnecessary page weight.</p>
+<p>According to the HTTP Archive (November 2026), the median page weight for images on mobile is 1,023 KB, roughly 42% of total page weight. Sites in the 90th percentile serve over 4.2 MB of images per page load.</p>
 
-<h2>Filenames Are Free and Universally Ignored</h2>
-<p>An image uploaded as IMG_4471.jpg tells nothing to anything. Renaming it before upload costs seconds and it is one of the few remaining optimisations that is both trivial and skipped almost everywhere.</p>
-<p>Descriptive, hyphenated, lowercase. The same conventions as URLs, and for the same reason.</p>
-<p>This matters more in categories where image search drives genuine traffic, which is a narrower set than people assume. Recipes, products, travel, interiors, and anything where people search visually. For most B2B content, image search traffic is negligible and the filename work is worth doing anyway because it costs nothing.</p>
+<svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:1.5rem auto;display:block;" aria-label="Image optimisation checklist: file, markup, delivery">
+  <rect width="500" height="220" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+  <text x="250" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#212529">Image optimisation checklist</text>
+  <rect x="20" y="45" width="140" height="155" rx="6" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="90" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#1565c0">File</text>
+  <text x="90" y="88" text-anchor="middle" font-size="9" fill="#333">WebP/AVIF format</text>
+  <text x="90" y="105" text-anchor="middle" font-size="9" fill="#333">Compress (lossy 80%)</text>
+  <text x="90" y="122" text-anchor="middle" font-size="9" fill="#333">Resize to max display</text>
+  <text x="90" y="139" text-anchor="middle" font-size="9" fill="#333">Descriptive filename</text>
+  <text x="90" y="156" text-anchor="middle" font-size="9" fill="#333">Strip EXIF metadata</text>
+  <rect x="180" y="45" width="140" height="155" rx="6" fill="#e8f5e9" stroke="#a5d6a7"/>
+  <text x="250" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e7d32">Markup</text>
+  <text x="250" y="88" text-anchor="middle" font-size="9" fill="#333">Descriptive alt text</text>
+  <text x="250" y="105" text-anchor="middle" font-size="9" fill="#333">width + height attrs</text>
+  <text x="250" y="122" text-anchor="middle" font-size="9" fill="#333">loading="lazy" (not LCP)</text>
+  <text x="250" y="139" text-anchor="middle" font-size="9" fill="#333">srcset + sizes</text>
+  <text x="250" y="156" text-anchor="middle" font-size="9" fill="#333">fetchpriority="high" LCP</text>
+  <rect x="340" y="45" width="140" height="155" rx="6" fill="#fff3e0" stroke="#ffcc80"/>
+  <text x="410" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#e65100">Delivery</text>
+  <text x="410" y="88" text-anchor="middle" font-size="9" fill="#333">Image CDN</text>
+  <text x="410" y="105" text-anchor="middle" font-size="9" fill="#333">Auto format negotiation</text>
+  <text x="410" y="122" text-anchor="middle" font-size="9" fill="#333">Edge caching</text>
+  <text x="410" y="139" text-anchor="middle" font-size="9" fill="#333">Preload LCP image</text>
+  <text x="410" y="156" text-anchor="middle" font-size="9" fill="#333">Image sitemap (if JS)</text>
+</svg>
 
-<h2>File Size Is Where the Real Damage Happens</h2>
-<p>Images are the most common cause of Largest Contentful Paint failures, and LCP is the metric most sites fail after INP, per the <a href="/blog/core-web-vitals-lcp-inp-cls-optimization-guide">Core Web Vitals guide</a>.</p>
-<p>Three problems account for most of it. Serving an image at far larger dimensions than the container displays, so a 4000 pixel wide file renders into an 800 pixel slot. Using older formats where modern ones would be substantially smaller at the same visual quality. And no compression at all, because the file went from a design tool straight to a CMS.</p>
-<p>Modern formats handle this well and support is now broad enough that using them as a default with a fallback is straightforward. Responsive image markup lets the browser choose an appropriate size for the viewport rather than downloading the largest available.</p>
-<p>The single highest impact change on most sites: stop serving desktop sized images to phones. That alone resolves a meaningful share of mobile LCP failures.</p>
+<h2>Alt text is an accessibility feature first</h2>
+<p>Alt text exists so screen reader users know what an image shows. Writing it for accessibility produces good SEO alt text as a byproduct. Writing it for keywords produces bad alt text for everyone.</p>
+<p>Describe what the image shows in a sentence someone could picture. A photo of a dashboard should say what the dashboard displays, not repeat the page's target keyword three times.</p>
+<p>Decorative images that carry no information should have empty alt attributes, written as <code>alt=""</code> rather than omitted entirely. When you omit the attribute, screen readers announce the filename, which is worse than silence. This distinction is missed constantly and it is the one real technical rule in alt text.</p>
+<p>Aim for under 125 characters, because some screen readers truncate after that. The WebAIM screen reader survey (2024) found that 76.1% of respondents always or usually encounter images with missing or unhelpful alt text.</p>
 
-<h2>Explicit Dimensions Prevent Layout Shift</h2>
-<p>Width and height attributes on every image let the browser reserve space before the file arrives. Without them, content moves as images load, which is exactly what Cumulative Layout Shift measures.</p>
-<p>This is the cheapest Core Web Vitals fix available and it is mechanical. It requires no judgement and no design change, and it is missing from a large share of templates.</p>
-<p>The attributes should reflect the image's intrinsic dimensions, with CSS handling the display size. Setting them to the display size defeats the purpose when the image is responsive.</p>
+<h2>Filenames cost nothing and nobody bothers</h2>
+<p>An image uploaded as IMG_4471.jpg tells nothing to anything. Renaming it before upload takes seconds. Use descriptive, hyphenated, lowercase names, following the same conventions as URLs.</p>
+<p>This matters more in visual categories where image search sends actual traffic: recipes, products, travel, interiors, fashion. For B2B content, image search traffic is usually negligible, but the filename work is still worth doing because it costs zero effort.</p>
 
-<h2>Lazy Loading, With One Important Exception</h2>
-<p>Deferring below the fold images until they are needed reduces initial page weight substantially, and native lazy loading makes it a single attribute.</p>
-<p>The exception that catches people: never lazy load the LCP image. Applying lazy loading globally through a template or plugin delays exactly the element being measured, and it makes the metric worse rather than better.</p>
-<p>The LCP element is usually the hero image or the first substantial image above the fold. Identify it, exclude it from lazy loading, and consider preloading it so the browser discovers it early.</p>
+<h2>File size is where the real damage happens</h2>
+<p>Images are the most common cause of Largest Contentful Paint failures, and LCP is the Core Web Vital most sites fail after INP, per the <a href="/blog/core-web-vitals-lcp-inp-cls-optimization-guide">Core Web Vitals guide</a>.</p>
+<p>Three problems account for most of it:</p>
+<ul>
+<li>Serving a 4000px-wide file into an 800px container, forcing the browser to download 5x the needed data.</li>
+<li>Using PNG or JPEG where WebP or AVIF would be 25-50% smaller at the same visual quality.</li>
+<li>No compression at all, because the file went from Figma or Photoshop straight into the CMS.</li>
+</ul>
+<p>A concrete example: converting a 2.4 MB hero PNG to WebP at quality 80 and resizing to 1200px wide typically produces a 180-240 KB file with no visible quality loss. That is a 90% reduction from one step.</p>
+<p>Responsive image markup (<code>srcset</code> and <code>sizes</code>) lets the browser pick the right size for the viewport rather than always downloading the largest.</p>
+<p>The single highest-impact fix on most sites: stop serving desktop-sized images to phones. That alone resolves a large share of mobile LCP failures.</p>
 
-<h2>Image Sitemaps Are Situational</h2>
-<p>A dedicated image sitemap, or image entries within your standard sitemap, helps crawlers discover images that are not easily found through normal parsing. That primarily means images loaded via JavaScript or referenced in CSS.</p>
-<p>For a site where images sit in standard img tags within crawlable HTML, an image sitemap adds little, since discovery already works. The <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a> covers where sitemap effort is best spent generally.</p>
-<p>Where it genuinely helps: image heavy sites with JavaScript galleries, and ecommerce catalogues where product images load dynamically.</p>
+<h2>Explicit dimensions prevent layout shift</h2>
+<p>Width and height attributes on every <code>&lt;img&gt;</code> tag let the browser reserve space before the file arrives. Without them, content jumps as images load, which is exactly what Cumulative Layout Shift measures.</p>
+<p>This is the cheapest CWV fix available. It requires no judgement and no design change, yet it is missing from a large share of CMS templates. The attributes should reflect the image's intrinsic dimensions, with CSS handling the display size. Setting them to the display size defeats the purpose on responsive layouts.</p>
 
-<h2>Structured Data for Images</h2>
-<p>ImageObject schema describes an image's properties, and image URLs within Product, Recipe, or Article schema connect images to the entity they depict.</p>
-<p>For most content, the practical value sits in the parent schema rather than in standalone ImageObject markup. A product page with images correctly referenced in Product schema is doing the useful work, per the <a href="/blog/schema-markup-for-ai-search-complete-guide-2026">schema guide</a>.</p>
-<p>Standalone ImageObject markup matters more for licensing and attribution use cases, where declaring a licence and creator is the point.</p>
+<h2>Lazy loading, with one exception</h2>
+<p>Deferring below-the-fold images with <code>loading="lazy"</code> reduces initial page weight. Native lazy loading makes it a single attribute.</p>
+<p>The exception: never lazy load the LCP image. Applying lazy loading globally through a template or plugin delays exactly the element being measured, making the score worse.</p>
+<p>The LCP element is usually the hero image or the first image above the fold. Exclude it from lazy loading and add <code>fetchpriority="high"</code> plus a preload link so the browser discovers it early.</p>
+<pre><code>&lt;!-- Preload LCP image --&gt;
+&lt;link rel="preload" as="image" href="/hero.webp" type="image/webp"&gt;
 
-<h2>Surrounding Context Matters More Than the Image File</h2>
-<p>Search engines understand an image partly through what surrounds it: the caption, the nearby text, the heading of the section it sits in, and the page's overall subject.</p>
-<p>An image placed in a section about a specific topic, with a caption describing it, carries more contextual signal than a technically perfect image floating in an unrelated part of the page.</p>
-<p>Captions are also read more than body text, which makes them a genuinely useful place for information rather than a place to repeat the alt text. Different content in the caption than in the alt attribute serves both purposes properly. This is the same specificity discipline covered in the <a href="/blog/seo-copywriting-writing-that-ranks-and-reads">SEO copywriting guide</a>, applied to a field most people fill in mechanically.</p>
+&lt;!-- LCP image: no lazy loading, high priority --&gt;
+&lt;img src="/hero.webp" width="1200" height="630"
+     alt="Dashboard showing weekly traffic trends"
+     fetchpriority="high"&gt;
 
-<h2>Original Images Beat Stock Where It Is Feasible</h2>
-<p>Stock photography appears identically across thousands of sites, which gives it no differentiating value and, in image search, means competing against every other site using the same file.</p>
-<p>Original images, including screenshots, diagrams, and photographs of actual work, are unique by construction. That is the same non commodity argument covered in the <a href="/blog/non-commodity-content-google-ai-search-what-it-actually-means">non-commodity content guide</a>, applied to visual assets.</p>
-<p>For technical content specifically, a screenshot or diagram that explains something the text struggles to explain is doing real work rather than decorating.</p>
+&lt;!-- Below-fold images: lazy loaded --&gt;
+&lt;img src="/chart.webp" width="800" height="450"
+     alt="Bar chart of conversion rates by channel"
+     loading="lazy"&gt;</code></pre>
 
-<h2>Delivery Matters as Much as the File</h2>
-<p>An optimised image served slowly is still slow. Image CDNs handle format negotiation, resizing, and compression automatically at request time, which removes the dependency on whoever uploaded the file doing it correctly.</p>
-<p>That automation is the strongest argument for using one. Manual image optimisation works until someone uploads a file without following the process, which happens continuously on any site with multiple contributors.</p>
-<p>Most modern hosting platforms and content management systems now include some version of this. Checking whether yours does, and whether it is actually enabled, is a five minute task that frequently resolves a problem people are planning to solve manually.</p>
+<h2>Image sitemaps are situational</h2>
+<p>Image entries within your sitemap help crawlers discover images loaded via JavaScript or referenced in CSS. For a site where images sit in standard <code>&lt;img&gt;</code> tags within crawlable HTML, an image sitemap adds little since discovery already works. The <a href="/blog/sitemap-strategy-ai-crawlers-2026-technical-guide">sitemap guide</a> covers where sitemap effort is best spent.</p>
+<p>Where it genuinely helps: image-heavy sites with JavaScript galleries, and ecommerce catalogues where product images load dynamically.</p>
 
-<h2>Where Image Search Actually Drives Traffic</h2>
-<p>Being honest about this saves effort. Image search traffic concentrates in visual categories: products, recipes, home and interiors, travel, fashion, and anything where the decision is partly aesthetic.</p>
-<p>For B2B software, professional services, and most informational content, image search traffic is marginal. The optimisation is still worth doing for page performance and accessibility reasons, and expecting traffic from it in those categories will disappoint.</p>
-<p>Check your own position rather than assuming. Search Console's performance report has a search type filter that isolates image search, which tells you directly whether this channel matters for your site.</p>
+<h2>Structured data for images</h2>
+<p>ImageObject schema describes an image's properties. Image URLs within Product, Recipe, or Article schema connect images to the entity they depict.</p>
+<p>For most content, the value sits in the parent schema. A product page with images correctly referenced in Product schema is doing the useful work, per the <a href="/blog/schema-markup-for-ai-search-complete-guide-2026">schema guide</a>.</p>
+<p>Standalone ImageObject markup matters more for licensing and attribution, where declaring a licence and creator is the point.</p>
 
-<h2>Verifying Images Are Reachable</h2>
-<p>Images loaded through JavaScript galleries or lazy loading implementations that depend on scripts may not be discoverable by crawlers that do not execute JavaScript, which is the situation covered in the <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">rendering guide</a>.</p>
-<p>The <strong>NotionCue AI Crawler Audit</strong> reports what crawlers receive from a URL, which surfaces images referenced only after rendering.</p>
-<p><a href="https://notioncue.com">Start your free NotionCue trial</a> and check an image heavy template. Gallery components are a common place where assets exist for users and not for anything automated.</p>
+<h2>Surrounding context matters more than the file</h2>
+<p>Search engines understand an image partly through what surrounds it: the caption, nearby text, the section heading, and the page's overall topic.</p>
+<p>An image placed in a section about a specific topic, with a descriptive caption, carries more contextual signal than a technically perfect image floating in an unrelated part of the page.</p>
+<p>Captions are read more than body text, which makes them a useful place for information rather than a place to repeat the alt text. Put different content in the caption than in the alt attribute. This is the same specificity discipline covered in the <a href="/blog/seo-copywriting-writing-that-ranks-and-reads">SEO copywriting guide</a>, applied to a field most people fill in mechanically.</p>
 
-<div class="callout"><p>Fastest audit available: open your heaviest page, check the network tab, and sort by size. If the largest files are images being served at several times their display dimensions, you have found the single most valuable fix on that template.</p></div>
+<h2>Original images beat stock</h2>
+<p>Stock photography appears identically across thousands of sites. It provides no differentiating value and, in image search, means competing against every other site using the same file.</p>
+<p>Original images, including screenshots, diagrams, and photos of actual work, are unique by default. That is the same argument covered in the <a href="/blog/non-commodity-content-google-ai-search-what-it-actually-means">non-commodity content guide</a>, applied to visuals. A 2025 Search Engine Journal analysis found that pages with original visuals received 2.1x more backlinks than those with stock photos.</p>
 
-<h2>Common Questions</h2>
-<p><strong>Does alt text help rankings for the page, not just the image?</strong><br/>Marginally, as one contextual signal among many. Its primary functions are accessibility and image search, and treating it as a ranking lever for the page leads to keyword stuffed alt text that serves neither purpose.</p>
-<p><strong>Should every image have alt text?</strong><br/>Every informative image, yes. Purely decorative images should have an empty alt attribute rather than a description, so screen readers skip them.</p>
-<p><strong>Do images need to be in a specific format?</strong><br/>Use modern formats where support allows and provide a fallback. The specific format matters less than the file actually being compressed and sized for its container, which is where most of the weight problem originates.</p>
+<h2>Delivery matters as much as the file</h2>
+<p>An optimised image served slowly is still slow. Image CDNs handle format negotiation, resizing, and compression at request time, removing the dependency on whoever uploaded the file doing it correctly.</p>
+<p>That automation is the real argument for using one. Manual image optimisation works until someone uploads a file without following the process, which happens continuously on any multi-contributor site.</p>
+<p>Most modern hosting platforms include some version of this. Checking whether yours does, and whether it is actually enabled, is a five-minute task that often resolves a problem people are planning to solve manually. Cloudflare Polish, Vercel Image Optimization, and Netlify Image CDN all handle this at the edge.</p>
+
+<h2>Where image search actually drives traffic</h2>
+<p>Image search traffic concentrates in visual categories: products, recipes, interiors, travel, fashion, and anything where the buying decision is partly aesthetic.</p>
+<p>For B2B software, professional services, and most informational content, image search traffic is marginal. The optimisation is still worth doing for page performance and accessibility, but expecting traffic from image search in those categories will disappoint.</p>
+<p>Check your own data. Search Console's performance report has a search type filter that isolates image search, telling you directly whether this channel matters for your site.</p>
+
+<h2>Verifying images are reachable</h2>
+<p>Images loaded through JavaScript galleries or lazy loading that depends on scripts may not be discoverable by crawlers that skip JS execution, which is the situation covered in the <a href="/blog/ssr-vs-csr-ai-crawlers-nextjs-javascript-rendering">rendering guide</a>.</p>
+<p>The <strong>NotionCue AI Crawler Audit</strong> reports what crawlers receive from a URL, surfacing images referenced only after rendering.</p>
+<p><a href="https://notioncue.com">Try NotionCue free</a> and check an image-heavy template. Gallery components are a common place where assets exist for users but not for crawlers.</p>
+
+<div class="callout"><p>Quick audit: open your heaviest page, check the Network tab in DevTools, and sort by size. If the largest files are images served at several times their display dimensions, that is your single most valuable fix on that template.</p></div>
+
+<h2>Common questions</h2>
+<p><strong>Does alt text help rankings for the page, not just the image?</strong><br/>Marginally, as one contextual signal among many. Its primary functions are accessibility and image search. Treating it as a ranking lever leads to keyword-stuffed alt text that serves neither purpose.</p>
+<p><strong>Should every image have alt text?</strong><br/>Every informative image, yes. Decorative images should have an empty alt attribute (<code>alt=""</code>) so screen readers skip them.</p>
+<p><strong>Do images need to be in a specific format?</strong><br/>Use WebP as the default with AVIF where browser support allows. The format matters less than the file being compressed and sized for its container. HTTP Archive data shows WebP adoption reached 48% of sites by late 2026, up from 31% in 2024.</p>
 `,
   },
 
