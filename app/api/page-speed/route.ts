@@ -55,10 +55,7 @@ export async function POST(req: Request) {
       psiError = 'PageSpeed Insights API key not configured — using URL analysis only.';
     }
 
-    // 2. Send to DeepSeek to interpret in AEO terms
-    const apiKey = process.env.NVIDIA_API_KEY || process.env.OPENAI_API_KEY;
-    if (!apiKey) return NextResponse.json({ error: 'Missing API key' }, { status: 500 });
-
+    // 2. Send to AI to interpret in AEO terms
     const prompt = cwv
       ? `You are an AEO (Answer Engine Optimisation) expert. Analyse these Core Web Vitals for "${targetUrl}" and explain their impact on AI engine citation rates — specifically Perplexity, ChatGPT (browse mode), and Gemini.
 
@@ -74,7 +71,6 @@ Core Web Vitals data:
       : `You are an AEO expert. Analyse the domain "${targetUrl}" for page speed AEO impact based on the URL and domain alone.`;
 
     const data = await callAIForJson<Record<string, unknown>>({
-      apiKey,
       system: 'You are an AEO expert. Always respond with valid JSON only — no markdown, no code fences.',
       user: `${prompt}
 

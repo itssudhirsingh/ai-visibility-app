@@ -7,9 +7,6 @@ export async function POST(req: Request) {
     const { domain, niche, competitor_domains } = await req.json()
     if (!domain && !niche) return Response.json({ error: 'Domain or niche required' }, { status: 400 })
 
-    const apiKey = process.env.NVIDIA_API_KEY || process.env.OPENAI_API_KEY
-    if (!apiKey) return Response.json({ error: 'Missing API key' }, { status: 500 })
-
     // Fetch homepage content to infer niche if not provided
     let pageContext = ''
     let targetDomain = domain || ''
@@ -73,7 +70,6 @@ Return ONLY this JSON:
 
     // Use the shared helper to handle the call, parsing, and retries
     const data = await callAIForJson({
-      apiKey,
       system: systemPrompt,
       user: userPrompt,
       temperature: 0.3,
